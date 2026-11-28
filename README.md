@@ -26,8 +26,6 @@
 
 **[At a Glance](#at-a-glance)** · **[Mission](#mission-vision-and-goal)** · **[The Problem](#the-problem-we-solve)** · **[Our Solution](#our-solution)** · **[The App](#the-bayanihan-app-five-user-groups)** · **[Pilot Plan](#six-month-pilot-plan)** · **[Sustainability](#after-the-grant-sustainability)** · **[Volunteers](#volunteers-how-we-find-train-and-protect-them)** · **[Safeguards](#safeguards-risks--limits)** · **[Team](#team--project-bayanihan)** · **[Acknowledgements](#acknowledgements)**
 
-<br>
-
 <img src="img/street_day.jpg" alt="A street in Naga City" width="100%">
 
 </div>
@@ -38,7 +36,6 @@
 
 <details>
 <summary><b>Show the full table of contents</b></summary>
-<br>
 
 1. [At a Glance](#at-a-glance)
 2. [In One Minute](#in-one-minute)
@@ -593,7 +590,6 @@ A nickname is optional, and the age group decides which protections apply.
 
 <details>
 <summary><b>Chapters: BayaniHan app demo</b></summary>
-<br>
 
 | Time | Chapter |
 | :--- | :--- |
@@ -615,7 +611,6 @@ A nickname is optional, and the age group decides which protections apply.
 
 <details>
 <summary><b>Chapters: Prototype walkthrough</b></summary>
-<br>
 
 | Time | Chapter |
 | :--- | :--- |
@@ -644,7 +639,6 @@ The BayaniHan pitch, slide by slide: the problem, the platform, who it serves, t
 
 <details>
 <summary><b>Show slides 10 to 26</b></summary>
-<br>
 
 | ![Slide 10](deck/s-10.jpg) | ![Slide 11](deck/s-11.jpg) | ![Slide 12](deck/s-12.jpg) |
 | :---: | :---: | :---: |
@@ -902,7 +896,6 @@ Register on the [Team Hub](https://johgalvez.github.io/bayanihan-hub/) in four s
 
 <details>
 <summary><b>Volunteer terms and conditions (summary)</b></summary>
-<br>
 
 | Section | Summary |
 | :--- | :--- |
@@ -939,7 +932,6 @@ BayaniHan maps **`32` safe places** across Naga City:
 
 <details>
 <summary><b>Show all 32 safe places</b></summary>
-<br>
 
 | Type | Places |
 | :--- | :--- |
@@ -957,7 +949,6 @@ BayaniHan maps **`32` safe places** across Naga City:
 
 <details>
 <summary><b>The 27 barangays of Naga City</b></summary>
-<br>
 
 Abella · Bagumbayan Norte · Bagumbayan Sur · Balatas · Calauag · Cararayan · Carolina · Concepcion Grande · Concepcion Pequeña · Dayangdang · Del Rosario · Dinaga · Igualdad Interior · Lerma · **Liboton** *(pilot)* · Mabolo · Pacol · Panicuason · **Peñafrancia** *(pilot)* · Sabang · San Felipe · San Francisco · San Isidro · Santa Cruz · Tabuco · Tinago · Triangulo
 
@@ -1222,7 +1213,6 @@ Project BayaniHan exists because many people believed that young people can help
 
 <details>
 <summary><b>Show the full reference list (APA)</b></summary>
-<br>
 
 - Abarca, C. (2025, April 8). DepEd: Only 966 out of 45,000 schools in PH have panel vs bullying. *INQUIRER.net*.
 - Aljamaan, F., Temsah, M.-H., Altamimi, I., Al-Eyadhy, A., Jamal, A., Alhasan, K., Mesallam, T. A., Farahat, M., & Malki, K. H. (2024). Reference hallucination score for medical artificial intelligence chatbots: Development and usability study. *JMIR Medical Informatics, 12*, e54345. https://doi.org/10.2196/54345
@@ -1279,8 +1269,6 @@ The reference list also appears on **slide 26** of the [pitch deck](deck/s-26.jp
 Project BayaniHan is a youth-led project of Camarines Sur National High School, supervised by an adult adviser, under the Safe Spaces Project Challenge. No open-source license has been chosen yet, so all rights are reserved by the team. Please contact the team through the [Team Hub](https://johgalvez.github.io/bayanihan-hub/) before reusing the content, photos or data.
 
 <div align="center">
-
-<br>
 
 **🤝 A safer community starts with us.**
 
