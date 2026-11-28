@@ -41,6 +41,7 @@
 2. [In One Minute](#in-one-minute)
 3. [Mission, Vision and Goal](#mission-vision-and-goal)
 4. [The Problem We Solve](#the-problem-we-solve)
+   - [The Proponents](#the-proponents)
    - [The Numbers Behind the Fear](#the-numbers-behind-the-fear)
    - [The Problem Tree](#the-problem-tree)
    - [The Data Exists. Decisions Don't.](#the-data-exists-decisions-dont)
@@ -152,10 +153,13 @@ A youth-led team from Camarines Sur National High School, guided by an adult adv
 
 ## The Problem We Solve
 
+<div align="center">
+<img src="img/problem_carousel.gif" alt="Slideshow: a busy Naga City street by day, the same roads after dark, a dark stretch on the walk home, young people in a public space, and the 27-barangay vulnerability map" width="100%">
+</div>
+
 <table>
 <tr>
-<td width="40%"><img src="img/night1.jpg" alt="A dark street at night"></td>
-<td>
+<td width="58%" valign="top">
 
 ### It started with a walk home that never ended.
 
@@ -166,14 +170,47 @@ In **July 2023**, a 17-year-old from Naga City was reported missing after failin
 We learned that the city already measures a lot. Its Community-Based Monitoring System has barangay tables on housing, water, food, jobs and disaster readiness. But those tables are rarely turned into decisions, and what young people see on the street has no structured way to reach the offices that can fix it. **BayaniHan is our answer: one app that joins both.**
 
 </td>
+<td width="42%" valign="top">
+<a href="deck/s-02.jpg"><img src="deck/s-02.jpg" alt="Pitch deck slide: Getting home shouldn't be luck, with the July 2023 timeline"></a>
+<sub><i>July 22, last seen · July 23, reported missing · July 28, found in Liboton. Sources: Balita; Brigada News (2023).</i></sub>
+<br><br>
+<img src="img/night1.jpg" alt="A Naga City road at night" width="49%"> <img src="img/night2.jpg" alt="A dark stretch of road at night" width="49%">
+<sub><i>Dark stretches leave people walking home unseen.</i></sub>
+</td>
 </tr>
 </table>
 
-<div align="center">
-<img src="img/night2.jpg" alt="A dark stretch of road at night" width="80%">
-<br>
-<i>Dark stretches leave people walking home unseen.</i>
-</div>
+### The Proponents
+
+Proposed and led by students of **Camarines Sur National High School**, Naga City, with one adult adviser. [Full roles →](#team--project-bayanihan)
+
+<table>
+<tr>
+<td align="center" width="33%"><b>Paul Eli John B. Badong</b><br><sub>Project Leader · Team Coordinator</sub></td>
+<td align="center" width="33%"><b>Chan Laurence M. Agor</b><br><sub>Research and Documentation Lead</sub></td>
+<td align="center" width="33%"><b>Sabrina Zaine B. Alonzo</b><br><sub>Community Engagement and Volunteer Coordinator</sub></td>
+</tr>
+<tr>
+<td align="center"><b>Vincent G. Reyes</b><br><sub>Technical and Digital Platform Lead</sub></td>
+<td align="center"><b>Ma. Czarina Kirsten V. Bedural</b><br><sub>Monitoring, Evaluation and Quality Lead</sub></td>
+<td align="center"><b>Engr. John Roy V. Galvez</b><br><sub>Adult Adviser · Safeguarding Focal Person</sub></td>
+</tr>
+</table>
+
+### The Problem at a Glance
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="deck/s-03.jpg"><img src="deck/s-03.jpg" alt="Pitch deck slide: The numbers behind the fear"></a><br><sub><a href="#the-numbers-behind-the-fear">The numbers behind the fear</a></sub></td>
+<td align="center" width="33%"><a href="deck/s-04.jpg"><img src="deck/s-04.jpg" alt="Pitch deck slide: The problem tree"></a><br><sub><a href="#the-problem-tree">The problem tree</a></sub></td>
+<td align="center" width="33%"><a href="deck/s-05.jpg"><img src="deck/s-05.jpg" alt="Pitch deck slide: The data exists, decisions don't"></a><br><sub><a href="#the-data-exists-decisions-dont">The data exists. Decisions don't.</a></sub></td>
+</tr>
+<tr>
+<td align="center"><a href="img/crowd.jpg"><img src="img/crowd.jpg" alt="Young people in a Naga City public space"></a><br><sub>Young people see unsafe places first.</sub></td>
+<td align="center"><a href="img/street_day.jpg"><img src="img/street_day.jpg" alt="A busy street in Naga City by day"></a><br><sub>The same streets, busy by day.</sub></td>
+<td align="center"><a href="img/naga_vi.jpg"><img src="img/naga_vi.jpg" alt="Vulnerability index map of Naga's 27 barangays"></a><br><sub>CBMS data for all 27 barangays.</sub></td>
+</tr>
+</table>
 
 ### The Numbers Behind the Fear
 
