@@ -1027,50 +1027,86 @@ body{background:#fff}
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="authM"><div class="sheet" style="width:min(440px,100%)"><div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center;gap:10px"><img src="img/logo.png" alt="" style="width:40px;height:40px;border-radius:10px"><h3 style="margin:0">BayaniHan account</h3></div><button class="btn sm ghost" data-close>Close</button></div>
 <div class="ftabs" id="authTabs" style="margin:16px 0 12px"><button data-t="in" class="on">Sign in</button><button data-t="up">Create account</button><button data-t="reset">Forgot password</button></div>
-<form id="auForm" novalidate><div class="f" id="auNameRow" style="display:none"><label for="auName">Full name</label><input id="auName" autocomplete="name" maxlength="60"></div><div class="f"><label for="auEmail">Email</label><input id="auEmail" type="email" autocomplete="email"></div><div class="f" id="auPassRow"><label for="auPass">Password</label><input id="auPass" type="password" autocomplete="current-password" minlength="8"></div>
+<form id="auForm" novalidate><div class="f" id="auNameRow" style="display:none"><label for="auName">Full name</label><input id="auName" autocomplete="name" maxlength="60"></div><div class="f" id="auEmailRow"><label for="auEmail">Email</label><input id="auEmail" type="email" autocomplete="email"></div><div class="f" id="auPassRow"><label for="auPass" id="auPassLbl">Password</label><input id="auPass" type="password" autocomplete="current-password" minlength="8"></div>
 <p class="note err" id="auMsg" style="display:none" role="alert"></p><button class="btn" id="auGo" data-t="in" style="width:100%;margin-top:6px">Sign in</button></form>
 <div style="display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--mut);font-size:13px"><span style="flex:1;height:1px;background:var(--line)"></span>or<span style="flex:1;height:1px;background:var(--line)"></span></div>
 <button class="btn ghost" id="auGoogle" style="width:100%;color:var(--ink)"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
-<p class="mut" style="font-size:12.5px;margin-top:14px">Guests can view everything without an account. Sign in to register as a volunteer, comment and share your story. Passwords are handled by Google Firebase and never stored on this site.</p></div></div>
+<p class="mut" style="font-size:12.5px;margin-top:14px">Guests can view everything without an account. Sign in to register as a volunteer, comment and share your story. Accounts and passwords are handled by Supabase Auth and are never stored on this site.</p></div></div>
 
 <div class="modal" id="listM"><div class="sheet"><h3 id="lmTitle"></h3><p class="mut" id="lmHint"></p><div id="lmBody"></div><div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn sm soft" id="lmAdd">Add item</button><span style="flex:1"></span><button class="btn sm" data-close>Done</button></div></div></div>
 <div class="modal" id="termsM"><div class="sheet"><h3>Terms and conditions</h3><p class="mut">Plain text. Start a line with “# ” to make a heading.</p><textarea id="termsTxt" style="min-height:360px;margin-top:12px"></textarea><div style="display:flex;gap:10px;margin-top:12px"><button class="btn sm" id="termsApply">Apply</button><button class="btn sm ghost" data-close>Close</button></div></div></div>
 <div class="modal vidmodal" id="playM"><div class="sheet"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px"><h3 id="pmTitle"></h3><button class="btn sm soft" data-close>Close</button></div><video id="pmVid" controls playsinline></video><p class="mut" id="pmDesc" style="margin-top:12px"></p></div></div>
 
 <script>
-/* Firebase adapter: gives the page the same claude.use('user'|'db'|'assets') API it uses on claude.ai */
+/* Supabase adapter: gives the page the same claude.use('user'|'db'|'assets') API it uses on claude.ai.
+   Every Firestore-style document lives as one row in public.docs (path "collection/id" -> data jsonb).
+   Fill in your project URL and anon (public) key from Supabase: Project Settings -> API. */
 window.claude=(()=>{
- const V='13.4.0',B=`https://www.gstatic.com/firebasejs/${V}/`;
- const cfg={apiKey:"AIzaSyBV0Wsc0HGb7B33yZvdSY-WcU-BCRqA_dg",authDomain:"bayanihan-hub-d943b.firebaseapp.com",projectId:"bayanihan-hub-d943b",storageBucket:"bayanihan-hub-d943b.firebasestorage.app",messagingSenderId:"1020850873734",appId:"1:1020850873734:web:13daad5b7f54441b85b807"};
+ const SB_URL='https://ytnnbdnmcbichihgslus.supabase.co';
+ const SB_KEY='sb_publishable_36Sg9JAUAGZLyzSv-1_WtA_BqQvczT2';
+ const LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
+ const BUCKET='uploads';
  let P=null;
- const fb=()=>P||(P=(async()=>{
-  const [app,auth,fs,st]=await Promise.all(['firebase-app','firebase-auth','firebase-firestore','firebase-storage'].map(n=>import(B+n+'.js')));
-  const a=app.initializeApp(cfg),au=auth.getAuth(a);
-  let db;try{db=fs.initializeFirestore(a,{ignoreUndefinedProperties:true})}catch{db=fs.getFirestore(a)}
-  let stor=null;try{stor=st.getStorage(a)}catch{}
-  const user=await new Promise(r=>{const un=auth.onAuthStateChanged(au,u=>{un();r(u)})});
-  let isAdmin=false;if(user){try{isAdmin=(await fs.getDoc(fs.doc(db,'admins',user.uid))).exists()}catch{}}
-  return {auth,fs,st,au,db,stor,user,isAdmin};
+ const sb=()=>P||(P=(async()=>{
+  const {createClient}=await import(LIB);
+  const c=createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
+  const {data:{session}}=await c.auth.getSession();
+  const user=session?.user||null;
+  let isAdmin=false;
+  if(user){try{const {data}=await c.rpc('is_admin');isAdmin=data===true}catch{}}
+  return {sb:c,user,isAdmin};
  })());
- const code=c=>({'permission-denied':'invalid_argument','invalid-argument':'invalid_argument','resource-exhausted':'resource_exhausted','unavailable':'unavailable'}[String(c||'').replace('firestore/','')]||'unavailable');
- const err=e=>({code:code(e&&e.code),message:String(e&&e.message||e)});
- const conv=s=>({id:s.id,exists:s.exists(),data:()=>s.exists()?s.data():undefined,metadata:{fromCache:s.metadata.fromCache,hasPendingWrites:s.metadata.hasPendingWrites}});
- const qconv=q=>({docs:q.docs.map(conv),size:q.size,empty:q.empty,metadata:{fromCache:q.metadata.fromCache,hasPendingWrites:q.metadata.hasPendingWrites},docChanges:()=>[]});
- const wrapErr=p=>p.catch(e=>{throw err(e)});
- function mkDb(F){const{fs,db}=F;
-  const doc=path=>{const d=fs.doc(db,path);return {id:d.id,path,get:async()=>conv(await wrapErr(fs.getDoc(d))),set:x=>wrapErr(fs.setDoc(d,x)),update:x=>wrapErr(fs.updateDoc(d,x)),delete:()=>wrapErr(fs.deleteDoc(d)),
-   onSnapshot:(n,e)=>fs.onSnapshot(d,s=>n(conv(s)),x=>e&&e(err(x))),collection:p=>col(path+'/'+p)}};
-  const col=path=>{const c=fs.collection(db,path);return {path,doc:id=>doc(path+'/'+(id||fs.doc(c).id)),get:async()=>qconv(await wrapErr(fs.getDocs(c))),
-   onSnapshot:(n,e)=>fs.onSnapshot(c,q=>n(qconv(q)),x=>e&&e(err(x))),add:async x=>{const r=await wrapErr(fs.addDoc(c,x));return doc(path+'/'+r.id)}}};
+ /* errors in the shape the page expects */
+ const code=e=>{const c=String(e?.code||''),m=String(e?.message||'');
+  if(c==='42501'||/row-level security|permission denied/i.test(m))return 'invalid_argument';
+  if(c==='22P02'||c==='23514')return 'invalid_argument';
+  if(/too large|payload|413/i.test(m))return 'quota_exceeded';
+  if(/rate limit|429/i.test(m))return 'resource_exhausted';
+  return 'unavailable'};
+ const err=e=>({code:code(e),message:String(e?.message||e)});
+ const ok=r=>{if(r.error)throw err(r.error);return r.data};
+ const META={fromCache:false,hasPendingWrites:false};
+ const lastSeg=p=>String(p).split('/').pop();
+ const conv=(path,row)=>({id:lastSeg(path),exists:!!row,data:()=>row?row.data:undefined,metadata:META});
+ const qconv=rows=>({docs:rows.map(r=>conv(r.path,r)),size:rows.length,empty:!rows.length,metadata:META,docChanges:()=>[]});
+ /* one realtime channel for the docs table; listeners refetch what changed */
+ const subs=new Set();let chan=null;
+ const hub=F=>{if(chan)return;chan=F.sb.channel('docs-live').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{
+   const path=(p.new&&p.new.path)||(p.old&&p.old.path)||'';subs.forEach(s=>{if(s.match(path))s.kick()})}).subscribe()};
+ const listen=(F,match,load,next,onErr)=>{let alive=true,t=null;
+  const run=async()=>{try{const v=await load();if(alive)next(v)}catch(e){if(alive&&onErr)onErr(e.code?e:err(e))}};
+  const s={match,kick:()=>{clearTimeout(t);t=setTimeout(run,120)}};
+  subs.add(s);hub(F);run();
+  return ()=>{alive=false;clearTimeout(t);subs.delete(s)}};
+ function mkDb(F){const c=F.sb;
+  const getRow=async path=>ok(await c.from('docs').select('path,data').eq('path',path).maybeSingle());
+  const doc=path=>({id:lastSeg(path),path,
+   get:async()=>conv(path,await getRow(path)),
+   set:async x=>{ok(await c.from('docs').upsert({path,data:x??{},updated_at:new Date().toISOString()}))},
+   update:async x=>{const r=await getRow(path);if(!r)throw {code:'invalid_argument',message:'No document to update: '+path};
+    ok(await c.from('docs').update({data:{...r.data,...x},updated_at:new Date().toISOString()}).eq('path',path))},
+   delete:async()=>{ok(await c.from('docs').delete().eq('path',path))},
+   onSnapshot:(n,e)=>listen(F,p=>p===path,async()=>conv(path,await getRow(path)),n,e),
+   collection:p=>col(path+'/'+p)});
+  const col=path=>{const load=async()=>qconv(ok(await c.from('docs').select('path,data').eq('col',path).order('path').limit(5000)));
+   return {path,doc:id=>doc(path+'/'+(id||crypto.randomUUID().replace(/-/g,'').slice(0,20))),get:load,
+    onSnapshot:(n,e)=>listen(F,p=>p.startsWith(path+'/')&&!p.slice(path.length+1).includes('/'),load,n,e),
+    add:async x=>{const d=doc(path+'/'+crypto.randomUUID().replace(/-/g,'').slice(0,20));await d.set(x);return d}}};
   return {doc,collection:col}}
- async function use(name){let F;try{F=await fb()}catch(e){console.error('Firebase failed to load',e);return null}
+ async function use(name){let F;try{F=await sb()}catch(e){console.error('Supabase failed to load',e);return null}
   if(name==='db')return mkDb(F);
-  if(name==='user'){const u=F.user;return {canEdit:async()=>F.isAdmin,isOwner:async()=>F.isAdmin,id:async()=>u?u.uid:null,can:async()=>!!u,
-   me:async()=>u?{id:u.uid,name:u.displayName||''}:null,
-   profiles:async ids=>{const out={};await Promise.all(ids.map(async id=>{try{const s=await F.fs.getDoc(F.fs.doc(F.db,'profiles',id));out[id]={name:s.exists()?String(s.data().name||''):''}}catch{out[id]={name:''}}}));return out}}}
-  if(name==='assets'){if(!F.user||!F.stor)return null;const{st,stor,user}=F;return {upload:async f=>{const r=st.ref(stor,`uploads/${user.uid}/${Date.now()}-${String(f.name||'file').replace(/[^\w.-]/g,'_').slice(-60)}`);await st.uploadBytes(r,f,{contentType:f.type});return {id:r.fullPath,url:await st.getDownloadURL(r)}}}}
+  if(name==='user'){const u=F.user;const nm=u?String(u.user_metadata?.full_name||u.user_metadata?.name||''):'';
+   return {canEdit:async()=>F.isAdmin,isOwner:async()=>F.isAdmin,id:async()=>u?u.id:null,can:async()=>!!u,
+    me:async()=>u?{id:u.id,name:nm}:null,
+    profiles:async ids=>{const out={};ids.forEach(i=>out[i]={name:''});if(!ids.length)return out;
+     try{const rows=ok(await F.sb.from('docs').select('path,data').in('path',ids.map(i=>'profiles/'+i)));rows.forEach(r=>{out[lastSeg(r.path)]={name:String(r.data?.name||'')}})}catch{}
+     return out}}}
+  if(name==='assets'){if(!F.user)return null;const {sb:c,user}=F;
+   return {upload:async f=>{const key=`${user.id}/${Date.now()}-${String(f.name||'file').replace(/[^\w.-]/g,'_').slice(-60)}`;
+    ok(await c.storage.from(BUCKET).upload(key,f,{contentType:f.type||undefined,upsert:false}));
+    return {id:key,url:c.storage.from(BUCKET).getPublicUrl(key).data.publicUrl}}}}
   return null}
- return {use,fb};
+ return {use,sb};
 })();
 </script>
 <script>
@@ -1649,7 +1685,7 @@ $('#saveBtn').onclick=async()=>{if(!ref)return toast('Saving is not available he
  $('#saveBtn').textContent='Save for everyone';refreshBar()};
 /* uploads */
 let pickCb=null;
-const pick=(kind,cb)=>{if(!assets){toast('Uploads are not available. Make sure Firebase Storage is turned on.');return}pickCb=cb;const fi=$('#fileIn');fi.accept=kind==='video'?'video/mp4,video/webm':'image/*';fi.click()};
+const pick=(kind,cb)=>{if(!assets){toast('Uploads are not available. Make sure you are signed in and the Supabase “uploads” bucket exists.');return}pickCb=cb;const fi=$('#fileIn');fi.accept=kind==='video'?'video/mp4,video/webm':'image/*';fi.click()};
 $('#fileIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!pickCb)return;if(f.size>20*1024*1024){toast('Files must be under 20 MB');return}
  toast('Uploading…');try{const r=await assets.upload(f);const u=r.url||('/_blob/'+r.id);const cb=pickCb;pickCb=null;cb(u);toast('Uploaded. Press Save for everyone.')}catch{toast('Upload failed. Try a smaller file.')}};
 /* generic list editor */
@@ -1707,32 +1743,51 @@ renderAll();route();
 })();
 
 
-/* ---------- sign-in, account menu, sample data loader (GitHub/Firebase version) ---------- */
+/* ---------- sign-in, account menu, sample data loader (Supabase version) ---------- */
 {
  const acct=$('#acct');
+ const here=()=>location.origin+location.pathname;
  const openAuth=(tab='in')=>{$('#authM').classList.add('open');authTab(tab)};
  const amsg=(t,c='err')=>{const m=$('#auMsg');m.textContent=t;m.className='note '+c;m.style.display=t?'block':'none'};
- function authTab(t){$$('#authTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#auNameRow').style.display=t==='up'?'':'none';$('#auPassRow').style.display=t==='reset'?'none':'';$('#auGo').textContent={in:'Sign in',up:'Create account',reset:'Send reset link'}[t];$('#auGo').dataset.t=t;amsg('');$('#auPass').autocomplete=t==='up'?'new-password':'current-password'}
+ function authTab(t){$$('#authTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#authTabs').style.display=t==='newpw'?'none':'';
+  $('#auNameRow').style.display=t==='up'?'':'none';$('#auEmailRow').style.display=t==='newpw'?'none':'';$('#auPassRow').style.display=t==='reset'?'none':'';
+  $('#auPassLbl').textContent=t==='newpw'?'New password':'Password';$('#auGoogle').style.display=t==='newpw'?'none':'';
+  $('#auGo').textContent={in:'Sign in',up:'Create account',reset:'Send reset link',newpw:'Save new password'}[t];$('#auGo').dataset.t=t;amsg('');$('#auPass').autocomplete=t==='in'?'current-password':'new-password'}
  $('#authTabs').onclick=e=>{const b=e.target.closest('button');if(b)authTab(b.dataset.t)};
  document.addEventListener('click',e=>{if(e.target.closest('[data-signin]')){e.preventDefault();openAuth('in')}if(e.target.closest('[data-signup]')){e.preventDefault();openAuth('up')}});
- const fe=c=>({'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with that email.','auth/email-already-in-use':'That email already has an account. Sign in instead.','auth/weak-password':'Use at least 8 characters.','auth/invalid-email':'That email looks incomplete.','auth/too-many-requests':'Too many tries. Wait a minute and try again.','auth/popup-closed-by-user':'The Google window was closed.','auth/unauthorized-domain':'This website address is not yet allowed in Firebase (Authentication → Settings → Authorized domains).'}[c]||'Something went wrong. Please try again.');
+ const fe=x=>{const c=String(x?.code||''),m=String(x?.message||'');
+  if(c==='invalid_credentials'||/invalid login credentials/i.test(m))return 'Wrong email or password.';
+  if(c==='email_not_confirmed'||/email not confirmed/i.test(m))return 'Please confirm your email first. Check your inbox and spam folder.';
+  if(c==='user_already_exists'||/already registered/i.test(m))return 'That email already has an account. Sign in instead.';
+  if(c==='weak_password'||/password should be/i.test(m))return 'Use at least 8 characters.';
+  if(c==='validation_failed'||/invalid format|valid email/i.test(m))return 'That email looks incomplete.';
+  if(/rate limit|too many/i.test(m)||c.startsWith('over_'))return 'Too many tries. Wait a minute and try again.';
+  if(/provider is not enabled/i.test(m))return 'Google sign-in is not turned on yet (Supabase → Authentication → Providers → Google).';
+  if(/redirect/i.test(m))return 'This website address is not yet allowed in Supabase (Authentication → URL Configuration → Redirect URLs).';
+  return 'Something went wrong. Please try again.'};
  $('#auForm').onsubmit=async e=>{e.preventDefault();const t=$('#auGo').dataset.t,em=$('#auEmail').value.trim(),pw=$('#auPass').value,nm=$('#auName').value.trim();
-  if(!em)return amsg('Enter your email.');if(t!=='reset'&&pw.length<8)return amsg('Password must be at least 8 characters.');if(t==='up'&&!nm)return amsg('Enter your name.');
-  $('#auGo').disabled=true;try{const F=await claude.fb(),A=F.auth;
-   if(t==='in'){await A.signInWithEmailAndPassword(F.au,em,pw);location.reload()}
-   else if(t==='up'){const c=await A.createUserWithEmailAndPassword(F.au,em,pw);await A.updateProfile(c.user,{displayName:nm});try{await F.fs.setDoc(F.fs.doc(F.db,'profiles',c.user.uid),{name:nm.slice(0,60)})}catch{}location.reload()}
-   else{await A.sendPasswordResetEmail(F.au,em);amsg('If that email has an account, a reset link is on its way. Check your inbox and spam folder.','ok')}}
-  catch(x){amsg(fe(x&&x.code))}$('#auGo').disabled=false};
- $('#auGoogle').onclick=async()=>{try{const F=await claude.fb(),A=F.auth;const c=await A.signInWithPopup(F.au,new A.GoogleAuthProvider());try{const r=F.fs.doc(F.db,'profiles',c.user.uid);if(!(await F.fs.getDoc(r)).exists())await F.fs.setDoc(r,{name:String(c.user.displayName||'').slice(0,60)})}catch{}location.reload()}catch(x){amsg(fe(x&&x.code))}};
- (async()=>{let F;try{F=await claude.fb()}catch{acct.innerHTML='<span class="badge" style="background:var(--coral2);color:var(--coral)">Offline</span>';return}
+  if(t!=='newpw'&&!em)return amsg('Enter your email.');if(t!=='reset'&&pw.length<8)return amsg('Password must be at least 8 characters.');if(t==='up'&&!nm)return amsg('Enter your name.');
+  $('#auGo').disabled=true;try{const {sb}=await claude.sb();let r;
+   if(t==='in'){r=await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)throw r.error;location.reload();return}
+   if(t==='up'){r=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:nm.slice(0,60)},emailRedirectTo:here()}});if(r.error)throw r.error;
+    if(r.data.session){location.reload();return}amsg('Account created. Check your email for the confirmation link, then sign in.','ok')}
+   if(t==='reset'){r=await sb.auth.resetPasswordForEmail(em,{redirectTo:here()+'?reset=1'});if(r.error)throw r.error;amsg('If that email has an account, a reset link is on its way. Check your inbox and spam folder.','ok')}
+   if(t==='newpw'){r=await sb.auth.updateUser({password:pw});if(r.error)throw r.error;amsg('Password updated. You are signed in.','ok');setTimeout(()=>{location.replace(here()+location.hash)},1200)}}
+  catch(x){amsg(fe(x))}$('#auGo').disabled=false};
+ $('#auGoogle').onclick=async()=>{try{const {sb}=await claude.sb();const r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:here()}});if(r.error)throw r.error}catch(x){amsg(fe(x))}};
+ (async()=>{let F;try{F=await claude.sb()}catch{acct.innerHTML='<span class="badge" style="background:var(--coral2);color:var(--coral)">Offline</span>';return}
   if(!F.user){acct.innerHTML='<button class="btn sm soft" data-signin>Sign in</button>';$('#roleBadge')?.remove();return}
-  const nm=F.user.displayName||F.user.email||'Account';
-  acct.innerHTML=`<button class="acbtn" id="acBtn" aria-expanded="false"><span class="acav">${esc(initials(nm))}</span><span class="acnm">${esc(nm.split(' ')[0])}</span><span class="acrole ${F.isAdmin?'adm':''}">${F.isAdmin?'Admin':'Member'}</span></button><div class="acmenu" id="acMenu"><p><b>${esc(nm)}</b><br><span class="mut">${esc(F.user.email||'')}</span></p><p class="mut" style="font-size:13px">${F.isAdmin?'You can edit the site, approve volunteers and moderate comments.':'You can register as a volunteer, comment and share your story.'}</p><button class="btn sm ghost" id="acOut">Sign out</button></div>`;
+  if(new URLSearchParams(location.search).has('reset'))openAuth('newpw');
+  const nm=F.user.user_metadata?.full_name||F.user.user_metadata?.name||F.user.email||'Account';
+  acct.innerHTML=`<button class="acbtn" id="acBtn" aria-expanded="false"><span class="acav">${esc(initials(nm))}</span><span class="acnm">${esc(String(nm).split(' ')[0])}</span><span class="acrole ${F.isAdmin?'adm':''}">${F.isAdmin?'Admin':'Member'}</span></button><div class="acmenu" id="acMenu"><p><b>${esc(nm)}</b><br><span class="mut">${esc(F.user.email||'')}</span></p><p class="mut" style="font-size:13px">${F.isAdmin?'You can edit the site, approve volunteers and moderate comments.':'You can register as a volunteer, comment and share your story.'}</p><button class="btn sm ghost" id="acOut">Sign out</button></div>`;
   $('#roleBadge')?.remove();
   $('#acBtn').onclick=e=>{e.stopPropagation();const o=$('#acMenu').classList.toggle('open');$('#acBtn').setAttribute('aria-expanded',o)};
   document.addEventListener('click',e=>{if(!e.target.closest('#acct'))$('#acMenu')?.classList.remove('open')});
-  $('#acOut').onclick=async()=>{await F.auth.signOut(F.au);location.reload()};
-  if(F.isAdmin){const box=$('#adminApps .head > div:last-child');if(box){const b=document.createElement('button');b.className='btn sm soft';b.textContent='Load 50 sample volunteers';b.onclick=async()=>{if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Click again to load sample data';return}b.disabled=true;try{const S=await (await fetch('seed.json')).json();let n=0;for(const o of S){await F.fs.setDoc(F.fs.doc(F.db,o.path),o.data);n++;if(n%10===0)b.textContent=`Loading… ${n}/${S.length}`}toast('Sample data loaded');b.remove()}catch(x){toast('Could not load the sample data');b.disabled=false}};box.append(b)}}
+  $('#acOut').onclick=async()=>{await F.sb.auth.signOut();location.reload()};
+  if(F.isAdmin){const box=$('#adminApps .head > div:last-child');if(box){const b=document.createElement('button');b.className='btn sm soft';b.textContent='Load 50 sample volunteers';b.onclick=async()=>{if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Click again to load sample data';return}b.disabled=true;
+   try{const S=await (await fetch('seed.json')).json(),rows=S.filter(o=>o&&typeof o.path==='string').map(o=>({path:o.path,data:o.data||{},updated_at:new Date().toISOString()}));
+    for(let i=0;i<rows.length;i+=50){const r=await F.sb.from('docs').upsert(rows.slice(i,i+50));if(r.error)throw r.error;b.textContent=`Loading… ${Math.min(i+50,rows.length)}/${rows.length}`}
+    toast('Sample data loaded');b.remove()}catch(x){toast('Could not load the sample data');b.disabled=false}};box.append(b)}}
  })();
 }
 
