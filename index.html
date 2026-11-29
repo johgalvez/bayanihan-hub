@@ -1831,16 +1831,19 @@ let reelAsked=false;function reelDeepLink(){if(reelAsked)return;const k=new URLS
 
 /* ---------- share to Facebook and others, with ready-made captions and a story card ---------- */
 const SITE_URL=()=>location.origin+location.pathname;
+const SHARE_TAGS="Together, let's create #SafeSpacesForAll! #TeamBayaniHan #CSNHS #Luzon #GlobalPeaceFoundation";
+const REG=()=>SITE_URL()+'#register';
 const SHARE_TPL={
  story:[
-  ['English',d=>`“${d.quote}”\n\n— ${d.name}${d.role?', '+d.role:''}\n\nThis is why young people in Naga City are mapping safer streets. 💙 Watch more stories and join Project BayaniHan:\n${d.link}\n\n#ProjectBayaniHan #SafeSpacesNaga #YouthForSafety`],
-  ['Filipino',d=>`“${d.quote}”\n\n— ${d.name}${d.role?', '+d.role:''}\n\nIto ang dahilan kung bakit minamapa ng mga kabataan ng Naga ang mas ligtas na mga kalye. 💙 Panoorin ang iba pang kuwento at sumali sa Project BayaniHan:\n${d.link}\n\n#ProjectBayaniHan #LigtasNaNaga`],
-  ['Call for volunteers',d=>`${d.name} shared why Project BayaniHan matters. 🙌\n\nWe’re looking for youth volunteers aged 15 to 30 in Naga City, starting in Liboton and Peñafrancia. Daytime, supervised field work. No experience needed.\n\nRegister here: ${SITE_URL()}#register\n\n#ProjectBayaniHan #VolunteerNaga`],
-  ['Short',d=>`🎥 ${d.name}’s story with Project BayaniHan: ${d.link} #ProjectBayaniHan`]],
+  ['English',d=>`“${d.quote}”\n— ${d.name}${d.role?', '+d.role:''}\n\nThis is what Project BayaniHan is about. Young people in Naga City are walking their barangays, mapping the dark streets and unsafe corners, and turning what they find into safety plans that local offices can act on, starting in Liboton and Peñafrancia.\n\n🎥 Watch more stories from our community:\n${d.link}\n\n🙌 We need more youth volunteers aged 15 to 30. Field work is supervised and done in the daytime, and no experience is needed. Sign up here:\n${REG()}\n\nShare this so more young people can join. 💙\n\n${SHARE_TAGS}`],
+  ['Filipino',d=>`“${d.quote}”\n— ${d.name}${d.role?', '+d.role:''}\n\nIto ang Project BayaniHan. Ang mga kabataan ng Naga City ay naglalakad sa kanilang barangay, minamapa ang madidilim na kalye at mga lugar na hindi ligtas, at ginagawa itong safety plan na maaaksyunan ng mga opisina, simula sa Liboton at Peñafrancia.\n\n🎥 Panoorin ang iba pang kuwento mula sa ating komunidad:\n${d.link}\n\n🙌 Kailangan pa namin ng mga youth volunteer, edad 15 hanggang 30. May gabay ng mga adult, tuwing araw lamang, at hindi kailangan ng karanasan. Mag-register dito:\n${REG()}\n\nI-share ito para mas maraming kabataan ang makasali. 💙\n\n${SHARE_TAGS}`],
+  ['Call for volunteers',d=>`📣 CALL FOR YOUTH VOLUNTEERS: Project BayaniHan, Naga City\n\n“${d.quote}”\n— ${d.name}${d.role?', '+d.role:''}\n\nStories like this start with young people who decide to help. We’re looking for volunteers aged 15 to 30, starting in Liboton and Peñafrancia.\n\nWhat you’ll do:\n✅ Map safe and unsafe spots in your barangay\n✅ Help run youth surveys and focus groups\n✅ Learn safety mapping, research and data privacy\n✅ Help write the safety action plan for your barangay\n\nAll field work is supervised and done in the daytime. No experience needed, just the heart to help. 💪\n\n👉 Register now: ${REG()}\n🎥 Watch the story: ${d.link}\n\nTag a friend who should join us!\n\n${SHARE_TAGS}`],
+  ['Short',d=>`🎥 “${d.quote}” — ${d.name}\n\nWatch more and join us as a youth volunteer: ${d.link}\n\n${SHARE_TAGS}`]],
  ann:[
-  ['English',d=>`📢 ${d.title}\n\n${d.body}\n\nRead more and join the conversation: ${d.link}\n\n#ProjectBayaniHan #SafeSpacesNaga`],
-  ['Filipino',d=>`📢 ${d.title}\n\n${d.body}\n\nBasahin at makisali sa usapan: ${d.link}\n\n#ProjectBayaniHan #LigtasNaNaga`],
-  ['Short',d=>`📢 ${d.title} — ${d.link} #ProjectBayaniHan`]]};
+  ['English',d=>`📢 ${d.title}\n\n${d.body}\n\nRead the full update and join the conversation:\n${d.link}\n\n🙌 Want to help make Naga City’s streets safer? We’re looking for youth volunteers aged 15 to 30. Register here: ${REG()}\n\n${SHARE_TAGS}`],
+  ['Filipino',d=>`📢 ${d.title}\n\n${d.body}\n\nBasahin ang buong balita at makisali sa usapan:\n${d.link}\n\n🙌 Gusto mo bang tumulong na gawing mas ligtas ang mga kalye ng Naga? Naghahanap kami ng mga youth volunteer, edad 15 hanggang 30. Mag-register dito: ${REG()}\n\n${SHARE_TAGS}`],
+  ['Call for volunteers',d=>`📣 ${d.title}\n\n${d.body}\n\nProject BayaniHan needs more youth volunteers aged 15 to 30 in Naga City. Field work is supervised and done in the daytime, and no experience is needed.\n\n👉 Register now: ${REG()}\n📰 Read more: ${d.link}\n\nTag a friend who should join us!\n\n${SHARE_TAGS}`],
+  ['Short',d=>`📢 ${d.title} — ${d.link}\n\n${SHARE_TAGS}`]]};
 let SH=null,shTpl=0,shCard=null,shBusy=false;
 function shareModal(){let m=$('#shM');if(m)return m;m=document.createElement('div');m.className='modal shm';m.id='shM';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','shT');
  m.innerHTML=`<div class="sheet shsheet"><div class="shgrab"></div><div class="shhead"><h3 id="shT">Share</h3><button class="btn sm soft" id="shX">Close</button></div>
@@ -1873,7 +1876,7 @@ async function shareDo(kind,btn){const d=SH,cap=$('#shTxt').value.trim(),L=encod
  if(kind==='fb'){const ok=await copyTxt(cap);toast(ok?'Caption copied. Paste it in your Facebook post.':'Copy the caption first, then paste it on Facebook.');setTimeout(()=>popup('https://www.facebook.com/sharer/sharer.php?u='+L),ok?500:0);return}
  if(kind==='ms'){await copyTxt(cap);if(matchMedia('(pointer: coarse)').matches)location.href='fb-messenger://share?link='+L;else popup('https://www.facebook.com/sharer/sharer.php?u='+L);toast('Caption copied');return}
  if(kind==='wa')return popup('https://api.whatsapp.com/send?text='+encodeURIComponent(cap.includes(d.link)?cap:cap+'\n'+d.link));
- if(kind==='x'){const t=cap.length>240?cap.slice(0,236).replace(/\s+\S*$/,'')+'…':cap;return popup('https://twitter.com/intent/tweet?text='+encodeURIComponent(t.includes(d.link)?t:t+' '+d.link))}
+ if(kind==='x'){const T=SHARE_TPL[d.kind],sh=T[T.length-1][1](d),t=cap.length<=270?cap:sh.length<=270?sh:sh.slice(0,266).replace(/\s+\S*$/,'')+'…';return popup('https://twitter.com/intent/tweet?text='+encodeURIComponent(t.includes(d.link)?t:t+' '+d.link))}
  if(kind==='copy'){const ok=await copyTxt(d.link);toast(ok?'Link copied':'Could not copy');return}
  if(kind==='native'){if(shBusy)return;shBusy=true;btn.disabled=true;const lbl=$('#shNatL').textContent;$('#shNatL').textContent='Preparing…';
   try{let files=[];const v=safeUrl(d.video);
@@ -1914,7 +1917,7 @@ async function drawCard(d){const my=++drawSeq,cv=$('#shCv'),cx=cv.getContext('2d
   cx.fillStyle='#fff';cx.font=`800 36px ${F}`;cx.fillText(String(d.name||'').slice(0,34),205,by-6);cx.font=`500 26px ${B}`;cx.globalAlpha=.85;cx.fillText(String(d.role||'').slice(0,48),205,by+34);cx.globalAlpha=1}
  else{cx.font=`500 28px ${B}`;cx.globalAlpha=.9;cx.fillStyle='#fff';wrap(cx,String(d.body||'').slice(0,160)+(String(d.body||'').length>160?'…':''),maxW).slice(0,2).forEach((l,i)=>cx.fillText(l,80,by-40+i*40));cx.globalAlpha=1}
  cx.fillStyle='rgba(255,255,255,.16)';cx.fillRect(0,H-70,W,70);cx.fillStyle='#fff';cx.font=`700 24px ${B}`;cx.fillText('Project BayaniHan · Youth-led safe spaces in Naga City',80,H-26);
- cx.textAlign='right';cx.font=`700 24px ${B}`;cx.fillText('#ProjectBayaniHan',W-80,H-26);cx.textAlign='left'}
+ cx.textAlign='right';cx.font=`700 24px ${B}`;cx.fillText('#SafeSpacesForAll',W-80,H-26);cx.textAlign='left'}
 function cardBlob(){return new Promise(r=>{try{$('#shCv').toBlob(b=>r(b),'image/png')}catch{r(null)}})}
 const reelData=r=>({kind:'story',name:r.name,role:r.role,quote:r.quote,photo:r.photo,video:r.video,link:SITE_URL()+'?reel='+encodeURIComponent(r.k)+'#home'});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;e.preventDefault();e.stopPropagation();const [t,k]=b.dataset.share.split('|');
