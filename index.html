@@ -482,7 +482,11 @@ body{background:#fff}
 .mlist b{text-align:right}
 /* announcements */
 .ann{margin-bottom:18px;padding:24px}
-.annimg{width:100%;max-height:320px;object-fit:cover;border-radius:16px;margin-bottom:14px}
+.annimg{display:block;width:100%;height:auto;max-height:780px;object-fit:contain;background:var(--ice);border-radius:16px;margin-bottom:14px;cursor:zoom-in}
+.imgbox{position:fixed;inset:0;z-index:2600;background:rgba(5,8,20,.92);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out;animation:fadein .2s}
+.imgbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.imgbox button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
 .cmts{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .cmt{display:flex;gap:10px;padding:10px 0}
 .cmt.rep{margin-left:46px;padding-left:12px;border-left:3px solid var(--ice)}
@@ -695,7 +699,7 @@ body{background:#fff}
 .hnews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .hn{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--sh);text-decoration:none;color:var(--ink);transition:transform .2s}
 .hn:hover{transform:translateY(-3px)}
-.hn img{width:100%;height:150px;object-fit:cover}
+.hn img{width:100%;height:150px;object-fit:cover;object-position:top center}
 .hn .bd{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .hn h3{font-size:19px}.hn p{color:var(--mut);font-size:15px}
 .hn .hnft{margin-top:auto;display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut);padding-top:6px}
@@ -1924,6 +1928,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');i
  if(t==='reel'){const r=reelList().find(x=>x.k===k)||[...PUB.map(x=>({...x,k:tKey(x,'P')})),...cur('testimonials').map(x=>({...x,k:tKey(x,'L')}))].find(x=>x.k===k);if(r)shareOpen(reelData(r));return}
  if(t==='ann'){const a=ANN.find(x=>x.id===k);if(a)shareOpen({kind:'ann',title:a.title,body:String(a.body||'').slice(0,400),img:a.img,link:SITE_URL()+'?ann='+encodeURIComponent(a.id)+'#announcements'})}});
 
+document.addEventListener('click',e=>{const im=e.target.closest('img[data-zoom]');if(!im)return;const b=document.createElement('div');b.className='imgbox';b.setAttribute('role','dialog');b.setAttribute('aria-label','Full image');b.innerHTML=`<img src="${esc(im.src)}" alt=""><button aria-label="Close">✕</button>`;
+ const close=()=>{b.remove();document.removeEventListener('keydown',k)},k=ev=>{if(ev.key==='Escape')close()};b.onclick=close;document.addEventListener('keydown',k);addEventListener('hashchange',close,{once:true});document.body.append(b)});
 /* ---------- announcements + comments ---------- */
 let ANN=[],CMT={},FLAGS=[],MOD={dismissed:[]},NAMES={},myCmt=[],annEdit=null,replyTo=null,canWrite=null;
 const fmtDate=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'})};
@@ -1937,7 +1943,7 @@ function renderAnn(){admSoon();renderHomeNews();const box=$('#annList');if(!box)
  const list=[...ANN].sort((a,b)=>(!!b.pinned-!!a.pinned)||String(b.at).localeCompare(String(a.at)));
  box.innerHTML=list.map(a=>{const cs=C.filter(c=>c.ann===a.id).sort((x,y)=>String(x.at).localeCompare(String(y.at)));const top=cs.filter(c=>!c.parent);
   const one=(c,reply)=>{const nm=c.owner===me?'You':NAMES[c.owner]||'Community member',flagged=FLAGS.some(f=>f.cid===c.id)&&!MOD.dismissed.includes(c.id);return `<div class="cmt ${reply?'rep':''}" data-cid="${esc(c.id)}" data-own="${esc(c.owner)}"><div class="av" style="width:36px;height:36px;border-radius:12px;font-size:13px;margin:0">${esc(initials(nm))}</div><div style="flex:1"><p style="font-size:14px"><b>${esc(nm)}</b> <span class="mut">· ${esc(ago(c.at))}</span>${admin&&flagged?' <span class="chip c">Flagged</span>':''}</p>${c.removed?`<p class="mut" style="font-style:italic;font-size:14px">Comment removed by an admin${c.reason?`: ${esc(c.reason)}`:''}.</p>`:`<p style="font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.text)}</p>`}<div class="cact">${!c.removed&&!reply&&canWrite!==false&&me?'<button data-ca="reply">Reply</button>':''}${!c.removed&&me&&c.owner!==me?'<button data-ca="flag">Report</button>':''}${c.owner===me&&!c.removed?'<button data-ca="del">Delete</button>':''}${admin&&!c.removed?'<button data-ca="remove" class="danger">Remove</button>':''}${admin&&c.removed?'<button data-ca="restore">Restore</button>':''}${admin?'<button data-ca="purge" class="danger">Delete</button>':''}</div>${replyTo===c.id?composer(a.id,c.id):''}</div></div>`};
-  return `<article class="card ann" data-ann="${esc(a.id)}">${a.pinned?'<span class="chip a" style="margin-bottom:10px">📌 Pinned</span>':''}${safeUrl(a.img)?`<img src="${esc(safeUrl(a.img))}" alt="" class="annimg">`:''}<p class="mut" style="font-size:13px">${esc(fmtDate(a.at))} · BayaniHan team</p><h3 style="font-size:24px;margin-top:4px">${esc(a.title)}</h3><p style="margin-top:10px;white-space:pre-wrap">${esc(a.body)}</p>
+  return `<article class="card ann" data-ann="${esc(a.id)}">${a.pinned?'<span class="chip a" style="margin-bottom:10px">📌 Pinned</span>':''}${safeUrl(a.img)?`<img src="${esc(safeUrl(a.img))}" alt="" class="annimg" data-zoom title="Tap to view the full image">`:''}<p class="mut" style="font-size:13px">${esc(fmtDate(a.at))} · BayaniHan team</p><h3 style="font-size:24px;margin-top:4px">${esc(a.title)}</h3><p style="margin-top:10px;white-space:pre-wrap">${esc(a.body)}</p>
   ${admin?`<div class="cact" style="margin-top:10px"><button data-aa="edit">Edit</button><button data-aa="pin">${a.pinned?'Unpin':'Pin'}</button><button data-aa="del" class="danger">Delete</button></div>`:''}
   <div class="rxrow" style="margin-bottom:6px">${rxBar('ann:'+a.id)}<button type="button" class="tsh" data-share="ann|${esc(a.id)}">↗ Share</button></div>
   <div class="cmts"><p class="lbl" style="margin-bottom:8px">${cs.filter(c=>!c.removed).length} comment${cs.filter(c=>!c.removed).length===1?'':'s'}</p>${top.map(c=>one(c,false)+cs.filter(r=>r.parent===c.id).map(r=>one(r,true)).join('')).join('')}${me&&canWrite!==false?(replyTo?'':composer(a.id,null)):'<p class="mut" style="font-size:14px"><a href="#" data-signin>Sign in</a> to comment and reply.</p>'}</div></article>`}).join('');
