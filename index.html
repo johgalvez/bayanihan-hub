@@ -1042,14 +1042,14 @@ body{background:#fff}
    Every Firestore-style document lives as one row in public.docs (path "collection/id" -> data jsonb).
    Fill in your project URL and anon (public) key from Supabase: Project Settings -> API. */
 window.claude=(()=>{
- const SB_URL='https://ytnnbdnmcbichihgslus.supabase.co';
- const SB_KEY='sb_publishable_36Sg9JAUAGZLyzSv-1_WtA_BqQvczT2';
+ const SB_URL='https://YOUR-PROJECT-REF.supabase.co';
+ const SB_KEY='YOUR-SUPABASE-ANON-KEY';
  const LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
  const BUCKET='uploads';
  let P=null;
  const sb=()=>P||(P=(async()=>{
   const {createClient}=await import(LIB);
-  const c=createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
+  const c=createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',lock:async(_n,_t,fn)=>await fn()}});
   const {data:{session}}=await c.auth.getSession();
   const user=session?.user||null;
   let isAdmin=false;
@@ -1102,8 +1102,11 @@ window.claude=(()=>{
      try{const rows=ok(await F.sb.from('docs').select('path,data').in('path',ids.map(i=>'profiles/'+i)));rows.forEach(r=>{out[lastSeg(r.path)]={name:String(r.data?.name||'')}})}catch{}
      return out}}}
   if(name==='assets'){if(!F.user)return null;const {sb:c,user}=F;
+   const limit=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({message:'The upload took too long. Check your connection and try again.'}),ms))]);
    return {upload:async f=>{const key=`${user.id}/${Date.now()}-${String(f.name||'file').replace(/[^\w.-]/g,'_').slice(-60)}`;
-    ok(await c.storage.from(BUCKET).upload(key,f,{contentType:f.type||undefined,upsert:false}));
+    const r=await limit(c.storage.from(BUCKET).upload(key,f,{contentType:f.type||undefined,upsert:false,cacheControl:'3600'}),Math.max(45000,f.size/40));
+    if(r.error){const m=String(r.error.message||r.error);console.error('Supabase upload failed',r.error);
+     throw {message:/bucket not found/i.test(m)?'The “uploads” storage bucket is missing. Run the setup SQL in Supabase.':/row-level security|unauthorized|403/i.test(m)?'Upload was refused by Supabase storage rules. Sign out, sign in again and retry.':/exceeded|too large|413/i.test(m)?'That file is too large.':m}}
     return {id:key,url:c.storage.from(BUCKET).getPublicUrl(key).data.publicUrl}}}}
   return null}
  return {use,sb};
@@ -1480,7 +1483,7 @@ function renderStory(){const c=$('#storyCard');if(!c)return;
  <label class="check"><input type="checkbox" id="stOk" ${s.quote?'checked':''}><span class="req">BayaniHan may publish my name, story, photo and video on this site. If I am under 18, my parent or guardian agrees.</span></label>
  <p class="note err" id="stMsg" style="display:none" role="alert"></p>
  <div style="display:flex;gap:10px;margin-top:10px">${storyEdit?'<button type="button" class="btn ghost" id="stCancel">Cancel</button>':''}<span style="flex:1"></span><button class="btn mint" id="stSend">Send for review</button></div></form>`;
- const up=(kind,key)=>{const fi=document.createElement('input');fi.type='file';fi.accept=kind==='video'?'video/mp4,video/webm':'image/*';fi.onchange=async()=>{const f=fi.files[0];if(!f)return;if(f.size>20*1024*1024)return smsg('Files must be under 20 MB.');if(!assets)return smsg('Please sign in to upload.');smsg('Uploading…','');try{const r=await assets.upload(f);collectStory();story[key]=r.url||('/_blob/'+r.id);renderStory()}catch{smsg('Upload failed. Try a smaller file.')}};fi.click()};
+ const up=(kind,key)=>{const fi=document.createElement('input');fi.type='file';fi.accept=kind==='video'?'video/mp4,video/webm':'image/*';fi.onchange=async()=>{const f=fi.files[0];if(!f)return;if(f.size>20*1024*1024)return smsg('Files must be under 20 MB.');if(!assets)return smsg('Please sign in to upload.');smsg('Uploading…','');try{const r=await assets.upload(f);collectStory();story[key]=r.url||('/_blob/'+r.id);renderStory()}catch(x){console.error(x);smsg('Upload failed: '+(x&&x.message?x.message:'try a smaller file.'))}};fi.click()};
  $('#stPhoto').onclick=()=>up('image','photo');$('#stVideo').onclick=()=>up('video','video');
  $('#stCancel')&&($('#stCancel').onclick=()=>{storyEdit=false;renderStory()});
  $('#stForm').onsubmit=async e=>{e.preventDefault();const d=collectStory();
@@ -1607,7 +1610,7 @@ async function onPhoto(e){const f=e.target.files[0];e.target.value='';if(!f)retu
  if(!assets){regMsg('Photo upload is not available right now. Make sure you are signed in; if it continues, tell the BayaniHan team.');return}
  $('#ppImg').innerHTML='Uploading…';
  try{const r=await assets.upload(f);reg.photoUrl=r.url||('/_blob/'+r.id);$('#ppImg').innerHTML=`<img src="${esc(safeUrl(reg.photoUrl))}" alt="Your profile picture">`;$('#ppBtn').textContent='Change photo';regMsg('')}
- catch{$('#ppImg').innerHTML='Profile<br>picture';regMsg('Upload failed. Try a smaller photo.')}}
+ catch(x){console.error(x);$('#ppImg').innerHTML='Profile<br>picture';regMsg('Upload failed: '+(x&&x.message?x.message:'please try again.'))}}
 const val=id=>($('#'+id)?.value||'').trim();
 function collect(){const d=reg.d,m={fFirst:'first',fLast:'last',fNick:'nick',fBirth:'birth',fGender:'gender',fBrgy:'brgy',fStreet:'street',fStat:'stat',fSchool:'school',fGrade:'grade',fMobile:'mobile',fEmail:'email',fFb:'fb',fGName:'gname',fGRel:'grel',fGMob:'gmob',fEName:'ename',fEMob:'emob',fSkills:'skills',fAccess:'access',fWhy:'why'};
  for(const id in m)if($('#'+id))d[m[id]]=val(id);
@@ -1687,7 +1690,7 @@ $('#saveBtn').onclick=async()=>{if(!ref)return toast('Saving is not available he
 let pickCb=null;
 const pick=(kind,cb)=>{if(!assets){toast('Uploads are not available. Make sure you are signed in and the Supabase “uploads” bucket exists.');return}pickCb=cb;const fi=$('#fileIn');fi.accept=kind==='video'?'video/mp4,video/webm':'image/*';fi.click()};
 $('#fileIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!pickCb)return;if(f.size>20*1024*1024){toast('Files must be under 20 MB');return}
- toast('Uploading…');try{const r=await assets.upload(f);const u=r.url||('/_blob/'+r.id);const cb=pickCb;pickCb=null;cb(u);toast('Uploaded. Press Save for everyone.')}catch{toast('Upload failed. Try a smaller file.')}};
+ toast('Uploading…');try{const r=await assets.upload(f);const u=r.url||('/_blob/'+r.id);const cb=pickCb;pickCb=null;cb(u);toast('Uploaded. Press Save for everyone.')}catch(x){console.error(x);toast('Upload failed: '+(x&&x.message?x.message:'try a smaller file.'))}};
 /* generic list editor */
 let LK=null,WL=[];
 const openList=k=>{if(!editing)setEditing(true);LK=k;WL=structuredClone(cur(k));const s=LS[k];$('#lmTitle').textContent=s.t;$('#lmHint').textContent=s.hint||'Edit, reorder or remove items. Changes go live when you press Save for everyone.';drawList();$('#listM').classList.add('open')};
