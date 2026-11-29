@@ -708,10 +708,10 @@ body{background:#fff}
 .camstage{position:relative;border-radius:16px;overflow:hidden;background:#0F1530;aspect-ratio:16/10;display:grid;place-items:center}
 .camstage video,.camstage img{width:100%;height:100%;object-fit:contain;background:#0F1530}
 .camstage [hidden]{display:none}
-.camstage.port{aspect-ratio:9/16;width:min(100%,calc(62vh*9/16));margin:0 auto}
-.camstage.port #camV{object-fit:cover}
+.camstage.port{aspect-ratio:9/16;width:auto;max-width:100%;height:min(62vh,100%);margin:0 auto}
+.camstage #camV{object-fit:contain}
 @media (max-width:600px){#camM{padding:0}#camM .sheet{width:100%!important;max-width:none;height:100dvh;max-height:none;border-radius:0;display:flex;flex-direction:column;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
- #camM .camstage{flex:1;min-height:0;aspect-ratio:auto;width:100%}#camM .camstage.port{width:100%}}
+ #camM .camstage{flex:1;min-height:0;width:auto;max-width:100%;height:auto;max-height:100%;margin:0 auto;align-self:center}}
 .testi video{max-height:380px}
 .srv{display:grid;grid-template-columns:minmax(180px,260px) minmax(0,1fr);gap:16px;padding:14px;border:1px solid var(--line,#E4E8F5);border-radius:16px;margin-bottom:12px;background:#fff}
 .srvm{display:flex;flex-direction:column;gap:6px}.srvm video,.srvm img{width:100%;max-height:420px;border-radius:12px;background:#0F1530;object-fit:contain}
@@ -2155,8 +2155,11 @@ function camModal(){let m=$('#camM');if(m)return m;m=document.createElement('div
 function openCamera(mode){return new Promise(async(resolve,reject)=>{
  if(!navigator.mediaDevices?.getUserMedia)return reject({message:'This browser cannot open the camera here. Use Upload instead.',fallback:true});
  const m=camModal(),V=$('#camV'),I=$('#camI'),PV=$('#camP'),go=$('#camGo'),use=$('#camUse'),re=$('#camRetake'),msg=$('#camMsg'),rec=$('#camRec');
- let stream=null,facing='user',mr=null,parts=[],t0=0,tick=null,result=null,done=false,crop=false,raf=0;
- const cropRect=()=>{const w=V.videoWidth,h=V.videoHeight;if(w/h>9/16){const cw=Math.round(h*9/16);return [(w-cw)/2,0,cw,h]}const ch=Math.round(w*16/9);return [0,(h-ch)/2,w,ch]};
+ let stream=null,facing='user',mr=null,parts=[],t0=0,tick=null,result=null,done=false,raf=0;
+ // The preview box takes the camera's real shape, so what you see is exactly what is saved.
+ const fitCam=()=>{const st=$('.camstage',m);if(V.videoWidth&&V.videoHeight)st.style.aspectRatio=V.videoWidth+' / '+V.videoHeight};V.addEventListener('resize',fitCam);
+ // 360p: the shorter side becomes 360 and the whole frame is kept (no cropping)
+ const size360=()=>{const w=V.videoWidth||640,h=V.videoHeight||360,s=360/Math.min(w,h);return [Math.round(w*s/2)*2,Math.round(h*s/2)*2]};
  let port=false;
  const vid=mode==='video',MIN=5,MAX=30;
  $('#camT').textContent=vid?'Record a video (5 to 30 seconds)':'Take a photo';
@@ -2164,23 +2167,26 @@ function openCamera(mode){return new Promise(async(resolve,reject)=>{
  const finish=(val,err)=>{if(done)return;done=true;clearInterval(tick);try{mr&&mr.state!=='inactive'&&mr.stop()}catch{}stopStream();m.classList.remove('open');PV.pause();PV.removeAttribute('src');err?reject(err):resolve(val)};
  const live=()=>{V.hidden=false;I.hidden=true;PV.hidden=true;go.hidden=false;use.hidden=true;re.hidden=true;$('#camFlip').hidden=false;go.disabled=false;go.textContent=vid?'● Start recording':'📷 Take photo';msg.textContent=vid?'Hold your phone upright. Recording stops by itself at 30 seconds.':'Look at the camera and tap Take photo.';rec.hidden=true};
  const start=async()=>{stopStream();try{port=matchMedia('(orientation: portrait)').matches&&matchMedia('(pointer: coarse)').matches;$('.camstage',m).classList.toggle('port',port);
-  const lo=vid?360:720,hi=vid?640:1280;
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:port?lo:hi},height:{ideal:port?hi:lo},aspectRatio:{ideal:port?9/16:16/9}},audio:vid?{echoCancellation:true,noiseSuppression:true}:false});V.srcObject=stream;await V.play().catch(()=>{});
-  crop=port&&V.videoWidth>V.videoHeight;live()}
+  // Ask for the camera's normal full view. A small or forced size makes many phones crop the sensor, which looks zoomed in.
+  const vc={facingMode:facing,width:{ideal:port?720:1280},height:{ideal:port?1280:720}};
+  stream=await navigator.mediaDevices.getUserMedia({video:vc,audio:vid?{echoCancellation:true,noiseSuppression:true}:false}).catch(e=>{if(/Overconstrained/i.test(e.name))return navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:vid});throw e});
+  try{const tr=stream.getVideoTracks()[0],cap=tr.getCapabilities?.();if(cap&&cap.zoom&&cap.zoom.min!==undefined)await tr.applyConstraints({advanced:[{zoom:cap.zoom.min}]})}catch{}
+  V.srcObject=stream;await V.play().catch(()=>{});fitCam();live()}
   catch(x){finish(null,{message:/NotAllowed|Permission/i.test(x.name+x.message)?'Camera access was blocked. Allow the camera for this site in your browser settings, or use Upload instead.':/NotFound|Overconstrained/i.test(x.name)?'No camera was found on this device. Use Upload instead.':'The camera could not start: '+(x.message||x.name),fallback:true})}};
  $('#camX').onclick=()=>finish(null,{message:'',cancel:true});
  $('#camFlip').onclick=()=>{facing=facing==='user'?'environment':'user';start()};
  re.onclick=()=>{result=null;start()};
  use.onclick=()=>finish(result);
  go.onclick=async()=>{
-  if(!vid){const c=document.createElement('canvas'),[sx,sy,w,h]=crop?cropRect():[0,0,V.videoWidth||1280,V.videoHeight||720],s=Math.min(1,1280/Math.max(w,h));c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(V,sx,sy,w,h,0,0,c.width,c.height);
+  if(!vid){const c=document.createElement('canvas'),[sx,sy,w,h]=[0,0,V.videoWidth||1280,V.videoHeight||720],s=Math.min(1,1280/Math.max(w,h));c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(V,sx,sy,w,h,0,0,c.width,c.height);
    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));result=new File([b],'photo-'+Date.now()+'.jpg',{type:'image/jpeg'});
    I.src=URL.createObjectURL(b);I.hidden=false;V.hidden=true;go.hidden=true;$('#camFlip').hidden=true;re.hidden=false;use.hidden=false;msg.textContent='Happy with it? Tap Use this, or Retake.';stopStream();return}
   if(!mr||mr.state==='inactive'){
    const mime=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
    if(!mime)return finish(null,{message:'This browser cannot record video. Use Upload instead.',fallback:true});
    let src=stream;
-   if(port){const cv=document.createElement('canvas');cv.width=360;cv.height=640;const cx=cv.getContext('2d');const f=()=>{const [sx,sy,w,h]=cropRect();cx.drawImage(V,sx,sy,w,h,0,0,360,640);raf=requestAnimationFrame(f)};f();
+   {const cv=document.createElement('canvas');[cv.width,cv.height]=size360();const cx=cv.getContext('2d');
+    const f=()=>{const w=V.videoWidth,h=V.videoHeight;if(w&&h){const s=Math.min(cv.width/w,cv.height/h),dw=w*s,dh=h*s;if(Math.abs(dw-cv.width)>2||Math.abs(dh-cv.height)>2){cx.fillStyle='#000';cx.fillRect(0,0,cv.width,cv.height)}cx.drawImage(V,0,0,w,h,(cv.width-dw)/2,(cv.height-dh)/2,dw,dh)}raf=requestAnimationFrame(f)};f();
     src=cv.captureStream(30);stream.getAudioTracks().forEach(t=>src.addTrack(t))}
    parts=[];mr=new MediaRecorder(src,{mimeType:mime,videoBitsPerSecond:650000,audioBitsPerSecond:64000});mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
    mr.onstop=()=>{clearInterval(tick);cancelAnimationFrame(raf);const secs=(Date.now()-t0)/1000,type=mime.split(';')[0],b=new Blob(parts,{type});rec.hidden=true;
