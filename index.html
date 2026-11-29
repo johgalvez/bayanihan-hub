@@ -481,8 +481,33 @@ body{background:#fff}
 .mlist em{height:8px;border-radius:8px;background:var(--ice);overflow:hidden}.mlist em u{display:block;height:100%;background:linear-gradient(90deg,#4C6FE0,#7C6CE6);text-decoration:none}
 .mlist b{text-align:right}
 /* announcements */
-.ann{margin-bottom:18px;padding:24px}
+.ann{margin-bottom:24px;padding:0;overflow:hidden}
+.annside{padding:22px 24px;display:flex;flex-direction:column;min-width:0}
+.annhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.annav{width:44px;height:44px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;flex:none}.annav img{width:34px;height:34px;object-fit:contain}
+.annwho{flex:1 1 150px;min-width:150px}.annwho b,.annwho span{white-space:nowrap}.annwho b{display:block;font:700 15px Poppins}.annwho span{font-size:13px;color:var(--mut)}
+.annpin{margin:0}.annadm{margin:0 0 0 auto;gap:4px}.annadm button{padding:6px 8px}
+.annscroll{flex:1;min-height:0;overflow:auto;padding-top:14px;margin-right:-10px;padding-right:10px;scrollbar-width:thin}
+.anntitle{font-size:24px;line-height:1.25}.annbody{margin-top:10px;white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
+.annrx{margin:16px 0 4px}.ann .cmts{margin-top:14px}.anncount{margin-bottom:6px}.annempty{font-size:14px;padding:6px 0 10px}
+.anncompose{padding-top:12px;border-top:1px solid var(--line);margin-top:8px}
+.anncompose textarea{min-height:46px}
+.annavb{font:800 15px Poppins;color:var(--blue)}
+.anncompose .compose{display:flex;gap:10px;align-items:flex-end}.anncompose .compose textarea{flex:1;min-height:46px;height:46px;resize:none;border-radius:14px;padding:12px 14px;transition:height .15s}
+.anncompose .compose textarea:focus{height:90px}.anncompose .compose>div{flex:none}
+.annmedia{position:relative;background:var(--ice);display:flex;align-items:center;justify-content:center;min-width:0}
+.annmedia .annimg{margin:0;border-radius:0;width:100%;height:auto;max-height:none;background:none}
+.annzoom{position:absolute;right:12px;bottom:12px;background:rgba(10,14,40,.6);color:#fff;font:600 12px Inter;padding:6px 10px;border-radius:99px;pointer-events:none;opacity:0;transition:opacity .2s}
+.annmedia:hover .annzoom{opacity:1}
+@media (min-width:821px){
+ .ann.hasimg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(330px,1fr);align-items:stretch}
+ .ann.hasimg .annmedia{min-height:460px}
+ .ann.hasimg .annside{height:0;min-height:100%}
+ .ann.hasimg .annmedia .annimg{height:100%;object-fit:contain}
+}
+@media (max-width:820px){.annmedia .annimg{max-height:80vh;object-fit:contain}.annside{padding:18px}.annzoom{opacity:1}}
 .annimg{display:block;width:100%;height:auto;max-height:780px;object-fit:contain;background:var(--ice);border-radius:16px;margin-bottom:14px;cursor:zoom-in}
+.ann:not(.hasimg) .annscroll{overflow:visible}
 .imgbox{position:fixed;inset:0;z-index:2600;background:rgba(5,8,20,.92);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out;animation:fadein .2s}
 .imgbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .imgbox button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer}
@@ -1943,10 +1968,13 @@ function renderAnn(){admSoon();renderHomeNews();const box=$('#annList');if(!box)
  const list=[...ANN].sort((a,b)=>(!!b.pinned-!!a.pinned)||String(b.at).localeCompare(String(a.at)));
  box.innerHTML=list.map(a=>{const cs=C.filter(c=>c.ann===a.id).sort((x,y)=>String(x.at).localeCompare(String(y.at)));const top=cs.filter(c=>!c.parent);
   const one=(c,reply)=>{const nm=c.owner===me?'You':NAMES[c.owner]||'Community member',flagged=FLAGS.some(f=>f.cid===c.id)&&!MOD.dismissed.includes(c.id);return `<div class="cmt ${reply?'rep':''}" data-cid="${esc(c.id)}" data-own="${esc(c.owner)}"><div class="av" style="width:36px;height:36px;border-radius:12px;font-size:13px;margin:0">${esc(initials(nm))}</div><div style="flex:1"><p style="font-size:14px"><b>${esc(nm)}</b> <span class="mut">· ${esc(ago(c.at))}</span>${admin&&flagged?' <span class="chip c">Flagged</span>':''}</p>${c.removed?`<p class="mut" style="font-style:italic;font-size:14px">Comment removed by an admin${c.reason?`: ${esc(c.reason)}`:''}.</p>`:`<p style="font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.text)}</p>`}<div class="cact">${!c.removed&&!reply&&canWrite!==false&&me?'<button data-ca="reply">Reply</button>':''}${!c.removed&&me&&c.owner!==me?'<button data-ca="flag">Report</button>':''}${c.owner===me&&!c.removed?'<button data-ca="del">Delete</button>':''}${admin&&!c.removed?'<button data-ca="remove" class="danger">Remove</button>':''}${admin&&c.removed?'<button data-ca="restore">Restore</button>':''}${admin?'<button data-ca="purge" class="danger">Delete</button>':''}</div>${replyTo===c.id?composer(a.id,c.id):''}</div></div>`};
-  return `<article class="card ann" data-ann="${esc(a.id)}">${a.pinned?'<span class="chip a" style="margin-bottom:10px">📌 Pinned</span>':''}${safeUrl(a.img)?`<img src="${esc(safeUrl(a.img))}" alt="" class="annimg" data-zoom title="Tap to view the full image">`:''}<p class="mut" style="font-size:13px">${esc(fmtDate(a.at))} · BayaniHan team</p><h3 style="font-size:24px;margin-top:4px">${esc(a.title)}</h3><p style="margin-top:10px;white-space:pre-wrap">${esc(a.body)}</p>
-  ${admin?`<div class="cact" style="margin-top:10px"><button data-aa="edit">Edit</button><button data-aa="pin">${a.pinned?'Unpin':'Pin'}</button><button data-aa="del" class="danger">Delete</button></div>`:''}
-  <div class="rxrow" style="margin-bottom:6px">${rxBar('ann:'+a.id)}<button type="button" class="tsh" data-share="ann|${esc(a.id)}">↗ Share</button></div>
-  <div class="cmts"><p class="lbl" style="margin-bottom:8px">${cs.filter(c=>!c.removed).length} comment${cs.filter(c=>!c.removed).length===1?'':'s'}</p>${top.map(c=>one(c,false)+cs.filter(r=>r.parent===c.id).map(r=>one(r,true)).join('')).join('')}${me&&canWrite!==false?(replyTo?'':composer(a.id,null)):'<p class="mut" style="font-size:14px"><a href="#" data-signin>Sign in</a> to comment and reply.</p>'}</div></article>`}).join('');
+  const im=safeUrl(a.img),nc=cs.filter(c=>!c.removed).length;
+  return `<article class="card ann${im?' hasimg':''}" data-ann="${esc(a.id)}">${im?`<div class="annmedia"><img src="${esc(im)}" alt="Image for ${esc(a.title)}" class="annimg" data-zoom title="Tap to view the full image"><span class="annzoom" aria-hidden="true">⤢ Tap to enlarge</span></div>`:''}
+  <div class="annside"><div class="annhead"><div class="annav"><img src="img/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'BH',className:'annavb'}))"></div><div class="annwho"><b>BayaniHan team</b><span>${esc(fmtDate(a.at))}</span></div>${a.pinned?'<span class="chip a annpin">📌 Pinned</span>':''}${admin?`<div class="cact annadm"><button data-aa="edit">Edit</button><button data-aa="pin">${a.pinned?'Unpin':'Pin'}</button><button data-aa="del" class="danger">Delete</button></div>`:''}</div>
+  <div class="annscroll"><h3 class="anntitle">${esc(a.title)}</h3><p class="annbody">${esc(a.body)}</p>
+  <div class="rxrow annrx">${rxBar('ann:'+a.id)}<button type="button" class="tsh" data-share="ann|${esc(a.id)}">↗ Share</button></div>
+  <div class="cmts"><p class="lbl anncount">💬 ${nc} comment${nc===1?'':'s'}</p>${top.length?top.map(c=>one(c,false)+cs.filter(r=>r.parent===c.id).map(r=>one(r,true)).join('')).join(''):'<p class="mut annempty">No comments yet. Be the first to share your thoughts.</p>'}</div></div>
+  <div class="anncompose">${me&&canWrite!==false?(replyTo?'':composer(a.id,null)):'<p class="mut" style="font-size:14px"><a href="#" data-signin>Sign in</a> to comment and reply.</p>'}</div></div></article>`}).join('');
  resolveNames([...new Set(C.map(c=>c.owner))]);renderFlags();paintReacts(box);annDeepLink()}
 let annAsked=false;function annDeepLink(){if(annAsked)return;const id=new URLSearchParams(location.search).get('ann');if(!id||!ANN.some(a=>a.id===id))return;annAsked=true;history.replaceState(null,'',location.pathname+'#announcements');if(typeof go==='function')try{go('announcements')}catch{}setTimeout(()=>{const t=document.querySelector(`[data-ann="${CSS.escape(id)}"]`);if(t){t.scrollIntoView({block:'start'});t.style.outline='3px solid var(--blue)';setTimeout(()=>t.style.outline='',2500)}},500)}
 const composer=(ann,parent)=>`<form class="compose" data-cann="${esc(ann)}" data-cpar="${esc(parent||'')}"><textarea maxlength="600" placeholder="${parent?'Write a reply…':'Write a comment…'}" aria-label="${parent?'Reply':'Comment'}"></textarea><div style="display:flex;gap:8px;justify-content:flex-end">${parent?'<button type="button" class="btn sm ghost" data-ca="cancel">Cancel</button>':''}<button class="btn sm">${parent?'Reply':'Comment'}</button></div></form>`;
