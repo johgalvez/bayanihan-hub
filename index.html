@@ -1579,7 +1579,7 @@ const fieldHTML=[
  <div class="f"><label for="fSkills">Skills or experience (optional)</label><textarea id="fSkills" maxlength="500" placeholder="Clubs, SK work, design, languages…">${esc(v('skills'))}</textarea></div>
  <div class="f"><label for="fAccess">Accessibility or other needs we should plan for (optional)</label><input id="fAccess" maxlength="200" value="${esc(v('access'))}"></div>
  <div class="f"><label class="req" for="fWhy">Why do you want to join?</label><textarea id="fWhy" maxlength="600">${esc(v('why'))}</textarea></div>`,
- ()=>{const a=ageOf(v('birth')),d=reg.d;return `<p class="lbl" style="margin-bottom:8px">Terms and conditions</p><div class="terms" tabindex="0">${TERMS}</div>
+ ()=>{const a=ageOf(v('birth')),d=reg.d;return `<p class="lbl" style="margin-bottom:8px">Terms and conditions</p><div class="terms" tabindex="0">${termsHTML()}</div>
  <label class="check"><input type="checkbox" id="cTerms" ${d.cTerms?'checked':''}><span class="req">I have read and agree to the terms and conditions.</span></label>
  <label class="check"><input type="checkbox" id="cPriv" ${d.cPriv?'checked':''}><span class="req">I consent to BayaniHan processing my details for volunteer coordination under the Data Privacy Act (RA 10173).</span></label>
  <label class="check"><input type="checkbox" id="cCode" ${d.cCode?'checked':''}><span class="req">I will follow the code of conduct and safety rules, including daytime, supervised field work only.</span></label>
@@ -1624,7 +1624,7 @@ function check(){const d=reg.d,bad=[];$$('#regForm .bad').forEach(e=>e.classList
  if(reg.step===2){if(!d.days.length)bad.push('Choose at least one time you can help.');if(!d.interests.length)bad.push('Choose at least one thing you’d like to do.');if(!d.why)flag('fWhy','Tell us briefly why you want to join.')}
  if(reg.step===3){const a=ageOf(d.birth);if(!d.cTerms||!d.cPriv||!d.cCode)bad.push('Please agree to the terms, the privacy consent and the code of conduct.');if(a!==null&&a<18&&!d.cGuard)bad.push('Please confirm your parent or guardian’s consent.')}
  if(bad.length){regMsg(bad.join(' '));$('#regForm .bad')?.focus();return false}return true}
-async function next(){collect();if(!check())return;if(reg.step<3){reg.step++;renderReg();$('#register').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+async function next(){collect();if(!check())return;if(reg.step<3){reg.step++;try{renderReg()}catch(x){console.error(x);reg.step--;renderReg();regMsg('Something went wrong opening the next step. Please refresh and try again.');return}$('#register').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
  const d=reg.d,a=ageOf(d.birth);
  const doc={first:d.first,last:d.last,nick:d.nick,birth:d.birth,age:a,gender:d.gender,brgy:d.brgy,street:d.street,stat:d.stat,school:d.school,grade:d.grade,mobile:d.mobile,email:d.email,fb:d.fb,guardian:a<18?{name:d.gname,rel:d.grel,mobile:d.gmob}:null,emergency:{name:d.ename,mobile:d.emob},days:d.days,interests:d.interests,skills:d.skills,access:d.access,why:d.why,photo:reg.photoUrl,consent:{terms:true,privacy:true,code:true,guardian:a<18?!!d.cGuard:null,at:new Date().toISOString()},showOnWall:!!d.cWall,quoteOk:!!d.cQuote,submittedAt:new Date().toISOString()};
  $('#regNext').disabled=true;$('#regNext').textContent='Sending…';
