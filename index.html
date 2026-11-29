@@ -784,6 +784,89 @@ body{background:#fff}
 .sitebanner.amb{background:var(--amber2);color:#7A4B00}
 @media(max-width:980px){.admwrap{grid-template-columns:minmax(0,1fr)}.admside{position:static;display:flex;overflow-x:auto;gap:4px;padding:6px}.admside h2{display:none}.admside a{white-space:nowrap;flex:none}.acols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.tools #dashBtn{display:none!important}.atable thead{display:none}.atable tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.atable td{border:0;padding:3px 0}.atable td.r{text-align:left}.hbar{grid-template-columns:110px minmax(0,1fr) 40px}}
+/* ---- reactions ---- */
+.rx{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.rxb{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line,#E4E8F5);background:#fff;font:600 13px Inter,system-ui;color:#3A4466;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.rxb span{font-size:16px;line-height:1}.rxb b{min-width:0;font-weight:700}.rxb b:empty{display:none}
+.rxb:hover{background:#F4F6FF;transform:translateY(-1px)}.rxb.on{background:#EEF1FF;border-color:#9AA9F2;color:#3346B8}
+.rxb.pop span{animation:rxpop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes rxpop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+.rxfly{position:fixed;z-index:3000;font-size:22px;pointer-events:none;animation:rxfly 1.1s ease-out forwards}
+@keyframes rxfly{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-90px) scale(1.25) rotate(var(--r,8deg))}}
+.testi .tdel{background:none;border:0;color:var(--coral,#E5534B);font:600 12px Inter;cursor:pointer;padding:6px 0;margin-top:8px;align-self:flex-start}
+.armed{background:#FDE7E5!important;color:#C2453A!important;border-radius:8px;padding:6px 10px!important}
+/* ---- testimonial video thumbnail ---- */
+.tthumb{position:relative;display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:#0F1530;cursor:pointer;aspect-ratio:4/5;max-height:340px;margin-bottom:12px}
+.tthumb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:transform .5s}
+.tthumb:hover video{transform:scale(1.04)}
+.tthumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,14,40,.6))}
+.tplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);color:#3346B8;display:grid;place-items:center;font-size:20px;padding-left:4px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:1;transition:transform .2s}
+.tthumb:hover .tplay{transform:translate(-50%,-50%) scale(1.08)}
+.tlen{position:absolute;right:10px;bottom:10px;z-index:1;color:#fff;font:700 12px Inter;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:99px}.tlen:empty{display:none}
+/* ---- full-screen viewer ---- */
+html.reel-lock,html.reel-lock body{overflow:hidden!important}
+.reel{position:fixed;inset:0;z-index:2500;background:#05070F;display:none;align-items:center;justify-content:center;color:#fff;touch-action:none}
+.reel.open{display:flex}
+.rbg{position:absolute;inset:-40px;background:radial-gradient(circle at 30% 20%,#2A3A8F,transparent 60%),radial-gradient(circle at 80% 80%,#145E55,transparent 55%),#05070F;background-size:cover;background-position:center;filter:blur(40px) brightness(.45);opacity:.9}
+.rstage{position:relative;height:100dvh;max-width:100vw;background:#000;overflow:hidden;transition:transform .25s,opacity .25s}
+@media (min-width:641px){.rstage{height:calc(100dvh - 40px);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
+.rstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.rstage.in-up{animation:rin-up .35s cubic-bezier(.2,.8,.2,1)}.rstage.in-dn{animation:rin-dn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes rin-up{from{transform:translateY(60px);opacity:.2}to{transform:none;opacity:1}}@keyframes rin-dn{from{transform:translateY(-60px);opacity:.2}to{transform:none;opacity:1}}
+.rstage.bump{animation:rbump .3s}@keyframes rbump{30%{transform:translateY(-10px)}70%{transform:translateY(6px)}}
+.rtap{position:absolute;inset:0;z-index:1}
+.rbig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:76px;height:76px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;font-size:30px;padding-left:6px;cursor:pointer;backdrop-filter:blur(6px)}
+.rbig[hidden],.rend[hidden],.rhint[hidden]{display:none!important}
+.rheart{position:absolute;z-index:3;font-size:90px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.3)}
+.rheart.go{animation:rheart .9s ease-out}@keyframes rheart{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}60%{opacity:1;transform:translate(-50%,-60%) scale(1)}100%{opacity:0;transform:translate(-50%,-110%) scale(.9)}}
+.rtop{position:absolute;left:0;right:0;top:0;z-index:4;padding:12px 14px 30px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+.rseg{display:flex;gap:4px;margin-bottom:10px}.rseg i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}.rseg u{display:block;height:100%;background:#fff;text-decoration:none}
+.rbar{display:flex;justify-content:space-between;align-items:center}.rcount{font:700 13px Inter;opacity:.9}.rbtns{display:flex;gap:8px}
+.rbtn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(10,14,30,.42);color:#fff;font-size:17px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);transition:background .15s,transform .15s}
+.rbtn:hover{background:rgba(255,255,255,.28)}.rbtn.hot{background:#fff;color:#111}
+.rbtn.big{width:52px;height:auto;padding:8px 0;border-radius:16px;display:flex;flex-direction:column;gap:2px;font-size:20px}.rbtn small{font:700 11px Inter}
+.rinfo{position:absolute;left:0;right:76px;bottom:0;z-index:4;padding:60px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);pointer-events:none}
+.rwho{display:flex;gap:10px;align-items:center;margin-bottom:8px}.rwho .av{width:42px;height:42px;border-radius:14px;font-size:14px;margin:0;border:2px solid rgba(255,255,255,.8)}
+.rwho b{display:block;font:800 16px Poppins}.rwho span{font-size:13px;opacity:.85}
+.rinfo q{display:block;font-size:15px;line-height:1.5;max-height:7.5em;overflow:auto;pointer-events:auto;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.rrail{position:absolute;right:10px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px}
+.rx.vert{flex-direction:column;gap:12px;margin:0}
+.rx.vert .rxb{flex-direction:column;width:52px;height:auto;padding:9px 0 7px;gap:3px;border-radius:16px;background:rgba(10,14,30,.42);border:1px solid rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(10px);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.rx.vert .rxb span{font-size:24px}.rx.vert .rxb b{font-size:12px}.rx.vert .rxb b:empty{display:block}.rx.vert .rxb b:empty::before{content:"0";opacity:.6}
+.rx.vert .rxb.on{background:rgba(255,255,255,.95);color:#111}.rx.vert .rxb:hover{transform:scale(1.06)}
+.rnav{position:absolute;right:max(18px,calc(50vw - var(--rw,300px) - 78px));z-index:6;width:54px;height:54px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(8px);transition:background .15s,opacity .15s}
+.rnav svg{width:26px;height:26px}.rnav:hover{background:rgba(255,255,255,.28)}.rnav:disabled{opacity:.25;cursor:default}
+.rnav.up{top:calc(50% - 64px)}.rnav.dn{top:calc(50% + 10px)}
+@media (max-width:640px){.rnav{display:none}}
+.rend{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:rgba(5,7,15,.78);backdrop-filter:blur(6px);padding:20px}
+.rend h3{font:800 24px Poppins;color:#fff}.rend p{opacity:.8}.rend div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.rhint{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);z-index:8;background:rgba(0,0,0,.6);padding:10px 16px;border-radius:99px;font:600 14px Inter;pointer-events:none;animation:rhint 1.4s ease-in-out infinite}
+@keyframes rhint{50%{transform:translate(-50%,-10px)}}
+@media (prefers-reduced-motion:reduce){.rstage.in-up,.rstage.in-dn,.rhint,.rheart.go,.rxfly{animation:none}}
+.acmt{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line,#E4E8F5)}.acmt:first-of-type{border-top:0}
+.acmt p{font-size:14px}.acmt .cact{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+/* ---- share sheet ---- */
+.shm{z-index:2700}
+.shsheet{width:min(960px,100%)!important;max-height:min(92dvh,860px);overflow:auto;padding:22px 24px 24px}
+.shgrab{display:none}.shhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.shhead h3{font:800 22px Poppins}
+.shbody{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start}
+.shprev{display:flex;flex-direction:column;gap:10px;align-items:stretch;position:sticky;top:0}.shprev canvas{width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px rgba(40,50,120,.25);background:#3F5BD8}
+.shside .lbl{margin-bottom:8px}.shtpl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chipbtn{height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--line,#E4E8F5);background:#fff;font:600 13px Inter;color:#3A4466;cursor:pointer}.chipbtn.on{background:#3F5BD8;border-color:#3F5BD8;color:#fff}
+#shTxt{width:100%;min-height:170px;border:1px solid var(--line,#E4E8F5);border-radius:14px;padding:12px 14px;font:15px/1.5 Inter;resize:vertical}
+.shnote{font-size:12.5px;margin:8px 0 14px}
+.shgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shbtn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-radius:16px;border:1px solid var(--line,#E4E8F5);background:#fff;font:700 13px Inter;color:#1B2340;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.shbtn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(40,50,120,.12)}.shbtn[hidden]{display:none}.shbtn:disabled{opacity:.6}
+.shi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:#F1F4FF}.shi svg{width:24px;height:24px}
+.shbtn.fb{grid-column:span 2;flex-direction:row;justify-content:center;background:#1877F2;border-color:#1877F2;color:#fff;font-size:15px}.shbtn.fb .shi{background:rgba(255,255,255,.18);color:#fff}
+.shbtn.native{background:linear-gradient(135deg,#3F5BD8,#1FA68C);border:0;color:#fff}.shbtn.native .shi{background:rgba(255,255,255,.2)}
+.shbtn.ms .shi{color:#A033FF;background:#F4EAFF}.shbtn.wa .shi{color:#25D366;background:#E7FAEF}.shbtn.x .shi{color:#111;background:#EEF0F3}
+@media (max-width:720px){.shm{align-items:flex-end;padding:0}.shsheet{border-radius:24px 24px 0 0!important;max-height:92dvh;padding:10px 16px calc(18px + env(safe-area-inset-bottom))}
+ .shgrab{display:block;width:44px;height:5px;border-radius:5px;background:#D5DAEA;margin:0 auto 10px}
+ .shbody{grid-template-columns:1fr;gap:14px}.shprev{position:static;flex-direction:row;align-items:center}.shprev canvas{width:120px;border-radius:12px;flex:none}.shprev .btn{flex:1}
+ #shTxt{min-height:130px}.shgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.shbtn.fb{grid-column:1/-1}}
+.tsh{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line,#E4E8F5);background:#fff;font:600 13px Inter;color:#1877F2;cursor:pointer}.tsh:hover{background:#EEF4FF}
+.rxrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}.rxrow .rx{margin:0}
 </style>
 </head>
 <body>
@@ -1227,7 +1310,8 @@ window.claude=(()=>{
     const r=await limit(c.storage.from(BUCKET).upload(key,f,{contentType:f.type||undefined,upsert:false,cacheControl:'3600'}),Math.max(45000,f.size/40));
     if(r.error){const m=String(r.error.message||r.error);console.error('Supabase upload failed',r.error);
      throw {message:/bucket not found/i.test(m)?'The “uploads” storage bucket is missing. Run the setup SQL in Supabase.':/row-level security|unauthorized|403/i.test(m)?'Upload was refused by Supabase storage rules. Sign out, sign in again and retry.':/exceeded|too large|413/i.test(m)?'That file is too large.':m}}
-    return {id:key,url:c.storage.from(BUCKET).getPublicUrl(key).data.publicUrl}}}}
+    return {id:key,url:c.storage.from(BUCKET).getPublicUrl(key).data.publicUrl}},
+    remove:async url=>{const m=String(url||'').match(/\/object\/public\/[^/]+\/([^?#]+)/);if(!m)return;const r=await c.storage.from(BUCKET).remove([decodeURIComponent(m[1])]);if(r.error)throw r.error}}}
   return null}
  return {use,sb};
 })();
@@ -1349,7 +1433,7 @@ const LS={
  roles:{t:'User groups',hint:'Features: one per line as “Title: description”. Screens: one caption per line. To change a screenshot, close this and click the picture.',f:[F('name','Group name'),F('feats','Features','textarea'),F('screens','Screen captions','textarea'),F('descs','Screen explanations (one per line, same order as the captions)','textarea'),F('more','Screen details (one line per screen; separate points with | and start each with a label and a colon)','textarea'),F('note','Note')],b:{name:'New group',key:'x',files:'',feats:'',screens:'',descs:'',more:'',note:''},min:1},
  videos:{t:'Videos',hint:'Upload an MP4 or WebM under 20 MB, or add an https link that opens in a new tab. Chapters: one per line, like “0:20 What happens”.',f:[F('title','Title'),F('desc','Description','textarea'),F('src','Video file','video'),F('poster','Cover image','image'),F('ext','External link (https://)','url'),F('chapters','Chapters','textarea')],b:{title:'New video',desc:'',src:'',poster:'',ext:'',chapters:''},min:0},
  deck:{t:'Pitch deck slides',hint:'One image per slide (16:9). Upload a new image to replace a slide.',f:[F('img','Slide image','image'),F('title','Slide title')],b:{img:'',title:'New slide'}},
- testimonials:{t:'Testimonials',hint:'Add only real testimonials, with the person’s permission. A video is optional: 15 to 60 seconds, converted to 360p before upload.',f:[F('quote','Testimonial','textarea'),F('name','Name'),F('role','Role or barangay'),F('photo','Photo','image'),F('video','Video file (optional)','video'),F('ext','Video link (optional, https://)','url'),F('desc','Video description (optional)','textarea')],b:{quote:'',name:'',role:'',photo:'',video:'',ext:'',desc:''}},
+ testimonials:{t:'Testimonials',hint:'Add only real testimonials, with the person’s permission. A video is optional: 5 to 30 seconds, converted to 360p before upload.',f:[F('quote','Testimonial','textarea'),F('name','Name'),F('role','Role or barangay'),F('photo','Photo','image'),F('video','Video file (optional)','video'),F('ext','Video link (optional, https://)','url'),F('desc','Video description (optional)','textarea')],b:{quote:'',name:'',role:'',photo:'',video:'',ext:'',desc:''}},
  impact:{t:'Impact',f:[F('n','Number'),F('h','Group'),F('t','Benefit','textarea')],b:{n:'0',h:'New group',t:''}},
  targets:{t:'Targets',f:[F('a','Area'),F('t','Target','textarea'),F('by','By')],b:{a:'New area',t:'',by:''}},
  safeguards:{t:'Safeguards',f:[F('h','Title'),F('t','Text','textarea'),F('c','Colour','select',COL)],b:{h:'New safeguard',t:'',c:'Mint'}},
@@ -1381,9 +1465,9 @@ const avatar=(name,photo,i)=>{const p=safeUrl(photo);return `<div class="av" sty
 const ICONS=['<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>','<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>','<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>','<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>','<circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/>'];
 const ico=(c,i)=>`<div class="ico ${CCLS[c]||'c-blue'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${ICONS[i%ICONS.length]}</svg></div>`;
 const peso=n=>'₱'+(Number(String(n).replace(/[^\d.]/g,''))||0).toLocaleString('en-US');
-const testiCard=(t,i,src)=>{const v=safeUrl(t.video),x=safeUrl(t.ext),ph=safeUrl(t.photo);return `<div class="card glow testi tilt"><span class="mark">“</span>${v?`<video src="${esc(v)}" controls playsinline preload="metadata"${ph?` poster="${esc(ph)}"`:''}></video>`:''}<q>${esc(t.quote)}</q>${!v&&x?`<button class="btn sm soft play" data-testi="${src}:${i}">▶ Open video</button>`:''}<div class="by">${avatar(t.name,t.photo,i)}<div><b>${esc(t.name)}</b><p class="mut" style="font-size:14px">${esc(t.role)}</p></div></div></div>`};
+const testiCard=(t,i,src)=>{const v=safeUrl(t.video),x=safeUrl(t.ext),ph=safeUrl(t.photo),k=tKey(t,src);return `<div class="card glow testi tilt" data-tk="${esc(k)}"><span class="mark">“</span>${v?`<button type="button" class="tthumb" data-reel="${esc(k)}" aria-label="Play the video from ${esc(t.name)}"><video src="${esc(v)}#t=0.6" muted playsinline preload="metadata"${ph?` poster="${esc(ph)}"`:''} tabindex="-1"></video><span class="tplay" aria-hidden="true">▶</span><span class="tlen" data-tlen></span></button>`:''}<q>${esc(t.quote)}</q>${!v&&x?`<button class="btn sm soft play" data-testi="${src}:${i}">▶ Open video</button>`:''}<div class="by">${avatar(t.name,t.photo,i)}<div><b>${esc(t.name)}</b><p class="mut" style="font-size:14px">${esc(t.role)}</p></div></div><div class="rxrow">${rxBar(k)}<button type="button" class="tsh" data-share="reel|${esc(k)}" aria-label="Share this story">↗ Share</button></div>${admin&&src==='P'&&t.id?`<button type="button" class="tdel" data-tdel="${esc(t.id)}">Delete this testimonial</button>`:''}</div>`};
 function renderHomeTesti(){const el=$('#homeTesti');if(!el)return;const L=[...PUB.map((t,i)=>[t,'P',i]),...cur('testimonials').map((t,i)=>[t,'L',i])].slice(0,3);
- el.innerHTML=L.length?L.map(([t,s,i])=>testiCard(t,i,s)).join('')+(L.length<3?`<a class="card testi ph" href="#share"><span class="mark">“</span><q>Your story could be here. Take a photo or record a short video right from your phone.</q><div class="by"><div class="av ghost">+</div><div><b>Share your story</b><p class="mut" style="font-size:14px">Reviewed by an admin before it appears</p></div></div></a>`:''):`<a class="card testi ph" href="#share" style="grid-column:1/-1"><span class="mark">“</span><q>Be the first to share what BayaniHan means to you. Take a photo or record a short video right from your phone.</q><div class="by"><div class="av ghost">+</div><div><b>Share your story</b><p class="mut" style="font-size:14px">Reviewed by an admin before it appears</p></div></div></a>`;bindFx()}
+ el.innerHTML=L.length?L.map(([t,s,i])=>testiCard(t,i,s)).join('')+(L.length<3?`<a class="card testi ph" href="#share"><span class="mark">“</span><q>Your story could be here. Take a photo or record a short video right from your phone.</q><div class="by"><div class="av ghost">+</div><div><b>Share your story</b><p class="mut" style="font-size:14px">Reviewed by an admin before it appears</p></div></div></a>`:''):`<a class="card testi ph" href="#share" style="grid-column:1/-1"><span class="mark">“</span><q>Be the first to share what BayaniHan means to you. Take a photo or record a short video right from your phone.</q><div class="by"><div class="av ghost">+</div><div><b>Share your story</b><p class="mut" style="font-size:14px">Reviewed by an admin before it appears</p></div></div></a>`;bindFx();paintReacts(el);reelDeepLink()}
 function renderHomeNews(){const el=$('#homeNews');if(!el)return;
  if(!db){el.innerHTML='<div class="card"><p class="mut">News will appear here once the site is connected.</p></div>';return}
  const C=allComments(),L=[...ANN].sort((a,b)=>(!!b.pinned-!!a.pinned)||String(b.at).localeCompare(String(a.at))).slice(0,3);
@@ -1413,7 +1497,7 @@ const R={
   const html=L0.map((t,i)=>card(t,i,'L')).join('')+PUB.map((t,i)=>card(t,i,'P')).join('');
   const ph=Math.max(0,3-L.length);return html+Array.from({length:ph},(_,i)=>`<a class="card testi ph" href="#share"><span class="mark">“</span><q>${['Your story could be here.','How has BayaniHan helped your barangay?','Volunteered with us? Tell others why.'][i%3]}</q><div class="by"><div class="av ghost">+</div><div><b>Share your story</b><p class="mut" style="font-size:14px">Reviewed by an admin before it appears</p></div></div></a>`).join('')}
 };
-function renderList(k){if(k==='testimonials')renderHomeTesti();if(k==='carousel')return renderCarousel();if(k==='roles')return renderRole();if(k==='videos')return renderVideos();if(k==='budget')return renderBudget();if(k==='safeplaces')return renderMap();if(k==='deck')return renderDeck();const el=$('#L-'+k);if(el&&R[k]){el.innerHTML=R[k](cur(k));if(k==='stats')countUp();watchReveal();bindFx()}}
+function renderList(k){if(k==='testimonials')renderHomeTesti();if(k==='carousel')return renderCarousel();if(k==='roles')return renderRole();if(k==='videos')return renderVideos();if(k==='budget')return renderBudget();if(k==='safeplaces')return renderMap();if(k==='deck')return renderDeck();const el=$('#L-'+k);if(el&&R[k]){el.innerHTML=R[k](cur(k));if(k==='stats')countUp();watchReveal();bindFx();if(k==='testimonials')paintReacts(el)}}
 const renderBudget=()=>{const L=cur('budget'),amt=L.map(b=>Number(String(b.amount).replace(/[^\d.]/g,''))||0),tot=amt.reduce((a,b)=>a+b,0)||1;
  $('#bStack').innerHTML=L.map((b,i)=>`<i style="width:${amt[i]/tot*100}%;background:${CMAP[b.c]||'var(--blue)'}"></i>`).join('');
  $('#bLegend').innerHTML=L.map((b,i)=>`<span><i style="background:${CMAP[b.c]||'var(--blue)'}"></i>${Math.round(amt[i]/tot*1000)/10}%</span>`).join('');
@@ -1615,11 +1699,11 @@ function renderStory(){const c=$('#storyCard');if(!c)return;
  <div class="f"><label class="req" for="stQuote">Your story (up to 400 characters)</label><textarea id="stQuote" maxlength="400">${esc(s.quote||'')}</textarea></div>
  <div class="pp" style="margin-bottom:12px"><div class="ppimg" id="stPh" style="width:72px;height:72px;border-radius:20px">${safeUrl(story.photo)?`<img src="${esc(story.photo)}" alt="">`:'Photo'}</div><div class="mediabtns"><button type="button" class="btn sm mint" id="stCamP">📷 ${story.photo?'Retake photo':'Take a photo'}</button><button type="button" class="btn sm soft" id="stPhoto">🖼️ Upload photo</button><button type="button" class="btn sm mint" id="stCamV">🎥 ${story.video?'Record again':'Record video'}</button><button type="button" class="btn sm soft" id="stVideo">⬆️ Upload video</button></div></div>
  ${safeUrl(story.video)?`<div style="margin:-4px 0 12px"><video src="${esc(story.video)}" controls playsinline style="width:100%;max-height:380px;border-radius:14px;background:#000"></video><button type="button" class="btn sm ghost" id="stNoVid" style="margin-top:6px;color:var(--coral)">Remove video</button></div>`:''}
- <p class="mut" style="font-size:13px;margin:-4px 0 12px">Take a photo or record a 15 to 60 second video with your camera, or upload one. Uploaded videos larger than 360p are converted on your device first.</p><div class="f"><label for="stExt">Or a video link (optional, https://)</label><input id="stExt" maxlength="300" value="${esc(s.ext||'')}"></div>
+ <p class="mut" style="font-size:13px;margin:-4px 0 12px">Take a photo or record a 5 to 30 second video with your camera, or upload one. Uploaded videos larger than 360p are converted on your device first.</p><div class="f"><label for="stExt">Or a video link (optional, https://)</label><input id="stExt" maxlength="300" value="${esc(s.ext||'')}"></div>
  <label class="check"><input type="checkbox" id="stOk" ${s.quote?'checked':''}><span class="req">BayaniHan may publish my name, story, photo and video on this site. If I am under 18, my parent or guardian agrees.</span></label>
  <p class="note err" id="stMsg" style="display:none" role="alert"></p>
  <div style="display:flex;gap:10px;margin-top:10px">${storyEdit?'<button type="button" class="btn ghost" id="stCancel">Cancel</button>':''}<span style="flex:1"></span><button class="btn mint" id="stSend">Send for review</button></div></form>`;
- const up=(kind,key)=>{const fi=document.createElement('input');fi.type='file';fi.accept=kind==='video'?'video/*':'image/*';fi.onchange=async()=>{let f=fi.files[0];if(!f)return;smsg('');if(kind==='video'){if(f.size>200*1024*1024)return smsg('That video file is too big. Please choose a short clip of 15 to 60 seconds.');try{f=await prepVideo(f)}catch(x){return smsg(x.message,x.cancel?'':'err')}}else if(f.size>20*1024*1024)return smsg('Files must be under 20 MB.');if(!assets)return smsg('Please sign in to upload.');smsg('Uploading…','');try{const r=await assets.upload(f);collectStory();story[key]=r.url||('/_blob/'+r.id);renderStory()}catch(x){console.error(x);smsg('Upload failed: '+(x&&x.message?x.message:'try a smaller file.'))}};fi.click()};
+ const up=(kind,key)=>{const fi=document.createElement('input');fi.type='file';fi.accept=kind==='video'?'video/*':'image/*';fi.onchange=async()=>{let f=fi.files[0];if(!f)return;smsg('');if(kind==='video'){if(f.size>200*1024*1024)return smsg('That video file is too big. Please choose a short clip of 5 to 30 seconds.');try{f=await prepVideo(f)}catch(x){return smsg(x.message,x.cancel?'':'err')}}else if(f.size>20*1024*1024)return smsg('Files must be under 20 MB.');if(!assets)return smsg('Please sign in to upload.');smsg('Uploading…','');try{const r=await assets.upload(f);collectStory();story[key]=r.url||('/_blob/'+r.id);renderStory()}catch(x){console.error(x);smsg('Upload failed: '+(x&&x.message?x.message:'try a smaller file.'))}};fi.click()};
  $('#stPhoto').onclick=()=>up('image','photo');$('#stVideo').onclick=()=>up('video','video');
  const camUp=async(mode,key)=>{smsg('');let f;try{f=await openCamera(mode)}catch(x){if(x.cancel)return;smsg(x.message);if(x.fallback)up(mode==='video'?'video':'image',key);return}
   if(!assets)return smsg('Please sign in to upload.');if(f.size>20*1024*1024)return smsg('That recording is over 20 MB. Please record a shorter video.');
@@ -1636,20 +1720,206 @@ let stDraft=null;
 function collectStory(){stDraft={name:($('#stName')?.value||'').trim(),role:($('#stRole')?.value||'').trim(),quote:($('#stQuote')?.value||'').trim(),ext:($('#stExt')?.value||'').trim()};return stDraft}
 const smsg=(t,c='err')=>{const m=$('#stMsg');if(!m)return;m.textContent=t;m.className='note '+c;m.style.display=t?'block':'none'};
 const storyStatus=s=>{const p=PUBALL.find(x=>x.id===s.id);return p&&String(p.at)>=String(s.at)?p.status:'pending'};
-function storyReview(s){const st=storyStatus(s),v=safeUrl(s.video),ph=safeUrl(s.photo),x=safeUrl(s.ext);
+function storyReview(s,pubOnly){const st=storyStatus(s),v=safeUrl(s.video),ph=safeUrl(s.photo),x=safeUrl(s.ext);
  const media=v?`<video src="${esc(v)}" controls playsinline preload="metadata"${ph?` poster="${esc(ph)}"`:''} data-revvid></video><span class="srvmeta" data-vmeta>Video · loading length…</span>`
   :ph?`<img src="${esc(ph)}" alt="Photo from ${esc(s.name)}"><span class="srvmeta">Photo only</span>`:`<div class="srvnone">No photo or video</div>`;
  return `<div class="srv" data-sid="${esc(s.id)}"><div class="srvm">${media}</div><div class="srvt"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${esc(s.name)}</b><span class="mut" style="font-size:13px">${esc(s.role)}</span><span class="stchip ${st}">${{published:'Published',declined:'Declined',pending:'Waiting for review'}[st]}</span></div>
  <p class="srvq">“${esc(s.quote)}”</p>${x?`<p style="font-size:13px"><a href="${esc(x)}" target="_blank" rel="noopener">Open the video link ↗</a> (check it before publishing)</p>`:''}<p class="mut" style="font-size:12px">Sent ${esc(fmtDate(s.at)||String(s.at).slice(0,10))}</p>
  ${v&&st!=='published'?'<p class="mut" style="font-size:12px;margin-top:6px">Watch the whole video before you publish it.</p>':''}
- <div class="acts" style="margin-top:10px">${st!=='published'?'<button class="btn sm mint" data-sa="published">Publish</button>':''}${st!=='declined'?`<button class="btn sm warn" data-sa="declined">${st==='published'?'Unpublish':'Decline'}</button>`:''}</div></div></div>`}
+ <div class="acts" style="margin-top:10px">${pubOnly?'<span class="mut" style="font-size:12px;align-self:center">Published from a volunteer application</span>':(st!=='published'?'<button class="btn sm mint" data-sa="published">Publish</button>':'')+(st!=='declined'?`<button class="btn sm warn" data-sa="declined">${st==='published'?'Unpublish':'Decline'}</button>`:'')}<button type="button" class="btn sm ghost sdel" data-sdel="${esc(s.id)}" style="color:var(--coral);border:1px solid #F5C6C2">Delete</button></div></div></div>`}
 document.addEventListener('loadedmetadata',e=>{const v=e.target;if(!v.matches||!v.matches('[data-revvid]'))return;const m=v.parentElement.querySelector('[data-vmeta]');if(m&&isFinite(v.duration))m.textContent=`Video · ${Math.round(v.duration)} s · ${v.videoWidth}×${v.videoHeight}`},true);
 function renderStoryAdmin(){admSoon();const box=$('#storyAdmin');if(!box||!admin)return;const dec=Object.fromEntries(PUBALL.map(p=>[p.id,p]));
  const pend=STORIES.filter(s=>{const p=dec[s.id];return !p||String(p.at)<String(s.at)});
  if(box.querySelector('video[data-revvid]:not([paused])')&&[...box.querySelectorAll('video')].some(v=>!v.paused))return;
- box.innerHTML=`<p class="kick" style="margin:0">Admins only</p><h3 style="margin-bottom:10px">Stories to review (${pend.length})</h3>`+(STORIES.length?STORIES.map(storyReview).join(''):'<p class="mut">No stories sent yet.</p>')}
+ box.innerHTML=`<p class="kick" style="margin:0">Admins only</p><h3 style="margin-bottom:10px">Stories to review (${pend.length})</h3>`+(STORIES.length?STORIES.map(s=>storyReview(s)).join(''):'<p class="mut">No stories sent yet.</p>')}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-sa]');if(!b)return;const id=b.closest('[data-sid]').dataset.sid,s=STORIES.find(x=>x.id===id);if(!s)return;b.disabled=true;
  try{await db.doc('pubstories/'+id).set(b.dataset.sa==='published'?{status:'published',at:new Date().toISOString(),name:s.name,role:s.role,quote:s.quote,photo:safeUrl(s.photo),video:safeUrl(s.video),ext:safeUrl(s.ext)}:{status:'declined',at:new Date().toISOString()});toast(b.dataset.sa==='published'?'Story published':'Story hidden')}catch{toast('Could not update');b.disabled=false}});
+
+/* ---------- reactions (heart, like, fire) ---------- */
+const RX=[['heart','❤️','Heart'],['like','👍','Like'],['fire','🔥','Fire']];
+let REACT={},rxSaving=false,rxAgain=false;
+const hsh=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
+const tKey=(t,src)=>src==='P'&&t.id?'pub:'+t.id:'site:'+hsh(String(t.name)+'|'+String(t.quote));
+const rxBar=(k,cls='')=>`<div class="rx ${cls}" data-rx="${esc(k)}"></div>`;
+const rxCount=(k,e)=>{let n=0;for(const u in REACT){const a=REACT[u]&&REACT[u][k];if(Array.isArray(a)&&a.includes(e))n++}return n};
+function paintReacts(root=document){root.querySelectorAll('[data-rx]').forEach(el=>{const k=el.dataset.rx,mine=((uid&&REACT[uid])||{})[k]||[];
+ el.innerHTML=RX.map(([e,em,l])=>{const n=rxCount(k,e),on=mine.includes(e);return `<button type="button" class="rxb${on?' on':''}" data-rxe="${e}" aria-pressed="${on}" aria-label="${l}${n?`, ${n}`:''}" title="${l}"><span>${em}</span><b>${n||''}</b></button>`}).join('')})}
+function burst(em,from){const r=from.getBoundingClientRect();for(let i=0;i<5;i++){const s=document.createElement('span');s.className='rxfly';s.textContent=em;s.style.left=(r.left+r.width/2-12+(Math.random()*30-15))+'px';s.style.top=(r.top-4)+'px';s.style.animationDelay=(i*70)+'ms';document.body.append(s);setTimeout(()=>s.remove(),1400)}}
+async function rxSave(){if(rxSaving){rxAgain=true;return}rxSaving=true;try{await db.doc('reacts/'+uid).set({items:REACT[uid]||{}})}catch{toast('Could not save your reaction. Sign in again and retry.')}rxSaving=false;if(rxAgain){rxAgain=false;rxSave()}}
+function rxToggle(k,e,on){if(!uid){toast('Sign in to react');if(typeof openAuth==='function')openAuth('in');return false}if(!db)return false;
+ const mine={...(REACT[uid]||{})},cur=new Set(mine[k]||[]);const want=on===undefined?!cur.has(e):on;if(want===cur.has(e))return want;want?cur.add(e):cur.delete(e);
+ if(cur.size)mine[k]=[...cur];else delete mine[k];const ks=Object.keys(mine);if(ks.length>400)ks.slice(0,ks.length-400).forEach(x=>delete mine[x]);
+ REACT={...REACT,[uid]:mine};paintReacts();rxSave();return want}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rxe]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.closest('[data-rx]').dataset.rx,em=RX.find(r=>r[0]===b.dataset.rxe)[1];
+ const on=rxToggle(k,b.dataset.rxe);if(on){burst(em,b);const nb=document.querySelector(`[data-rx="${CSS.escape(k)}"] [data-rxe="${b.dataset.rxe}"]`);}document.querySelectorAll(`[data-rx="${CSS.escape(k)}"] [data-rxe="${b.dataset.rxe}"]`).forEach(x=>{x.classList.remove('pop');void x.offsetWidth;on&&x.classList.add('pop')})});
+function startReacts(){if(!db)return;db.collection('reacts').onSnapshot(q=>{const n={};q.docs.forEach(d=>{const it=d.data()?.items;if(it&&typeof it==='object')n[d.id]=it});if(uid&&(rxSaving||rxAgain)&&REACT[uid])n[uid]=REACT[uid];REACT=n;paintReacts()},()=>{})}
+
+/* ---------- deleting (admins) ---------- */
+const armed=b=>{if(b.dataset.arm==='1')return true;b.dataset.arm='1';const t=b.textContent;b.textContent='Tap again to delete';b.classList.add('armed');setTimeout(()=>{if(b.isConnected&&b.dataset.arm==='1'){b.dataset.arm='';b.textContent=t;b.classList.remove('armed')}},3500);return false};
+async function rmFiles(urls){if(!assets||!assets.remove)return;for(const u of new Set(urls.filter(x=>typeof x==='string'&&x)))try{await assets.remove(u)}catch(x){console.warn('File not removed',u,x)}}
+async function deleteStory(id){const s=STORIES.find(x=>x.id===id),p=PUBALL.find(x=>x.id===id);
+ await db.doc('pubstories/'+id).delete();if(s)await db.doc('stories/'+id).delete();
+ if(!String(id).startsWith('vol-'))await rmFiles([s&&s.video,s&&s.photo,p&&p.video,p&&p.photo]);
+ STORIES=STORIES.filter(x=>x.id!==id);PUBALL=PUBALL.filter(x=>x.id!==id);PUB=PUB.filter(x=>x.id!==id);renderList('testimonials');renderStoryAdmin()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-sdel],[data-tdel]');if(!b||!admin)return;e.preventDefault();e.stopPropagation();if(!armed(b))return;
+ const id=b.dataset.sdel||b.dataset.tdel;b.disabled=true;try{await deleteStory(id);toast('Deleted')}catch(x){console.error(x);toast('Could not delete. Try again.');b.disabled=false}});
+
+/* ---------- full-screen video viewer ---------- */
+let RL=[],RI=0,rMuted=false,rOpen=false,rPre=null,rLast=null;
+const fmtLen=s=>isFinite(s)?`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`:'';
+document.addEventListener('loadedmetadata',e=>{const v=e.target;if(!v.closest||!v.closest('.tthumb'))return;const l=v.closest('.tthumb').querySelector('[data-tlen]');if(l)l.textContent=fmtLen(v.duration)},true);
+function reelList(){const out=[];PUB.forEach(t=>{if(safeUrl(t.video))out.push({...t,k:tKey(t,'P')})});cur('testimonials').forEach(t=>{if(safeUrl(t.video))out.push({...t,k:tKey(t,'L')})});return out}
+function reelModal(){let m=$('#reelM');if(m)return m;m=document.createElement('div');m.id='reelM';m.className='reel';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Testimonial videos');
+ m.innerHTML=`<div class="rbg" id="rBg"></div>
+ <div class="rstage" id="rStage"><video id="rVid" playsinline preload="auto"></video><div class="rtap" id="rTap"></div><div class="rbig" id="rBig" hidden>▶</div><div class="rheart" id="rHeart">❤️</div>
+  <div class="rtop"><div class="rseg" id="rSeg"></div><div class="rbar"><span class="rcount" id="rCount"></span><div class="rbtns"><button class="rbtn" id="rMute" aria-label="Turn sound off">🔊</button><button class="rbtn" id="rClose" aria-label="Close">✕</button></div></div></div>
+  <div class="rinfo"><div class="rwho"><div id="rAv"></div><div><b id="rName"></b><span id="rRole"></span></div></div><q id="rQuote"></q></div>
+  <div class="rrail">${rxBar('','vert')}<button class="rbtn big" id="rShare" aria-label="Share"><span>↗</span><small>Share</small></button></div>
+  <div class="rend" id="rEnd" hidden><h3>You’re all caught up</h3><p>Those are all the stories so far.</p><div><button class="btn" id="rReplay">Watch again</button><a class="btn mint" href="#share" id="rMine">Share your story</a></div></div>
+ </div>
+ <button class="rnav up" id="rPrev" aria-label="Previous video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 15l6-6 6 6"/></svg></button>
+ <button class="rnav dn" id="rNext" aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+ <div class="rhint" id="rHint">Swipe up for the next video</div>`;
+ document.body.append(m);
+ const V=$('#rVid'),S=$('#rStage');
+ V.addEventListener('timeupdate',()=>{const f=$('#rSeg').children[RI]?.firstElementChild;if(f&&V.duration)f.style.width=(V.currentTime/V.duration*100)+'%'});
+ V.addEventListener('loadedmetadata',fitStage);addEventListener('resize',()=>rOpen&&fitStage());
+ V.addEventListener('ended',()=>{if(RI<RL.length-1)reelGo(RI+1,1);else{$('#rEnd').hidden=false}});
+ V.addEventListener('play',()=>$('#rBig').hidden=true);V.addEventListener('pause',()=>{if(!V.ended)$('#rBig').hidden=false});
+ let tapT=0,tapTimer=null;
+ $('#rTap').addEventListener('click',ev=>{const now=Date.now();if(now-tapT<300){clearTimeout(tapTimer);tapT=0;const r=RL[RI];if(r&&rxToggle(r.k,'heart',true)!==false){const h=$('#rHeart');h.style.left=ev.offsetX+'px';h.style.top=ev.offsetY+'px';h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}return}
+  tapT=now;tapTimer=setTimeout(()=>{V.paused?V.play().catch(()=>{}):V.pause()},300)});
+ $('#rBig').onclick=()=>V.play().catch(()=>{});
+ $('#rMute').onclick=()=>{rMuted=!rMuted;V.muted=rMuted;muteIcon()};
+ $('#rClose').onclick=()=>reelClose();
+ $('#rPrev').onclick=()=>reelGo(RI-1,-1);$('#rNext').onclick=()=>reelGo(RI+1,1);
+ $('#rReplay').onclick=()=>reelGo(0,1);$('#rMine').onclick=()=>reelClose();
+ $('#rShare').onclick=()=>{const r=RL[RI];if(!r)return;V.pause();shareOpen(reelData(r))};
+ let wl=0;m.addEventListener('wheel',ev=>{ev.preventDefault();const now=Date.now();if(now-wl<650||Math.abs(ev.deltaY)<25)return;wl=now;reelGo(RI+(ev.deltaY>0?1:-1),ev.deltaY>0?1:-1)},{passive:false});
+ let y0=null,x0=null,t0=0;
+ S.addEventListener('touchstart',ev=>{if(ev.target.closest('button,a'))return;y0=ev.touches[0].clientY;x0=ev.touches[0].clientX;t0=Date.now();S.style.transition='none'},{passive:true});
+ S.addEventListener('touchmove',ev=>{if(y0===null)return;const dy=ev.touches[0].clientY-y0;S.style.transform=`translateY(${dy*.45}px)`;S.style.opacity=String(1-Math.min(.5,Math.abs(dy)/900))},{passive:true});
+ S.addEventListener('touchend',ev=>{if(y0===null)return;const t=ev.changedTouches[0],dy=t.clientY-y0,dx=t.clientX-x0;y0=null;S.style.transition='';S.style.transform='';S.style.opacity='';
+  if(Math.abs(dy)>60&&Math.abs(dy)>Math.abs(dx)){ev.preventDefault();reelGo(RI+(dy<0?1:-1),dy<0?1:-1)}else if(dx>90&&Math.abs(dx)>Math.abs(dy)*1.5)reelClose()});
+ document.addEventListener('keydown',ev=>{if(!rOpen)return;const k=ev.key;
+  if(k==='Escape'){ev.preventDefault();reelClose()}else if(k==='ArrowDown'||k==='ArrowRight'||k==='j'){ev.preventDefault();reelGo(RI+1,1)}else if(k==='ArrowUp'||k==='ArrowLeft'||k==='k'){ev.preventDefault();reelGo(RI-1,-1)}
+  else if(k===' '&&!ev.target.closest('button')){ev.preventDefault();V.paused?V.play().catch(()=>{}):V.pause()}else if(k==='m'){$('#rMute').click()}});
+ addEventListener('popstate',()=>{if(rOpen)reelClose(true)});
+ return m}
+const muteIcon=()=>{const b=$('#rMute');if(b){b.textContent=rMuted?'🔇':'🔊';b.setAttribute('aria-label',rMuted?'Turn sound on':'Turn sound off');b.classList.toggle('hot',rMuted)}};
+function fitStage(){const V=$('#rVid'),S=$('#rStage');const ar=V.videoWidth&&V.videoHeight?V.videoWidth/V.videoHeight:9/16;const h=innerHeight,w=innerWidth;
+ const sw=w<=640?w:Math.min(w,Math.max(h*9/16,Math.min(h*ar,w*.8)));S.style.width=sw+'px';$('#reelM').style.setProperty('--rw',(sw/2)+'px')}
+function reelOpen(k){RL=reelList();if(!RL.length)return;RI=Math.max(0,RL.findIndex(r=>r.k===k));const m=reelModal();rLast=document.activeElement;
+ rOpen=true;m.classList.add('open');document.documentElement.classList.add('reel-lock');try{history.pushState({reel:1},'',location.href)}catch{}
+ const h=$('#rHint');let seen=false;try{seen=localStorage.getItem('bh_reelhint')==='1'}catch{}h.hidden=seen||RL.length<2;if(!h.hidden){setTimeout(()=>h.hidden=true,3200);try{localStorage.setItem('bh_reelhint','1')}catch{}}
+ reelGo(RI,0);$('#rClose').focus({preventScroll:true})}
+function reelGo(i,dir){if(!RL.length)return;if(i<0||i>=RL.length){const S=$('#rStage');S.classList.remove('bump');void S.offsetWidth;S.classList.add('bump');return}
+ RI=i;const r=RL[i],V=$('#rVid'),S=$('#rStage');$('#rEnd').hidden=true;
+ $('#rSeg').innerHTML=RL.map((_,j)=>`<i><u style="width:${j<i?100:0}%"></u></i>`).join('');
+ $('#rCount').textContent=`${i+1} of ${RL.length}`;$('#rName').textContent=r.name||'';$('#rRole').textContent=r.role||'';$('#rQuote').textContent=r.quote||'';$('#rAv').innerHTML=avatar(r.name,r.photo,i);
+ const ph=safeUrl(r.photo);$('#rBg').style.backgroundImage=ph?`url("${ph}")`:'';
+ $('#rPrev').disabled=i===0;$('#rNext').disabled=i===RL.length-1;
+ const rail=$('.rrail [data-rx]');rail.dataset.rx=r.k;paintReacts($('#reelM'));
+ S.classList.remove('in-up','in-dn');void S.offsetWidth;if(dir)S.classList.add(dir>0?'in-up':'in-dn');
+ V.muted=rMuted;V.poster=ph||'';V.src=safeUrl(r.video);V.currentTime=0;
+ V.play().catch(()=>{rMuted=true;V.muted=true;muteIcon();V.play().catch(()=>{$('#rBig').hidden=false})});muteIcon();
+ const nx=RL[i+1];if(nx){rPre=rPre||document.createElement('video');rPre.preload='auto';rPre.muted=true;rPre.src=safeUrl(nx.video)}}
+function reelClose(fromPop){if(!rOpen)return;rOpen=false;const m=$('#reelM'),V=$('#rVid');V.pause();V.removeAttribute('src');V.load();m.classList.remove('open');document.documentElement.classList.remove('reel-lock');
+ if(rPre){rPre.removeAttribute('src');rPre=null}if(!fromPop&&history.state&&history.state.reel)history.back();if(rLast&&rLast.focus)rLast.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-reel]');if(!b)return;e.preventDefault();reelOpen(b.dataset.reel)});
+let reelAsked=false;function reelDeepLink(){if(reelAsked)return;const k=new URLSearchParams(location.search).get('reel');if(!k)return;if(!reelList().some(r=>r.k===k))return;reelAsked=true;history.replaceState(null,'',location.pathname+location.hash);reelOpen(k)}
+
+/* ---------- share to Facebook and others, with ready-made captions and a story card ---------- */
+const SITE_URL=()=>location.origin+location.pathname;
+const SHARE_TPL={
+ story:[
+  ['English',d=>`“${d.quote}”\n\n— ${d.name}${d.role?', '+d.role:''}\n\nThis is why young people in Naga City are mapping safer streets. 💙 Watch more stories and join Project BayaniHan:\n${d.link}\n\n#ProjectBayaniHan #SafeSpacesNaga #YouthForSafety`],
+  ['Filipino',d=>`“${d.quote}”\n\n— ${d.name}${d.role?', '+d.role:''}\n\nIto ang dahilan kung bakit minamapa ng mga kabataan ng Naga ang mas ligtas na mga kalye. 💙 Panoorin ang iba pang kuwento at sumali sa Project BayaniHan:\n${d.link}\n\n#ProjectBayaniHan #LigtasNaNaga`],
+  ['Call for volunteers',d=>`${d.name} shared why Project BayaniHan matters. 🙌\n\nWe’re looking for youth volunteers aged 15 to 30 in Naga City, starting in Liboton and Peñafrancia. Daytime, supervised field work. No experience needed.\n\nRegister here: ${SITE_URL()}#register\n\n#ProjectBayaniHan #VolunteerNaga`],
+  ['Short',d=>`🎥 ${d.name}’s story with Project BayaniHan: ${d.link} #ProjectBayaniHan`]],
+ ann:[
+  ['English',d=>`📢 ${d.title}\n\n${d.body}\n\nRead more and join the conversation: ${d.link}\n\n#ProjectBayaniHan #SafeSpacesNaga`],
+  ['Filipino',d=>`📢 ${d.title}\n\n${d.body}\n\nBasahin at makisali sa usapan: ${d.link}\n\n#ProjectBayaniHan #LigtasNaNaga`],
+  ['Short',d=>`📢 ${d.title} — ${d.link} #ProjectBayaniHan`]]};
+let SH=null,shTpl=0,shCard=null,shBusy=false;
+function shareModal(){let m=$('#shM');if(m)return m;m=document.createElement('div');m.className='modal shm';m.id='shM';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','shT');
+ m.innerHTML=`<div class="sheet shsheet"><div class="shgrab"></div><div class="shhead"><h3 id="shT">Share</h3><button class="btn sm soft" id="shX">Close</button></div>
+ <div class="shbody"><div class="shprev"><canvas id="shCv" width="1080" height="1350" aria-label="Story card preview"></canvas><button class="btn sm soft" id="shDl">⬇ Download image</button></div>
+ <div class="shside"><p class="lbl">Caption</p><div class="shtpl" id="shTpl" role="tablist"></div><textarea id="shTxt" aria-label="Caption" maxlength="2000"></textarea><p class="mut shnote" id="shNote">Facebook doesn’t let websites fill in your post. We copy this caption for you, so just paste it (long-press › Paste) when Facebook opens.</p>
+ <div class="shgrid" id="shGrid">
+  <button class="shbtn fb" data-sh="fb"><span class="shi"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.5v3.4h2.8V22H14v-10.1h2.8l.4-3.4z"/></svg></span>Facebook</button>
+  <button class="shbtn native" data-sh="native" hidden><span class="shi">📲</span><span id="shNatL">Share video</span></button>
+  <button class="shbtn ms" data-sh="ms"><span class="shi"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.6c1.1.3 2.4.5 3.8.5 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.6-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7z"/></svg></span>Messenger</button>
+  <button class="shbtn wa" data-sh="wa"><span class="shi"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.3z"/></svg></span>WhatsApp</button>
+  <button class="shbtn x" data-sh="x"><span class="shi"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></span>X</button>
+  <button class="shbtn cp" data-sh="copy"><span class="shi">🔗</span>Copy link</button>
+ </div></div></div></div>`;
+ document.body.append(m);
+ $('#shX').onclick=shareClose;m.addEventListener('click',e=>{if(e.target===m)shareClose()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open'))shareClose()});
+ $('#shDl').onclick=async()=>{const b=await cardBlob();if(!b)return toast('Could not make the image');const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(SH.kind==='ann'?'bayanihan-news':'bayanihan-story')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Image saved. Add it to your Facebook post or story.')};
+ $('#shGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(b)shareDo(b.dataset.sh,b)});
+ return m}
+function shareOpen(d){SH=d;shTpl=0;const m=shareModal();$('#shT').textContent=d.kind==='ann'?'Share this announcement':'Share this story';
+ const T=SHARE_TPL[d.kind];$('#shTpl').innerHTML=T.map(([n],i)=>`<button type="button" role="tab" class="chipbtn${i===0?' on':''}" data-tp="${i}" aria-selected="${i===0}">${esc(n)}</button>`).join('');
+ $('#shTpl').onclick=e=>{const b=e.target.closest('[data-tp]');if(!b)return;shTpl=+b.dataset.tp;$('#shTpl').querySelectorAll('[data-tp]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});$('#shTxt').value=T[shTpl][1](d)};
+ $('#shTxt').value=T[0][1](d);
+ const nat=$('[data-sh="native"]'),hasVid=!!safeUrl(d.video);nat.hidden=!(navigator.share&&navigator.canShare&&matchMedia('(pointer: coarse)').matches);$('#shNatL').textContent=hasVid?'Share the video':'Share image';
+ m.classList.add('open');drawCard(d);setTimeout(()=>$('#shTxt').focus({preventScroll:true}),50)}
+function shareClose(){$('#shM')?.classList.remove('open')}
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true}catch{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{}ta.remove();return ok}}
+const popup=u=>{const w=open(u,'_blank','noopener,width=640,height=640');if(!w)location.href=u};
+async function shareDo(kind,btn){const d=SH,cap=$('#shTxt').value.trim(),L=encodeURIComponent(d.link);
+ if(kind==='fb'){const ok=await copyTxt(cap);toast(ok?'Caption copied. Paste it in your Facebook post.':'Copy the caption first, then paste it on Facebook.');setTimeout(()=>popup('https://www.facebook.com/sharer/sharer.php?u='+L),ok?500:0);return}
+ if(kind==='ms'){await copyTxt(cap);if(matchMedia('(pointer: coarse)').matches)location.href='fb-messenger://share?link='+L;else popup('https://www.facebook.com/sharer/sharer.php?u='+L);toast('Caption copied');return}
+ if(kind==='wa')return popup('https://api.whatsapp.com/send?text='+encodeURIComponent(cap.includes(d.link)?cap:cap+'\n'+d.link));
+ if(kind==='x'){const t=cap.length>240?cap.slice(0,236).replace(/\s+\S*$/,'')+'…':cap;return popup('https://twitter.com/intent/tweet?text='+encodeURIComponent(t.includes(d.link)?t:t+' '+d.link))}
+ if(kind==='copy'){const ok=await copyTxt(d.link);toast(ok?'Link copied':'Could not copy');return}
+ if(kind==='native'){if(shBusy)return;shBusy=true;btn.disabled=true;const lbl=$('#shNatL').textContent;$('#shNatL').textContent='Preparing…';
+  try{let files=[];const v=safeUrl(d.video);
+   if(v){try{const r=await fetch(v);const b=await r.blob();const f=new File([b],'bayanihan-story.'+(b.type.includes('webm')?'webm':'mp4'),{type:b.type||'video/mp4'});if(navigator.canShare({files:[f]}))files=[f]}catch{}}
+   if(!files.length){const b=await cardBlob();if(b){const f=new File([b],'bayanihan-story.png',{type:'image/png'});if(navigator.canShare({files:[f]}))files=[f]}}
+   await copyTxt(cap);
+   await navigator.share(files.length?{files,text:cap,title:'Project BayaniHan'}:{text:cap,url:d.link,title:'Project BayaniHan'});
+  }catch(x){if(x&&x.name!=='AbortError')toast('Sharing was not available. Try Download image instead.')}
+  shBusy=false;btn.disabled=false;$('#shNatL').textContent=lbl}}
+/* the story card (1080×1350, the size Facebook shows best in the feed) */
+const loadImg=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+const vidFrame=src=>new Promise(r=>{if(!src)return r(null);const v=document.createElement('video');v.crossOrigin='anonymous';v.muted=true;v.playsInline=true;v.preload='auto';let t=setTimeout(()=>r(null),6000);
+ v.onloadeddata=()=>{v.currentTime=Math.min(1,(v.duration||2)/3)};v.onseeked=()=>{clearTimeout(t);r(v)};v.onerror=()=>{clearTimeout(t);r(null)};v.src=src});
+function wrap(cx,text,maxW){const words=String(text).split(/\s+/),lines=[];let l='';for(const w of words){const t=l?l+' '+w:w;if(cx.measureText(t).width>maxW&&l){lines.push(l);l=w}else l=t}if(l)lines.push(l);return lines}
+function rr(cx,x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+let drawSeq=0;
+async function drawCard(d){const my=++drawSeq,cv=$('#shCv'),cx=cv.getContext('2d'),W=1080,H=1350;shCard=null;
+ try{await document.fonts?.load('800 60px Poppins')}catch{}
+ const g=cx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#3F5BD8');g.addColorStop(.55,'#6C4FD8');g.addColorStop(1,'#1FA68C');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ cx.globalAlpha=.12;cx.fillStyle='#fff';cx.beginPath();cx.arc(W-120,160,260,0,7);cx.fill();cx.beginPath();cx.arc(80,H-120,200,0,7);cx.fill();cx.globalAlpha=1;
+ const F='Poppins, "Segoe UI", system-ui, sans-serif',B='Inter, "Segoe UI", system-ui, sans-serif';
+ cx.fillStyle='#fff';cx.font=`800 34px ${F}`;cx.textBaseline='alphabetic';cx.fillText('BayaniHan',80,110);cx.font=`600 24px ${B}`;cx.globalAlpha=.8;cx.fillText(d.kind==='ann'?'News from the team':'Voices from Naga City',80,148);cx.globalAlpha=1;
+ let top=210;
+ const frame=d.kind==='story'?await vidFrame(safeUrl(d.video)):null;const pic=frame||(d.kind==='ann'?await loadImg(safeUrl(d.img)):null);if(my!==drawSeq)return;
+ if(pic){const pw=W-160,ph=520,sw=pic.videoWidth||pic.naturalWidth,sh=pic.videoHeight||pic.naturalHeight,s=Math.max(pw/sw,ph/sh),dw=sw*s,dh=sh*s;
+  cx.save();rr(cx,80,top,pw,ph,36);cx.clip();try{cx.drawImage(pic,80+(pw-dw)/2,top+(ph-dh)/2,dw,dh)}catch{}cx.fillStyle='rgba(10,14,40,.18)';cx.fillRect(80,top,pw,ph);cx.restore();
+  if(frame){cx.fillStyle='rgba(255,255,255,.94)';cx.beginPath();cx.arc(W/2,top+ph/2,62,0,7);cx.fill();cx.fillStyle='#3F5BD8';cx.beginPath();cx.moveTo(W/2-20,top+ph/2-32);cx.lineTo(W/2+34,top+ph/2);cx.lineTo(W/2-20,top+ph/2+32);cx.closePath();cx.fill();
+   cx.fillStyle='rgba(0,0,0,.5)';rr(cx,W-80-190,top+ph-74,170,50,25);cx.fill();cx.fillStyle='#fff';cx.font=`700 24px ${B}`;cx.fillText('▶  Watch',W-80-160,top+ph-40)}
+  top+=ph+60}
+ const text=d.kind==='ann'?d.title:`“${d.quote}”`,maxW=W-160,room=H-top-250;let size=pic?58:76,lines;
+ for(;size>=34;size-=4){cx.font=`800 ${size}px ${F}`;lines=wrap(cx,text,maxW);if(lines.length*size*1.22<=room)break}
+ if(lines.length*size*1.22>room){const max=Math.max(1,Math.floor(room/(size*1.22)));lines=lines.slice(0,max);lines[max-1]=lines[max-1].replace(/\s+\S*$/,'')+'…'}
+ if(!pic&&d.kind==='story'){cx.font=`800 220px ${F}`;cx.globalAlpha=.25;cx.fillText('“',64,top+120);cx.globalAlpha=1;top+=90}
+ cx.font=`800 ${size}px ${F}`;cx.fillStyle='#fff';lines.forEach((l,i)=>cx.fillText(l,80,top+size+i*size*1.22));
+ const by=H-170;
+ if(d.kind==='story'){const av=await loadImg(safeUrl(d.photo));if(my!==drawSeq)return;
+  cx.save();cx.beginPath();cx.arc(130,by,50,0,7);cx.clip();if(av){try{const s=Math.max(100/av.naturalWidth,100/av.naturalHeight);cx.drawImage(av,130-av.naturalWidth*s/2,by-av.naturalHeight*s/2,av.naturalWidth*s,av.naturalHeight*s)}catch{}}else{cx.fillStyle='rgba(255,255,255,.25)';cx.fillRect(80,by-50,100,100);cx.fillStyle='#fff';cx.font=`800 38px ${F}`;cx.textAlign='center';cx.fillText(initials(d.name),130,by+14);cx.textAlign='left'}cx.restore();
+  cx.fillStyle='#fff';cx.font=`800 36px ${F}`;cx.fillText(String(d.name||'').slice(0,34),205,by-6);cx.font=`500 26px ${B}`;cx.globalAlpha=.85;cx.fillText(String(d.role||'').slice(0,48),205,by+34);cx.globalAlpha=1}
+ else{cx.font=`500 28px ${B}`;cx.globalAlpha=.9;cx.fillStyle='#fff';wrap(cx,String(d.body||'').slice(0,160)+(String(d.body||'').length>160?'…':''),maxW).slice(0,2).forEach((l,i)=>cx.fillText(l,80,by-40+i*40));cx.globalAlpha=1}
+ cx.fillStyle='rgba(255,255,255,.16)';cx.fillRect(0,H-70,W,70);cx.fillStyle='#fff';cx.font=`700 24px ${B}`;cx.fillText('Project BayaniHan · Youth-led safe spaces in Naga City',80,H-26);
+ cx.textAlign='right';cx.font=`700 24px ${B}`;cx.fillText('#ProjectBayaniHan',W-80,H-26);cx.textAlign='left'}
+function cardBlob(){return new Promise(r=>{try{$('#shCv').toBlob(b=>r(b),'image/png')}catch{r(null)}})}
+const reelData=r=>({kind:'story',name:r.name,role:r.role,quote:r.quote,photo:r.photo,video:r.video,link:SITE_URL()+'?reel='+encodeURIComponent(r.k)+'#home'});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;e.preventDefault();e.stopPropagation();const [t,k]=b.dataset.share.split('|');
+ if(t==='reel'){const r=reelList().find(x=>x.k===k)||[...PUB.map(x=>({...x,k:tKey(x,'P')})),...cur('testimonials').map(x=>({...x,k:tKey(x,'L')}))].find(x=>x.k===k);if(r)shareOpen(reelData(r));return}
+ if(t==='ann'){const a=ANN.find(x=>x.id===k);if(a)shareOpen({kind:'ann',title:a.title,body:String(a.body||'').slice(0,400),img:a.img,link:SITE_URL()+'?ann='+encodeURIComponent(a.id)+'#announcements'})}});
 
 /* ---------- announcements + comments ---------- */
 let ANN=[],CMT={},FLAGS=[],MOD={dismissed:[]},NAMES={},myCmt=[],annEdit=null,replyTo=null,canWrite=null;
@@ -1663,11 +1933,13 @@ function renderAnn(){admSoon();renderHomeNews();const box=$('#annList');if(!box)
  if(!ANN.length){box.innerHTML='<div class="card" style="text-align:center;padding:36px"><h3>No announcements yet</h3><p class="mut" style="margin-top:6px">The team will post updates on orientations, field days and results here.</p></div>';return}
  const list=[...ANN].sort((a,b)=>(!!b.pinned-!!a.pinned)||String(b.at).localeCompare(String(a.at)));
  box.innerHTML=list.map(a=>{const cs=C.filter(c=>c.ann===a.id).sort((x,y)=>String(x.at).localeCompare(String(y.at)));const top=cs.filter(c=>!c.parent);
-  const one=(c,reply)=>{const nm=c.owner===me?'You':NAMES[c.owner]||'Community member',flagged=FLAGS.some(f=>f.cid===c.id)&&!MOD.dismissed.includes(c.id);return `<div class="cmt ${reply?'rep':''}" data-cid="${esc(c.id)}" data-own="${esc(c.owner)}"><div class="av" style="width:36px;height:36px;border-radius:12px;font-size:13px;margin:0">${esc(initials(nm))}</div><div style="flex:1"><p style="font-size:14px"><b>${esc(nm)}</b> <span class="mut">· ${esc(ago(c.at))}</span>${admin&&flagged?' <span class="chip c">Flagged</span>':''}</p>${c.removed?`<p class="mut" style="font-style:italic;font-size:14px">Comment removed by an admin${c.reason?`: ${esc(c.reason)}`:''}.</p>`:`<p style="font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.text)}</p>`}<div class="cact">${!c.removed&&!reply&&canWrite!==false&&me?'<button data-ca="reply">Reply</button>':''}${!c.removed&&me&&c.owner!==me?'<button data-ca="flag">Report</button>':''}${c.owner===me&&!c.removed?'<button data-ca="del">Delete</button>':''}${admin&&!c.removed?'<button data-ca="remove" class="danger">Remove</button>':''}${admin&&c.removed?'<button data-ca="restore">Restore</button>':''}</div>${replyTo===c.id?composer(a.id,c.id):''}</div></div>`};
+  const one=(c,reply)=>{const nm=c.owner===me?'You':NAMES[c.owner]||'Community member',flagged=FLAGS.some(f=>f.cid===c.id)&&!MOD.dismissed.includes(c.id);return `<div class="cmt ${reply?'rep':''}" data-cid="${esc(c.id)}" data-own="${esc(c.owner)}"><div class="av" style="width:36px;height:36px;border-radius:12px;font-size:13px;margin:0">${esc(initials(nm))}</div><div style="flex:1"><p style="font-size:14px"><b>${esc(nm)}</b> <span class="mut">· ${esc(ago(c.at))}</span>${admin&&flagged?' <span class="chip c">Flagged</span>':''}</p>${c.removed?`<p class="mut" style="font-style:italic;font-size:14px">Comment removed by an admin${c.reason?`: ${esc(c.reason)}`:''}.</p>`:`<p style="font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.text)}</p>`}<div class="cact">${!c.removed&&!reply&&canWrite!==false&&me?'<button data-ca="reply">Reply</button>':''}${!c.removed&&me&&c.owner!==me?'<button data-ca="flag">Report</button>':''}${c.owner===me&&!c.removed?'<button data-ca="del">Delete</button>':''}${admin&&!c.removed?'<button data-ca="remove" class="danger">Remove</button>':''}${admin&&c.removed?'<button data-ca="restore">Restore</button>':''}${admin?'<button data-ca="purge" class="danger">Delete</button>':''}</div>${replyTo===c.id?composer(a.id,c.id):''}</div></div>`};
   return `<article class="card ann" data-ann="${esc(a.id)}">${a.pinned?'<span class="chip a" style="margin-bottom:10px">📌 Pinned</span>':''}${safeUrl(a.img)?`<img src="${esc(safeUrl(a.img))}" alt="" class="annimg">`:''}<p class="mut" style="font-size:13px">${esc(fmtDate(a.at))} · BayaniHan team</p><h3 style="font-size:24px;margin-top:4px">${esc(a.title)}</h3><p style="margin-top:10px;white-space:pre-wrap">${esc(a.body)}</p>
   ${admin?`<div class="cact" style="margin-top:10px"><button data-aa="edit">Edit</button><button data-aa="pin">${a.pinned?'Unpin':'Pin'}</button><button data-aa="del" class="danger">Delete</button></div>`:''}
+  <div class="rxrow" style="margin-bottom:6px">${rxBar('ann:'+a.id)}<button type="button" class="tsh" data-share="ann|${esc(a.id)}">↗ Share</button></div>
   <div class="cmts"><p class="lbl" style="margin-bottom:8px">${cs.filter(c=>!c.removed).length} comment${cs.filter(c=>!c.removed).length===1?'':'s'}</p>${top.map(c=>one(c,false)+cs.filter(r=>r.parent===c.id).map(r=>one(r,true)).join('')).join('')}${me&&canWrite!==false?(replyTo?'':composer(a.id,null)):'<p class="mut" style="font-size:14px"><a href="#" data-signin>Sign in</a> to comment and reply.</p>'}</div></article>`}).join('');
- resolveNames([...new Set(C.map(c=>c.owner))]);renderFlags()}
+ resolveNames([...new Set(C.map(c=>c.owner))]);renderFlags();paintReacts(box);annDeepLink()}
+let annAsked=false;function annDeepLink(){if(annAsked)return;const id=new URLSearchParams(location.search).get('ann');if(!id||!ANN.some(a=>a.id===id))return;annAsked=true;history.replaceState(null,'',location.pathname+'#announcements');if(typeof go==='function')try{go('announcements')}catch{}setTimeout(()=>{const t=document.querySelector(`[data-ann="${CSS.escape(id)}"]`);if(t){t.scrollIntoView({block:'start'});t.style.outline='3px solid var(--blue)';setTimeout(()=>t.style.outline='',2500)}},500)}
 const composer=(ann,parent)=>`<form class="compose" data-cann="${esc(ann)}" data-cpar="${esc(parent||'')}"><textarea maxlength="600" placeholder="${parent?'Write a reply…':'Write a comment…'}" aria-label="${parent?'Reply':'Comment'}"></textarea><div style="display:flex;gap:8px;justify-content:flex-end">${parent?'<button type="button" class="btn sm ghost" data-ca="cancel">Cancel</button>':''}<button class="btn sm">${parent?'Reply':'Comment'}</button></div></form>`;
 let cmtBusy=false;
 async function saveMine(items){if(cmtBusy)return toast('One moment…');cmtBusy=true;try{await db.doc('comments/'+uid).set({items});myCmt=items}catch(e){canWrite=false;toast('Your access does not allow commenting.');renderAnn()}cmtBusy=false}
@@ -1679,6 +1951,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ca]'
  if(act==='reply'){replyTo=cid;renderAnn();$(`.cmt[data-cid="${CSS.escape(cid)}"] textarea`)?.focus();return}
  if(act==='del'){await saveMine((CMT[uid]||[]).filter(c=>c.id!==cid));return}
  if(act==='flag'){try{const mine=(await db.doc('flags/'+uid).get()).data()?.items||[];if(mine.some(x=>x.cid===cid))return toast('Already reported');await db.doc('flags/'+uid).set({items:[...mine,{cid,owner:own,at:new Date().toISOString()}].slice(-200)});toast('Reported. An admin will review it.')}catch{toast('Could not report')}return}
+ if(act==='purge'){if(!admin||!armed(b))return;const items=(CMT[own]||[]).filter(c=>c.id!==cid);try{await db.doc('comments/'+own).set({items});CMT={...CMT,[own]:items};renderAnn();toast('Comment deleted')}catch{toast('Could not delete')}return}
  if(act==='remove'||act==='restore'){const items=(CMT[own]||[]).map(c=>c.id===cid?(act==='remove'?{...c,removed:true,reason:'breaks community rules'}:(({removed,reason,...r})=>r)(c)):c);try{await db.doc('comments/'+own).set({items});toast(act==='remove'?'Comment removed':'Comment restored');if(act==='remove')await dismiss(cid)}catch{toast('Could not update')}return}}
  const a=e.target.closest('[data-aa]');if(a){const id=a.closest('[data-ann]').dataset.ann,ann=ANN.find(x=>x.id===id);
   if(a.dataset.aa==='del'){if(a.dataset.arm!=='1'){a.dataset.arm='1';a.textContent='Click again to delete';return}try{await db.doc('announcements/'+id).delete();toast('Announcement deleted')}catch{toast('Could not delete')}}
@@ -1696,7 +1969,7 @@ function openAnnForm(){const f=$('#annForm');const a=annEdit||{title:'',body:'',
   try{await db.doc('announcements/'+id).set({title:t,body:bd,img:safeUrl(annEdit?.img||''),pinned:$('#anPin').checked,at:annEdit?.at||new Date().toISOString(),edited:annEdit?.id?new Date().toISOString():null});annEdit=null;f.style.setProperty('display','none','important');toast('Posted')}catch{toast('Could not post')}}}
 $('#annNew').onclick=()=>{annEdit=null;openAnnForm();$('#anT').focus()};
 function startSocial(){
- renderStory();renderAnn();if(!db)return;
+ renderStory();renderAnn();if(!db)return;startReacts();
  if(uid){db.doc('stories/'+uid).onSnapshot(s=>{myStory=s.exists?s.data():null;renderStory()},()=>{});db.doc('pubstories/'+uid).onSnapshot(s=>{myPub=s.exists?s.data():null;renderStory()},()=>{})}
  db.collection('pubstories').onSnapshot(q=>{PUBALL=q.docs.map(d=>({id:d.id,...d.data()}));PUB=PUBALL.filter(p=>p.status==='published').sort((a,b)=>String(b.at).localeCompare(String(a.at)));renderList('testimonials');renderStoryAdmin()},()=>{});
  db.collection('announcements').onSnapshot(q=>{ANN=q.docs.map(d=>({id:d.id,...d.data()}));renderAnn()},()=>{$('#annList').innerHTML='<p class="mut">Announcements could not be loaded.</p>'});
@@ -1869,7 +2142,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-list]');if
 $('#termsEdit').onclick=()=>{if(!editing)setEditing(true);$('#termsTxt').value=termsText();$('#termsM').classList.add('open')};
 $('#termsApply').onclick=()=>{P.terms=$('#termsTxt').value;$('#termsM').classList.remove('open');refreshBar();renderReg();toast('Terms updated. Press Save for everyone.')};
 
-/* ---------- in-page camera: take a photo or record a 15–60 s video ---------- */
+/* ---------- in-page camera: take a photo or record a 5–30 s video ---------- */
 function camModal(){let m=$('#camM');if(m)return m;m=document.createElement('div');m.className='modal';m.id='camM';
  m.innerHTML=`<div class="sheet" style="width:min(560px,100%)"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><h3 id="camT" style="margin:0">Camera</h3><button class="btn sm ghost" id="camX">Close</button></div>
  <div class="camstage"><video id="camV" playsinline muted autoplay></video><img id="camI" alt="Photo preview" hidden><video id="camP" playsinline controls hidden></video><span class="camrec" id="camRec" hidden>● REC <b id="camTime">0:00</b></span></div>
@@ -1882,11 +2155,11 @@ function openCamera(mode){return new Promise(async(resolve,reject)=>{
  let stream=null,facing='user',mr=null,parts=[],t0=0,tick=null,result=null,done=false,crop=false,raf=0;
  const cropRect=()=>{const w=V.videoWidth,h=V.videoHeight;if(w/h>9/16){const cw=Math.round(h*9/16);return [(w-cw)/2,0,cw,h]}const ch=Math.round(w*16/9);return [0,(h-ch)/2,w,ch]};
  let port=false;
- const vid=mode==='video',MIN=15,MAX=60;
- $('#camT').textContent=vid?'Record a video (15 to 60 seconds)':'Take a photo';
+ const vid=mode==='video',MIN=5,MAX=30;
+ $('#camT').textContent=vid?'Record a video (5 to 30 seconds)':'Take a photo';
  const stopStream=()=>{cancelAnimationFrame(raf);stream&&stream.getTracks().forEach(t=>t.stop());stream=null};
  const finish=(val,err)=>{if(done)return;done=true;clearInterval(tick);try{mr&&mr.state!=='inactive'&&mr.stop()}catch{}stopStream();m.classList.remove('open');PV.pause();PV.removeAttribute('src');err?reject(err):resolve(val)};
- const live=()=>{V.hidden=false;I.hidden=true;PV.hidden=true;go.hidden=false;use.hidden=true;re.hidden=true;$('#camFlip').hidden=false;go.disabled=false;go.textContent=vid?'● Start recording':'📷 Take photo';msg.textContent=vid?'Hold your phone upright. Recording stops by itself at 60 seconds.':'Look at the camera and tap Take photo.';rec.hidden=true};
+ const live=()=>{V.hidden=false;I.hidden=true;PV.hidden=true;go.hidden=false;use.hidden=true;re.hidden=true;$('#camFlip').hidden=false;go.disabled=false;go.textContent=vid?'● Start recording':'📷 Take photo';msg.textContent=vid?'Hold your phone upright. Recording stops by itself at 30 seconds.':'Look at the camera and tap Take photo.';rec.hidden=true};
  const start=async()=>{stopStream();try{port=matchMedia('(orientation: portrait)').matches&&matchMedia('(pointer: coarse)').matches;$('.camstage',m).classList.toggle('port',port);
   const lo=vid?360:720,hi=vid?640:1280;
   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:port?lo:hi},height:{ideal:port?hi:lo},aspectRatio:{ideal:port?9/16:16/9}},audio:vid?{echoCancellation:true,noiseSuppression:true}:false});V.srcObject=stream;await V.play().catch(()=>{});
@@ -1913,13 +2186,13 @@ function openCamera(mode){return new Promise(async(resolve,reject)=>{
     PV.src=URL.createObjectURL(b);PV.hidden=false;V.hidden=true;go.hidden=true;re.hidden=false;use.hidden=false;msg.textContent=`${Math.round(secs)} seconds recorded. Watch it back, then tap Use this or Retake.`};
    mr.start(1000);t0=Date.now();rec.hidden=false;$('#camFlip').hidden=true;go.textContent='■ Stop';go.disabled=true;
    tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('#camTime').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-    if(s>=MIN){go.disabled=false;msg.textContent='You can stop any time now, or keep going up to 60 seconds.'}else msg.textContent=`Keep going: at least ${MIN-s} more second${MIN-s===1?'':'s'}.`;
+    if(s>=MIN){go.disabled=false;msg.textContent='You can stop any time now, or keep going up to 30 seconds.'}else msg.textContent=`Keep going: at least ${MIN-s} more second${MIN-s===1?'':'s'}.`;
     if(s>=MAX){mr.stop()}},250);return}
   mr.stop()};
  m.classList.add('open');start()})}
 
-/* ---------- short testimonial videos: 15–60 s, converted to 360p before upload ---------- */
-const VMIN=15,VMAX=60,VMAXB=8*1024*1024;
+/* ---------- short testimonial videos: 5–30 s, converted to 360p before upload ---------- */
+const VMIN=5,VMAX=30,VMAXB=8*1024*1024;
 function vidModal(){let m=$('#vidPrep');if(m)return m;m=document.createElement('div');m.className='modal';m.id='vidPrep';
  m.innerHTML='<div class="sheet" style="width:min(460px,100%)"><h3>Preparing your video</h3><p class="mut" id="vpTxt" style="margin:8px 0 14px"></p><div class="stack" style="height:12px;margin:0 0 8px;background:var(--ice)"><i id="vpBar" style="width:0;background:linear-gradient(90deg,#2BB39A,#5B7BEA);transition:width .3s"></i></div><p class="mut" id="vpPct" style="font-size:13px;margin-bottom:14px"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" id="vpCancel">Cancel</button><button class="btn mint" id="vpGo">Convert and upload</button></div></div>';
  document.body.append(m);return m}
@@ -2020,10 +2293,10 @@ function renderAdmin(tab){
   return head('Mapping','Where applicants and confirmed volunteers come from. Counted by barangay, never by address.','<a class="btn sm" href="#citymap">Open full community map</a>')+`<div class="acols"><div class="apanel"><h3>Applicants by barangay</h3><p class="sub">Darker means more applicants; dashed green outline marks the pilot barangays.</p><div class="amap"><svg viewBox="90 50 1330 740" role="img" aria-label="Map of applicants per barangay">${BR.map(b=>{const n=C[b.n]||0,pl=PILOT.includes(b.n);return `<polygon points="${b.p}" fill="${n?`rgba(91,123,234,${(.15+.7*n/mx).toFixed(2)})`:'#F7F8FC'}" ${pl?'stroke="#2BB39A" stroke-width="4" stroke-dasharray="10 6"':''}><title>${esc(b.n)}: ${n} applicant${n===1?'':'s'}, ${Cc[b.n]||0} confirmed</title></polygon>`}).join('')}${BR.filter(b=>C[b.n]).map(b=>`<text x="${b.cx}" y="${b.cy+5}" text-anchor="middle" font-size="16" font-weight="800" fill="#1A2140" font-family="Poppins,sans-serif">${C[b.n]}</text>`).join('')}</svg></div></div>
   <div class="apanel"><h3>Barangays</h3><div class="scroll" style="max-height:460px;overflow-y:auto"><table class="atable"><thead><tr><th>Barangay</th><th class="r">Applicants</th><th class="r">Confirmed</th></tr></thead><tbody>${BR.map(b=>({n:b.n,a:C[b.n]||0,c:Cc[b.n]||0})).sort((x,y)=>y.a-x.a||x.n.localeCompare(y.n)).map(r=>`<tr><td>${esc(r.n)}${PILOT.includes(r.n)?' <span class="pill ok">pilot</span>':''}</td><td class="r">${r.a}</td><td class="r">${r.c}</td></tr>`).join('')}</tbody></table></div></div></div>`},
  posts:()=>{const L=[...ANN].sort((a,b)=>(!!b.pinned-!!a.pinned)||String(b.at).localeCompare(String(a.at))),C=allComments();
-  const SP=STORIES.filter(s=>storyStatus(s)==='pending'),SD=STORIES.filter(s=>storyStatus(s)!=='pending');
-  return head('Posts','Announcements, stories waiting for review and reported comments.','<button class="btn sm mint" id="admNewPost">New announcement</button>')+`<div class="apanel" id="admStories" style="margin-bottom:18px"><h3>Stories to review (${SP.length})</h3><p class="mut" style="font-size:13px;margin:-4px 0 12px">Play each video and read the quote. Publishing puts it on the Home page and the Media page right away.</p>${SP.map(storyReview).join('')||'<p class="mut">Nothing waiting. New stories and videos will show up here.</p>'}${SD.length?`<details class="srvdone"><summary>Already reviewed (${SD.length})</summary>${SD.map(storyReview).join('')}</details>`:''}</div><div class="acols"><div class="apanel posts"><h3>Announcements (${L.length})</h3>${L.map(a=>{const n=C.filter(c=>c.ann===a.id&&!c.removed).length;return `<div class="pr" data-an="${esc(a.id)}"><div><b>${a.pinned?'📌 ':''}${esc(a.title)}</b><span>${esc(dShort(a.at))} · ${n} comment${n===1?'':'s'}</span></div><div class="acts2"><button class="btn sm soft" data-pa="pin">${a.pinned?'Unpin':'Pin'}</button><button class="btn sm soft" data-pa="edit">Edit</button><button class="btn sm ghost" data-pa="del" style="color:var(--coral)">Delete</button></div></div>`}).join('')||'<p class="mut">No announcements yet. Post your first one.</p>'}</div>
+  const SP=STORIES.filter(s=>storyStatus(s)==='pending'),SD=STORIES.filter(s=>storyStatus(s)!=='pending'),PO=PUBALL.filter(p=>p.status==='published'&&!STORIES.some(s=>s.id===p.id));
+  return head('Posts','Announcements, stories waiting for review and reported comments.','<button class="btn sm mint" id="admNewPost">New announcement</button>')+`<div class="apanel" id="admStories" style="margin-bottom:18px"><h3>Stories to review (${SP.length})</h3><p class="mut" style="font-size:13px;margin:-4px 0 12px">Play each video and read the quote. Publishing puts it on the Home page and the Media page right away.</p>${SP.map(storyReview).join('')||'<p class="mut">Nothing waiting. New stories and videos will show up here.</p>'}${SD.length+PO.length?`<details class="srvdone"${SP.length?'':' open'}><summary>Already reviewed (${SD.length+PO.length})</summary>${SD.map(s=>storyReview(s)).join('')}${PO.map(p=>storyReview(p,true)).join('')}</details>`:''}</div><div class="acols"><div class="apanel posts"><h3>Announcements (${L.length})</h3>${L.map(a=>{const n=C.filter(c=>c.ann===a.id&&!c.removed).length;return `<div class="pr" data-an="${esc(a.id)}"><div><b>${a.pinned?'📌 ':''}${esc(a.title)}</b><span>${esc(dShort(a.at))} · ${n} comment${n===1?'':'s'}</span></div><div class="acts2"><button class="btn sm soft" data-pa="pin">${a.pinned?'Unpin':'Pin'}</button><button class="btn sm soft" data-pa="edit">Edit</button><button class="btn sm ghost" data-pa="del" style="color:var(--coral)">Delete</button></div></div>`}).join('')||'<p class="mut">No announcements yet. Post your first one.</p>'}</div>
   <div><div class="apanel"><h3>Waiting for you</h3><div class="todo"><a href="#admin-posts" data-jump="admStories" class="${storiesPend?'hot':''}">Stories to review<b>${storiesPend}</b></a><a href="#announcements" class="${flagsOpen?'hot':''}">Reported comments<b>${flagsOpen}</b></a></div><p class="mut" style="font-size:13px;margin-top:10px">Stories are reviewed in the panel above. Reported comments are handled on the News page.</p></div>
-  <div class="apanel"><h3>Comment activity</h3><div class="kpis" style="margin:0"><div class="kpi"><b>${C.filter(c=>!c.removed).length}</b><span>comments</span></div><div class="kpi"><b>${C.filter(c=>c.removed).length}</b><span>removed</span></div></div></div></div></div>`},
+  <div class="apanel"><h3>Comments (${C.filter(c=>!c.removed).length})</h3><p class="mut" style="font-size:13px;margin:-4px 0 6px">Newest first. Remove hides a comment and leaves a note; Delete erases it.</p>${[...C].sort((x,y)=>String(y.at).localeCompare(String(x.at))).slice(0,40).map(c=>{const an=ANN.find(x=>x.id===c.ann);return `<div class="cmt acmt" data-cid="${esc(c.id)}" data-own="${esc(c.owner)}"><div style="flex:1;min-width:0"><p class="mut" style="font-size:12px">${esc(NAMES[c.owner]||'Community member')} · ${esc(ago(c.at))}${an?` · on “${esc(an.title)}”`:''}${c.removed?' · <b>Removed</b>':''}</p><p style="white-space:pre-wrap;overflow-wrap:anywhere${c.removed?';opacity:.55':''}">${esc(c.text)}</p><div class="cact">${c.removed?'<button data-ca="restore">Restore</button>':'<button data-ca="remove">Remove</button>'}<button data-ca="purge" class="danger">Delete</button></div></div></div>`}).join('')||'<p class="mut">No comments yet.</p>'}</div></div></div>`},
  promote:()=>{const link=location.origin+location.pathname+'#register',pitch=($('[data-e="pi.p"]')?.textContent||'').trim();
   const posts=[['Facebook post (English)',`Volunteers wanted! 🙌\n\nProject BayaniHan, a youth-led safety project from Camarines Sur National High School, is looking for young people aged 15 to 30 in Naga City, starting in Liboton and Peñafrancia.\n\nLearn safety mapping, survey research and data privacy in supervised daytime teams, and help write the safety action plan for your barangay. No experience needed.\n\nRegister here: ${link}`],['Facebook post (Filipino)',`Kailangan namin ng mga volunteer! 🙌\n\nAng Project BayaniHan, isang youth-led na proyekto ng Camarines Sur National High School, ay naghahanap ng mga kabataang edad 15 hanggang 30 sa Naga City, simula sa Liboton at Peñafrancia.\n\nMatuto ng safety mapping, survey at data privacy kasama ang mga adult guide, tuwing araw lamang, at tumulong sa paggawa ng safety action plan ng inyong barangay. Hindi kailangan ng karanasan.\n\nMag-register dito: ${link}`],['SMS or group chat',`BayaniHan needs youth volunteers (15-30) in Liboton and Penafrancia. Daytime, supervised field work. Register: ${link}`],['Recruitment pitch',pitch]];
   return head('Promotion','Share the registration link, a QR code for posters, ready-made posts and event announcements.')+`<div class="acols"><div class="apanel"><h3>Registration link</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px"><input id="admLink" value="${esc(link)}" readonly style="flex:1;min-width:220px"><button class="btn sm" data-copy="#admLink">Copy</button></div>
