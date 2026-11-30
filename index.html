@@ -998,6 +998,9 @@ html.reel-lock,html.reel-lock body{overflow:hidden!important}
 @media (max-width:820px){.hnews,.hnews[data-n]{grid-template-columns:minmax(0,1fr)}.hn.top{grid-row:auto}.hn:not(.top) .hnimg{width:34%}}
 
 .autoconf{background:#EEF9F5;border:1px solid #CDEEE2;border-radius:14px;padding:12px 14px;margin:0 0 14px;align-items:flex-start}.autoconf .mut{font-size:13px;display:block;margin-top:2px}
+
+.av.cav{width:36px;height:36px;border-radius:12px;font-size:13px;margin:0;flex:none;object-fit:cover;display:grid;place-items:center}
+img.av.cav{background:var(--ice);border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -1433,8 +1436,8 @@ window.claude=(()=>{
   if(name==='user'){const u=F.user;const nm=u?String(u.user_metadata?.full_name||u.user_metadata?.name||''):'';
    return {canEdit:async()=>F.isAdmin,isOwner:async()=>F.isAdmin,id:async()=>u?u.id:null,can:async()=>!!u,
     me:async()=>u?{id:u.id,name:nm}:null,
-    profiles:async ids=>{const out={};ids.forEach(i=>out[i]={name:''});if(!ids.length)return out;
-     try{const rows=ok(await F.sb.from('docs').select('path,data').in('path',ids.map(i=>'profiles/'+i)));rows.forEach(r=>{out[lastSeg(r.path)]={name:String(r.data?.name||'')}})}catch{}
+    profiles:async ids=>{const out={};ids.forEach(i=>out[i]={name:'',photo:''});if(!ids.length)return out;
+     try{const rows=ok(await F.sb.from('docs').select('path,data').in('path',ids.map(i=>'profiles/'+i)));rows.forEach(r=>{out[lastSeg(r.path)]={name:String(r.data?.name||''),photo:String(r.data?.photo||'')}})}catch{}
      return out}}}
   if(name==='assets'){if(!F.user)return null;const {sb:c,user}=F;
    const limit=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({message:'The upload took too long. Check your connection and try again.'}),ms))]);
@@ -2136,7 +2139,9 @@ document.addEventListener('click',e=>{const im=e.target.closest('img[data-zoom]'
 let ANN=[],CMT={},FLAGS=[],MOD={dismissed:[]},NAMES={},myCmt=[],annEdit=null,replyTo=null,canWrite=null;
 const fmtDate=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'})};
 const ago=s=>{const m=(Date.now()-new Date(s))/6e4;if(m<1)return 'just now';if(m<60)return Math.round(m)+' min ago';if(m<1440)return Math.round(m/60)+' h ago';return fmtDate(s)};
-async function resolveNames(ids){if(!user?.profiles)return;const need=ids.filter(i=>!(i in NAMES));if(!need.length)return;try{const ps=await user.profiles(need);need.forEach(i=>NAMES[i]=ps?.[i]?.name||'')}catch{need.forEach(i=>NAMES[i]='')}renderAnn()}
+const PHOTOS={};
+async function resolveNames(ids){if(!user?.profiles)return;const need=ids.filter(i=>!(i in NAMES));if(!need.length)return;try{const ps=await user.profiles(need);need.forEach(i=>{NAMES[i]=ps?.[i]?.name||'';PHOTOS[i]=safeUrl(ps?.[i]?.photo||'')})}catch{need.forEach(i=>NAMES[i]='')}renderAnn()}
+const cmtAv=(owner,nm)=>{const ph=PHOTOS[owner];return ph?`<img class="av cav" src="${esc(ph)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;av cav&quot;>${esc(initials(nm)).replace(/'/g,'')}</div>'">`:`<div class="av cav">${esc(initials(nm))}</div>`};
 const allComments=()=>{const L=[];for(const owner in CMT)(CMT[owner]||[]).forEach(c=>L.push({...c,owner}));return L};
 function renderAnn(){admSoon();renderHomeNews();const box=$('#annList');if(!box)return;
  if(!db){box.innerHTML='<div class="card"><h3>Announcements</h3><p class="mut" style="margin-top:8px">Announcements could not be loaded. Check your connection and refresh.</p></div>';return}
@@ -2146,7 +2151,7 @@ function renderAnn(){admSoon();renderHomeNews();const box=$('#annList');if(!box)
  const wantAnn=new URLSearchParams(location.search).get('ann');if(wantAnn&&!annAsked){const ix=list0.findIndex(a=>a.id===wantAnn);if(ix>=0)PG.news=Math.floor(ix/6)}
  const PN=paged('news',list0,6),list=PN.items;box.dataset.pgtop='news';
  box.innerHTML=list.map(a=>{const cs=C.filter(c=>c.ann===a.id).sort((x,y)=>String(x.at).localeCompare(String(y.at)));const top=cs.filter(c=>!c.parent);
-  const one=(c,reply)=>{const nm=c.owner===me?'You':NAMES[c.owner]||'Community member',flagged=FLAGS.some(f=>f.cid===c.id)&&!MOD.dismissed.includes(c.id);return `<div class="cmt ${reply?'rep':''}" data-cid="${esc(c.id)}" data-own="${esc(c.owner)}"><div class="av" style="width:36px;height:36px;border-radius:12px;font-size:13px;margin:0">${esc(initials(nm))}</div><div style="flex:1"><p style="font-size:14px"><b>${esc(nm)}</b> <span class="mut">· ${esc(ago(c.at))}</span>${admin&&flagged?' <span class="chip c">Flagged</span>':''}</p>${c.removed?`<p class="mut" style="font-style:italic;font-size:14px">Comment removed by an admin${c.reason?`: ${esc(c.reason)}`:''}.</p>`:`<p style="font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.text)}</p>`}<div class="cact">${!c.removed&&!reply&&canWrite!==false&&me?'<button data-ca="reply">Reply</button>':''}${!c.removed&&me&&c.owner!==me?'<button data-ca="flag">Report</button>':''}${c.owner===me&&!c.removed?'<button data-ca="del">Delete</button>':''}${admin&&!c.removed?'<button data-ca="remove" class="danger">Remove</button>':''}${admin&&c.removed?'<button data-ca="restore">Restore</button>':''}${admin?'<button data-ca="purge" class="danger">Delete</button>':''}</div>${replyTo===c.id?composer(a.id,c.id):''}</div></div>`};
+  const one=(c,reply)=>{const nm=c.owner===me?'You':NAMES[c.owner]||'Community member',flagged=FLAGS.some(f=>f.cid===c.id)&&!MOD.dismissed.includes(c.id);return `<div class="cmt ${reply?'rep':''}" data-cid="${esc(c.id)}" data-own="${esc(c.owner)}">${cmtAv(c.owner,NAMES[c.owner]||nm)}<div style="flex:1"><p style="font-size:14px"><b>${esc(nm)}</b> <span class="mut">· ${esc(ago(c.at))}</span>${admin&&flagged?' <span class="chip c">Flagged</span>':''}</p>${c.removed?`<p class="mut" style="font-style:italic;font-size:14px">Comment removed by an admin${c.reason?`: ${esc(c.reason)}`:''}.</p>`:`<p style="font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.text)}</p>`}<div class="cact">${!c.removed&&!reply&&canWrite!==false&&me?'<button data-ca="reply">Reply</button>':''}${!c.removed&&me&&c.owner!==me?'<button data-ca="flag">Report</button>':''}${c.owner===me&&!c.removed?'<button data-ca="del">Delete</button>':''}${admin&&!c.removed?'<button data-ca="remove" class="danger">Remove</button>':''}${admin&&c.removed?'<button data-ca="restore">Restore</button>':''}${admin?'<button data-ca="purge" class="danger">Delete</button>':''}</div>${replyTo===c.id?composer(a.id,c.id):''}</div></div>`};
   const im=safeUrl(a.img),nc=cs.filter(c=>!c.removed).length;
   return `<article class="card ann${im?' hasimg':''}" data-ann="${esc(a.id)}">${im?`<div class="annmedia"><img src="${esc(im)}" alt="Image for ${esc(a.title)}" class="annimg" data-zoom title="Tap to view the full image"><span class="annzoom" aria-hidden="true">⤢ Tap to enlarge</span></div>`:''}
   <div class="annside"><div class="annhead"><div class="annav"><img src="img/logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'BH',className:'annavb'}))"></div><div class="annwho"><b>BayaniHan team</b><span>${esc(fmtDate(a.at))}</span></div>${a.pinned?'<span class="chip a annpin">📌 Pinned</span>':''}${admin?`<div class="cact annadm"><button data-aa="edit">Edit</button><button data-aa="pin">${a.pinned?'Unpin':'Pin'}</button><button data-aa="del" class="danger">Delete</button></div>`:''}</div>
