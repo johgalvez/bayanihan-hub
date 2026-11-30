@@ -1040,15 +1040,9 @@ html.reel-lock,html.reel-lock body{overflow:hidden!important}
  </div>
 </section>
 <div class="stats" id="L-stats"></div>
-<section class="band" id="overview" data-t="Overview">
- <div class="wrap">
-  <div class="head"><div><p class="kick" data-e="ho.k">Welcome</p><h2 data-e="ho.h">Explore BayaniHan</h2><p class="lead" data-e="ho.p">Everything the team, our volunteers and our partners need to know, one page at a time.</p></div><button class="btn sm amber ledit" data-list="stats">Edit numbers</button></div>
-  <div class="tiles" id="tiles"></div>
- </div>
-</section>
 <section class="band" id="homecount" data-t="Volunteer count">
  <div class="wrap">
-  <div class="head"><div><p class="kick">Live volunteer count</p><h2>BayaniHan, by the numbers</h2><p class="lead">Everyone who has signed up to volunteer, updated as new people join. Counts only, no names.</p></div><a class="btn sm mint" href="#register">🙋 Join them</a></div>
+  <div class="head"><div><p class="kick">Live volunteer count</p><h2>BayaniHan, by the numbers</h2><p class="lead">Everyone who has signed up to volunteer, updated as new people join. Counts only, no names.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm amber ledit" data-list="stats">Edit numbers</button><a class="btn sm mint" href="#register">🙋 Join them</a></div></div>
   <div id="volStats"><div class="card"><p class="mut">Loading the volunteer count…</p></div></div>
  </div>
 </section>
@@ -1729,7 +1723,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.more'))$('#morePane
 addEventListener('resize',()=>moveInd());
 $('#drawerList').innerHTML=`<a href="#admin" class="dl adminonly" style="display:none"><i class="c-amber">${ico2('impact')}</i><span><b>Dashboard</b><small>Users, volunteers, reports and posts</small></span></a>`+PAGES.map(p=>`<a href="#${p[0]}" data-p="${p[0]}" class="dl"><i class="${p[3]}">${ico2(p[0])}</i><span><b>${p[1]}</b><small>${p[2]}</small></span></a>`).join('');
 $('#fnav').innerHTML=PAGES.slice(1).map(p=>`<a href="#${p[0]}">${p[1]}</a>`).join('');
-$('#tiles').innerHTML=PAGES.slice(1).map(([id,t,d,c],i)=>`<a class="tile reveal" href="#${id}"><div class="ico ${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${ICONS[i%ICONS.length]}</svg></div><b>${esc(t)}</b><span>${esc(d)}</span><em>Open →</em></a>`).join('');
+$('#tiles')&&($('#tiles').innerHTML=PAGES.slice(1).map(([id,t,d,c],i)=>`<a class="tile reveal" href="#${id}"><div class="ico ${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${ICONS[i%ICONS.length]}</svg></div><b>${esc(t)}</b><span>${esc(d)}</span><em>Open →</em></a>`).join(''));
 let curPage='home';
 function route(){let h=decodeURIComponent(location.hash.slice(1))||'home';
  if(h==='admin'||h.startsWith('admin-')){curPage='admin';$$('.page').forEach(p=>p.hidden=p.dataset.page!=='admin');$$('[data-p]').forEach(a=>a.classList.remove('on'));$('#moreBtn').classList.remove('on');$('#morePanel').classList.remove('open');$('#pager').innerHTML='';document.title='Dashboard · BayaniHan Team Hub';$('#drawer').classList.remove('open');requestAnimationFrame(moveInd);scrollTo({top:0,behavior:'auto'});renderAdmin(h.slice(6)||(h==='admin'?'overview':null));return}
