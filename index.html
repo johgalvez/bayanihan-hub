@@ -456,6 +456,18 @@ body{background:#fff}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:stretch}
 .mapwrap{position:relative;height:clamp(420px,62vh,620px);border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#EEF0F4;touch-action:none;cursor:grab;box-shadow:var(--sh)}
 .mapwrap:active{cursor:grabbing}
+#m3d{position:absolute;inset:0;z-index:1}#m3d[hidden]{display:none}#m3d .cesium-viewer,#m3d .cesium-widget,#m3d .cesium-widget canvas{width:100%;height:100%}
+#m3d .cesium-viewer-bottom{z-index:3;left:8px;bottom:4px}#m3d .cesium-widget-credits{font-size:10px!important;opacity:.8}
+.m3three{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.mapwrap.is3d #msvg{display:none}.mapwrap.is3d{background:#DCE6F7}
+.mlayers,.mctl,.mtip,.mlegend,.mload{z-index:4}
+.mctl .m3b{font-size:14px;font-weight:800;color:var(--blue)}.mctl button.on{background:var(--blue);color:#fff;border-color:var(--blue)}.mctl button.dim{opacity:.45}.mctl button[hidden]{display:none}
+.mlegend{position:absolute;right:12px;bottom:14px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:12px;box-shadow:0 2px 8px rgba(26,33,64,.12);display:grid;grid-template-columns:auto auto;gap:2px 10px;max-width:220px}
+.mlegend b{grid-column:1/-1;font-size:12px}.mlegend i{grid-column:1/-1;display:block;height:8px;border-radius:6px;margin:3px 0 1px}.mlegend span{color:var(--mut)}.mlegend span+span{text-align:right}.mlegend small{grid-column:1/-1;color:var(--mut);font-size:11px;line-height:1.3}
+.mload{position:absolute;inset:0;display:grid;place-items:center;background:rgba(238,240,244,.75);font-weight:700;color:var(--ink)}.mload[hidden]{display:none}
+.mload span{display:flex;align-items:center;gap:10px;background:#fff;padding:10px 16px;border-radius:999px;box-shadow:var(--sh)}.mload i{width:16px;height:16px;border-radius:50%;border:3px solid var(--ice);border-top-color:var(--blue);animation:mspin 0.8s linear infinite}
+@keyframes mspin{to{transform:rotate(360deg)}}
+.mseg{display:flex;gap:4px;background:var(--ice);border-radius:12px;padding:4px;margin-top:12px}.mseg button{flex:1;border:0;background:none;border-radius:9px;padding:7px 4px;font-size:12.5px;font-weight:700;color:var(--mut);min-height:34px}.mseg button.on{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(26,33,64,.14)}
 #msvg{width:100%;height:100%;display:block}
 #msvg polygon{transition:fill .2s}#msvg polygon:hover{fill:rgba(124,108,230,.25)}
 #msvg polygon.msel{stroke:#1A2140}
@@ -475,7 +487,8 @@ body{background:#fff}
 .minfo{margin-top:14px;padding:14px;border-radius:14px;border:1px solid var(--line);min-height:110px}
 .mdl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px;margin:10px 0 0}.mdl dt{color:var(--mut)}.mdl dd{margin:0;font-weight:700;text-align:right}
 .mlist{overflow-y:auto;flex:1;display:grid;gap:4px;align-content:start}
-.mlist button{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 28px;gap:8px;align-items:center;border:0;background:none;padding:6px 8px;border-radius:10px;text-align:left;font-size:13px;min-height:34px}
+.mlist button.on{background:var(--ice);box-shadow:inset 3px 0 0 var(--blue)}.mlist button.on span{font-weight:700}
+.mlist button{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(28px,auto);gap:8px;align-items:center;border:0;background:none;padding:6px 8px;border-radius:10px;text-align:left;font-size:13px;min-height:34px}
 .mlist button:hover{background:var(--ice)}
 .mlist i{font-style:normal;font-size:10px;font-weight:700;color:var(--mint);background:var(--mint2);padding:1px 6px;border-radius:6px}
 .mlist em{height:8px;border-radius:8px;background:var(--ice);overflow:hidden}.mlist em u{display:block;height:100%;background:linear-gradient(90deg,#4C6FE0,#7C6CE6);text-decoration:none}
@@ -1199,19 +1212,22 @@ img.av.cav{background:var(--ice);border:1px solid var(--line)}
   <div class="head"><div><p class="kick" data-e="mp.k">Community map</p><h2 data-e="mp.h">Where our volunteers and safe spaces are</h2><p class="lead" data-e="mp.p">Confirmed volunteers are counted per barangay, never by home address. Safe spaces are public places that are staffed or lit, where anyone can wait or ask for help.</p></div><button class="btn sm amber ledit" data-list="safeplaces">Edit safe places</button></div>
   <div class="mapgrid">
    <div class="mapwrap" id="mapwrap">
+    <div id="m3d" hidden role="application" aria-label="3D map of Naga City"></div><div class="mload" id="mLoad" hidden><span><i></i>Loading the 3D map…</span></div>
     <svg id="msvg" role="img" aria-label="Map of Naga City with volunteers per barangay and safe spaces"><image href="img/naga_map.jpg" x="0" y="0" width="2200" height="850" preserveAspectRatio="none"/><g id="mBr"></g><g id="mVol"></g><g id="mSafe"></g></svg>
     <div class="mlayers" id="mlayers"></div>
-    <div class="mctl"><button id="mzIn" aria-label="Zoom in">+</button><button id="mzOut" aria-label="Zoom out">−</button><button id="mzHome" aria-label="Reset view">⌂</button></div>
+    <div class="mctl"><button id="mzIn" aria-label="Zoom in">+</button><button id="mzOut" aria-label="Zoom out">−</button><button id="mzHome" aria-label="Reset view">⌂</button><button id="mz3d" class="m3b" aria-label="Show the 3D map">3D</button><button id="mzTour" aria-label="Start a guided tour" hidden>▶</button><button id="mzSpin" aria-label="Orbit around the city" title="Orbit around the city" hidden>⟳</button></div>
+    <div class="mlegend" id="mLegend"></div>
     <div class="mtip" id="mtip" hidden></div>
    </div>
    <aside class="card mside">
     <div class="mstats" id="mstats"></div>
+    <div class="mseg" id="mMetric" role="group" aria-label="What the map shows"><button data-m="vol" class="on">Volunteers</button><button data-m="pop">Residents</button><button data-m="rate">Per 10k</button></div>
     <div id="mInfo" class="minfo"></div>
-    <h4 style="margin:14px 0 8px">Volunteers by barangay</h4>
+    <h4 style="margin:14px 0 8px" id="mListH">Volunteers by barangay</h4>
     <div id="mList" class="mlist"></div>
    </aside>
   </div>
-  <p class="mut" style="font-size:13px;margin-top:12px" id="mNote" data-e="mp.n">Safe spaces from OpenStreetMap; check opening hours before relying on them. Base map © OpenStreetMap contributors. Barangay boundaries are approximate.</p>
+  <p class="mut" style="font-size:13px;margin-top:12px" id="mNote" data-e="mp.n">Safe spaces from OpenStreetMap; check opening hours before relying on them. 3D map made with CesiumJS and Three.js. Base map © OpenStreetMap contributors © CARTO. Barangay boundaries are approximate.</p>
  </div>
 </section>
 
@@ -1778,6 +1794,10 @@ let tx0=null;$('#dkStage').addEventListener('touchstart',e=>tx0=e.touches[0].cli
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tp]');if(!t||!editing)return;e.preventDefault();const i=+t.dataset.tp;pick('image',u=>{const L=structuredClone(cur('team'));if(!L[i])return;L[i].photo=u;P.lists.team=L;renderList('team');refreshBar()})});
 
 /* ---------- community map ---------- */
+const M3={want:(()=>{try{return localStorage.getItem('bh-map')!=='2d'}catch{return true}})(),state:'idle',v:null,metric:'vol',h:{},t:{},hover:null,tour:null,spin:false,pinSig:'',bsig:'',T:null,three:null};
+const M_META={vol:['Confirmed volunteers','#4C6FE0','Volunteers by barangay','volunteers'],pop:['Residents (CBMS)','#E39A17','Residents by barangay','residents'],rate:['Volunteers per 10,000 residents','#2BB39A','Volunteers per 10,000 residents','per 10k']};
+const mVal=(b,C)=>M3.metric==='pop'?b.pop:M3.metric==='rate'?(C[b.n]||0)/Math.max(1,b.pop)*1e4:(C[b.n]||0);
+const mFmt=v=>M3.metric==='pop'?Math.round(v).toLocaleString('en-US'):M3.metric==='rate'?String(Math.round(v*10)/10):String(v);
 const BR=[{"c":1,"n":"Abella","pop":4478,"p":"126.2,503.3 108.8,591.1 140.6,592.9 165.7,558.9 126.2,503.3","cx":143.1,"cy":562.8},{"c":2,"n":"Bagumbayan Norte","pop":1946,"p":"234.7,459.7 229.8,400.3 208.8,376.3 163.7,429.1 144.4,460.6 234.7,459.7","cx":205.6,"cy":422.8},{"c":3,"n":"Bagumbayan Sur","pop":5916,"p":"201.0,524.3 259.5,503.2 246.3,466.8 234.7,459.7 144.4,460.6 132.4,480.1 201.0,524.3","cx":206.5,"cy":497.2},{"c":4,"n":"Balatas","pop":9850,"p":"331.9,488.0 363.8,539.5 465.9,552.2 525.3,458.5 346.7,443.9 331.9,488.0","cx":373.4,"cy":490.4},{"c":5,"n":"Calauag","pop":9151,"p":"229.8,400.3 317.5,398.5 338.0,286.5 292.3,336.8 252.7,324.8 208.8,376.3 229.8,400.3","cx":256.5,"cy":380.8},{"c":6,"n":"Cararayan","pop":14393,"p":"583.7,408.6 654.6,546.8 803.3,584.8 808.7,576.2 840.5,572.8 838.8,593.9 916.5,613.7 886.4,383.2 618.3,296.2 583.7,408.6","cx":756.4,"cy":511.7},{"c":7,"n":"Carolina","pop":7491,"p":"1071.1,265.4 1315.0,419.2 1318.0,418.4 1385.1,376.4 1398.2,57.0 1377.0,57.0 1296.2,103.7 1240.0,65.5 1053.7,129.7 1071.1,265.4","cx":1258.6,"cy":156.7},{"c":8,"n":"Concepcion Grande","pop":10245,"p":"525.3,458.5 465.9,552.2 455.0,690.0 481.3,684.8 634.1,692.6 654.6,546.8 583.7,408.6 525.3,458.5","cx":564.3,"cy":604.7},{"c":9,"n":"Concepcion Pequeña","pop":23171,"p":"363.8,539.5 318.1,570.1 314.5,581.4 336.0,720.2 361.9,708.4 455.0,690.0 465.9,552.2 363.8,539.5","cx":360.4,"cy":589.4},{"c":10,"n":"Dayangdang","pop":2983,"p":"264.0,507.4 265.4,514.4 318.1,570.1 363.8,539.5 331.9,488.0 264.0,507.4","cx":314.7,"cy":524.7},{"c":11,"n":"Del Rosario","pop":7337,"p":"634.1,692.6 732.8,697.6 803.3,584.8 838.8,593.9 836.9,616.2 923.2,627.2 916.5,613.7 654.6,546.8 634.1,692.6","cx":725.5,"cy":626.1},{"c":12,"n":"Dinaga","pop":248,"p":"188.6,563.3 184.5,603.2 230.0,624.8 234.9,607.1 199.0,557.4 188.6,563.3","cx":204.2,"cy":584.4},{"c":13,"n":"Igualdad Interior","pop":2307,"p":"165.7,558.9 140.6,592.9 163.7,608.2 184.5,603.2 188.6,563.3 165.7,558.9","cx":169.1,"cy":580.9},{"c":14,"n":"Lerma","pop":1280,"p":"199.8,556.4 199.0,557.4 234.9,607.1 250.6,583.2 245.6,556.2 199.8,556.4","cx":223.4,"cy":571.3},{"c":15,"n":"Liboton","pop":2392,"p":"234.7,459.7 246.3,466.8 319.0,409.4 317.5,398.5 229.8,400.3 234.7,459.7","cx":257.3,"cy":418.8},{"c":16,"n":"Mabolo","pop":7958,"p":"158.3,638.7 110.5,691.2 109.6,694.1 211.3,776.7 290.0,741.0 239.1,653.1 158.3,638.7","cx":176.7,"cy":654.9},{"c":17,"n":"Pacol","pop":15636,"p":"618.3,296.2 886.4,383.2 1071.1,265.4 1053.7,129.7 885.7,187.6 579.8,207.8 618.3,296.2","cx":861.9,"cy":204.6},{"c":18,"n":"Panicuason","pop":3092,"p":"1385.1,376.4 1416.6,356.7 1448.4,367.3 1533.5,302.2 1663.8,325.1 1731.0,306.9 1827.4,324.9 1946.1,297.4 2009.1,309.5 2114.7,249.3 1603.7,56.4 1398.2,57.0 1385.1,376.4","cx":1529.2,"cy":167.1},{"c":19,"n":"Peñafrancia","pop":3777,"p":"246.3,466.8 259.5,503.2 264.0,507.4 331.9,488.0 346.7,443.9 319.0,409.4 246.3,466.8","cx":296.9,"cy":466.2},{"c":20,"n":"Sabang","pop":5363,"p":"140.6,592.9 108.8,591.1 101.7,626.5 125.7,641.2 110.5,691.2 158.3,638.7 163.7,608.2 140.6,592.9","cx":139.6,"cy":623.0},{"c":21,"n":"San Felipe","pop":20609,"p":"317.5,398.5 319.0,409.4 346.7,443.9 525.3,458.5 583.7,408.6 618.3,296.2 579.8,207.8 531.8,210.9 412.1,268.4 355.9,266.8 338.0,286.5 317.5,398.5","cx":381.0,"cy":402.3},{"c":22,"n":"San Francisco","pop":541,"p":"201.0,524.3 199.8,556.4 245.6,556.2 265.4,514.4 264.0,507.4 259.5,503.2 201.0,524.3","cx":223.3,"cy":541.3},{"c":23,"n":"San Isidro","pop":3697,"p":"886.4,383.2 916.5,613.7 923.2,627.2 930.9,628.2 979.4,573.5 1026.4,573.5 1071.6,493.9 1154.2,509.2 1174.9,456.1 1315.0,419.2 1071.1,265.4 886.4,383.2","cx":1045.4,"cy":476.1},{"c":24,"n":"Santa Cruz","pop":4880,"p":"126.2,503.3 165.7,558.9 188.6,563.3 199.0,557.4 199.8,556.4 201.0,524.3 132.4,480.1 130.0,484.1 126.2,503.3","cx":177.5,"cy":539.7},{"c":25,"n":"Tabuco","pop":3387,"p":"184.5,603.2 163.7,608.2 158.3,638.7 239.1,653.1 230.0,624.8 184.5,603.2","cx":181.4,"cy":629.9},{"c":26,"n":"Tinago","pop":2049,"p":"245.6,556.2 250.6,583.2 314.5,581.4 318.1,570.1 265.4,514.4 245.6,556.2","cx":271.9,"cy":563.0},{"c":27,"n":"Triangulo","pop":7020,"p":"250.6,583.2 234.9,607.1 230.0,624.8 239.1,653.1 290.0,741.0 336.0,720.2 314.5,581.4 250.6,583.2","cx":273.1,"cy":602.2}];
 const MT={'Police station':['#4C6FE0','P'],'Fire station':['#F2734E','F'],'Hospital':['#E0556F','H'],'Government office':['#7C6CE6','G'],'Mall (public, staffed)':['#E39A17','M'],'School':['#2BB39A','S'],'Plaza or park':['#3FA34D','★'],'Community safe spot':['#8C7CF0','C']};
 const PILOT=['Liboton','Peñafrancia'];
@@ -1787,37 +1807,161 @@ let VB={...HOME,h:420},mLay={vol:true,safe:true,bnd:true,pilot:true},mHidden=new
 const mEl=$('#msvg'),mW=$('#mapwrap');
 const fitVB=()=>{const r=mW.clientHeight/Math.max(1,mW.clientWidth);VB.h=VB.w*r;mEl.setAttribute('viewBox',`${VB.x} ${VB.y} ${VB.w} ${VB.h}`)};
 const volCounts=()=>{const c={};APRL.filter(a=>a.status==='approved'&&a.brgy).forEach(a=>c[a.brgy]=(c[a.brgy]||0)+1);return c};
-function renderMap(){if(!mEl||!mW.clientWidth)return;fitVB();const k=VB.w/mW.clientWidth,C=volCounts(),mx=Math.max(1,...Object.values(C));
- $('#mBr').innerHTML=BR.map(b=>{const n=C[b.n]||0,pl=PILOT.includes(b.n)&&mLay.pilot;return `<polygon data-b="${b.c}" points="${b.p}" fill="${mLay.vol&&n?`rgba(76,111,224,${(.10+.42*n/mx).toFixed(2)})`:'rgba(255,255,255,.01)'}" stroke="${pl?'#2BB39A':mLay.bnd?'rgba(60,70,130,.5)':'transparent'}" stroke-width="${(pl?3:1.2)*k}" ${pl?`stroke-dasharray="${7*k} ${4*k}"`:''} ${mSel==='b'+b.c?'class="msel"':''}/>`}).join('');
+function renderMap(){if(!mEl||!mW.clientWidth)return;fitVB();const k=VB.w/mW.clientWidth,C=volCounts(),mx=Math.max(1,...Object.values(C)),MM=M_META[M3.metric],vmx=Math.max(1e-9,...BR.map(b=>mVal(b,C))),rgb=[1,3,5].map(i=>parseInt(MM[1].slice(i,i+2),16)).join(',');
+ $('#mBr').innerHTML=BR.map(b=>{const n=mVal(b,C),pl=PILOT.includes(b.n)&&mLay.pilot;return `<polygon data-b="${b.c}" points="${b.p}" fill="${mLay.vol&&n?`rgba(${rgb},${(.10+.42*n/vmx).toFixed(2)})`:'rgba(255,255,255,.01)'}" stroke="${pl?'#2BB39A':mLay.bnd?'rgba(60,70,130,.5)':'transparent'}" stroke-width="${(pl?3:1.2)*k}" ${pl?`stroke-dasharray="${7*k} ${4*k}"`:''} ${mSel==='b'+b.c?'class="msel"':''}/>`}).join('');
  $('#mVol').innerHTML=mLay.vol?BR.filter(b=>C[b.n]).map(b=>{const n=C[b.n],r=(11+Math.sqrt(n)*4)*k;return `<g data-b="${b.c}" class="mbub"><circle cx="${b.cx}" cy="${b.cy}" r="${r}" fill="#4C6FE0" fill-opacity=".92" stroke="#fff" stroke-width="${2.5*k}"/><text x="${b.cx}" y="${b.cy+4.5*k}" text-anchor="middle" font-size="${13*k}" font-weight="800" fill="#fff" font-family="Poppins,sans-serif">${n}</text></g>`}).join(''):'';
  $('#mSafe').innerHTML=mLay.safe?cur('safeplaces').map((s,i)=>{const la=parseFloat(s.lat),lo=parseFloat(s.lng);if(!isFinite(la)||!isFinite(lo)||mHidden.has(s.t))return '';const T=MT[s.t]||MT['Community safe spot'],x=px(lo),y=py(la),r=8.5*k,sel=mSel==='s'+i;return `<g data-s="${i}" class="mpin"><circle cx="${x}" cy="${y}" r="${sel?r*1.35:r}" fill="${T[0]}" stroke="${sel?'#1A2140':'#fff'}" stroke-width="${(sel?3:2)*k}"/><text x="${x}" y="${y+3.6*k}" text-anchor="middle" font-size="${10*k}" font-weight="800" fill="#fff">${esc(T[1])}</text></g>`}).join(''):'';
  const tot=Object.values(C).reduce((a,b)=>a+b,0),SP=cur('safeplaces');
  $('#mstats').innerHTML=`<div><b>${tot}</b><span>confirmed volunteers</span></div><div><b>${Object.keys(C).length}</b><span>barangays covered</span></div><div><b>${SP.length}</b><span>safe spaces</span></div>`;
- const list=BR.map(b=>({b,n:C[b.n]||0})).sort((a,b)=>b.n-a.n||a.b.n.localeCompare(b.b.n));
- $('#mList').innerHTML=list.map(({b,n})=>`<button data-b="${b.c}"><span>${esc(b.n)}${PILOT.includes(b.n)?' <i>pilot</i>':''}</span><em><u style="width:${n/mx*100}%"></u></em><b>${n}</b></button>`).join('');
+ const list=BR.map(b=>({b,n:mVal(b,C)})).sort((a,b)=>b.n-a.n||a.b.n.localeCompare(b.b.n));
+ $('#mList').innerHTML=list.map(({b,n})=>`<button data-b="${b.c}" class="${mSel==='b'+b.c?'on':''}"><span>${esc(b.n)}${PILOT.includes(b.n)?' <i>pilot</i>':''}</span><em><u style="width:${n/vmx*100}%;background:linear-gradient(90deg,${MM[1]},${MM[1]}AA)"></u></em><b>${mFmt(n)}</b></button>`).join('');
+ $('#mListH').textContent=MM[2];$$('#mMetric [data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m===M3.metric));
+ $('#mLegend').innerHTML=`<b>${MM[0]}</b><i style="background:linear-gradient(90deg,#E6EBFA,${MM[1]})"></i><span>0</span><span>${mFmt(vmx>=1e-6?vmx:0)}</span>${m3On()?`<small>Taller, darker barangays have more.${M3.three&&mLay.vol?' Light beams mark confirmed volunteers.':''}</small>`:''}`;
  const types=[...new Set(SP.map(s=>s.t))];
  $('#mlayers').innerHTML=`<button data-l="vol" class="${mLay.vol?'on':''}"><i style="background:#4C6FE0"></i>Volunteers</button><button data-l="pilot" class="${mLay.pilot?'on':''}"><i style="background:#2BB39A"></i>Pilot barangays</button><button data-l="bnd" class="${mLay.bnd?'on':''}"><i style="background:#8790C0"></i>Boundaries</button><button data-l="safe" class="${mLay.safe?'on':''}"><i style="background:#E0556F"></i>Safe spaces</button>`+(mLay.safe?types.map(t=>`<button data-t="${esc(t)}" class="sub ${mHidden.has(t)?'':'on'}"><i style="background:${(MT[t]||MT['Community safe spot'])[0]}"></i>${esc(t)}</button>`).join(''):'');
- if(!mSel)mInfo()}
-function mInfo(html){$('#mInfo').innerHTML=html||`<p class="kick" style="margin:0">How to use</p><p class="mut" style="font-size:14px">Drag to move, scroll or use + and − to zoom. Click a barangay or a pin for details.${APRL.some(a=>a.sample)?' Volunteer counts currently include sample data.':''}</p>`}
+ if(!mSel)mInfo();m3Tick()}
+function mInfo(html){$('#mInfo').innerHTML=html||`<p class="kick" style="margin:0">How to use</p><p class="mut" style="font-size:14px">${m3On()?'Drag to move, scroll or pinch to zoom, and Ctrl + drag or two fingers to tilt and turn. Click a barangay or a pin for details, or press ▶ for a guided tour.':'Drag to move, scroll or use + and − to zoom. Click a barangay or a pin for details.'}${APRL.some(a=>a.sample)?' Volunteer counts currently include sample data.':''}</p>`}
 function selB(c){const b=BR.find(x=>x.c==c);if(!b)return;mSel='b'+c;const n=volCounts()[b.n]||0;const near=cur('safeplaces').filter(s=>Math.hypot(px(parseFloat(s.lng))-b.cx,py(parseFloat(s.lat))-b.cy)<90).length;
- mInfo(`<p class="kick" style="margin:0">Barangay</p><h3>${esc(b.n)}</h3>${PILOT.includes(b.n)?'<span class="chip m" style="margin-top:6px">Pilot barangay</span>':''}<dl class="mdl"><dt>Population</dt><dd>${b.pop.toLocaleString('en-US')} (CBMS)</dd><dt>Confirmed volunteers</dt><dd>${n}</dd><dt>Safe spaces nearby</dt><dd>${near}</dd></dl>${n?'':'<a class="btn sm mint" href="#register" style="margin-top:10px">Volunteer here</a>'}`);renderMap()}
+ mInfo(`<p class="kick" style="margin:0">Barangay</p><h3>${esc(b.n)}</h3>${PILOT.includes(b.n)?'<span class="chip m" style="margin-top:6px">Pilot barangay</span>':''}<dl class="mdl"><dt>Population</dt><dd>${b.pop.toLocaleString('en-US')} (CBMS)</dd><dt>Confirmed volunteers</dt><dd>${n}</dd><dt>Safe spaces nearby</dt><dd>${near}</dd><dt>Per 10,000 residents</dt><dd>${Math.round(n/Math.max(1,b.pop)*1e5)/10}</dd></dl>${n?'':'<a class="btn sm mint" href="#register" style="margin-top:10px">Volunteer here</a>'}`);renderMap();if(m3On())m3FlyB(brll().find(x=>x.c==c));const it=$(`#mList [data-b="${c}"]`),ml=$('#mList');if(it&&ml)ml.scrollTo({top:it.offsetTop-ml.offsetTop-ml.clientHeight/2+it.offsetHeight/2,behavior:reduce?'auto':'smooth'})}
 function selS(i){const s=cur('safeplaces')[i];if(!s)return;mSel='s'+i;const T=MT[s.t]||MT['Community safe spot'];
- mInfo(`<p class="kick" style="margin:0;color:${T[0]}">${esc(s.t)}</p><h3>${esc(s.n)}</h3>${s.hrs?`<p class="mut" style="margin-top:6px">${esc(s.hrs)}</p>`:''}<p class="mut" style="font-size:13px;margin-top:8px">${esc(s.lat)}, ${esc(s.lng)}</p>`);renderMap()}
+ mInfo(`<p class="kick" style="margin:0;color:${T[0]}">${esc(s.t)}</p><h3>${esc(s.n)}</h3>${s.hrs?`<p class="mut" style="margin-top:6px">${esc(s.hrs)}</p>`:''}<p class="mut" style="font-size:13px;margin-top:8px">${esc(s.lat)}, ${esc(s.lng)}</p>`);renderMap();if(m3On())m3FlyS(s)}
 const zoomTo=(f,cx,cy)=>{const nw=Math.min(2200,Math.max(140,VB.w*f));cx??=VB.x+VB.w/2;cy??=VB.y+VB.h/2;const rx=(cx-VB.x)/VB.w,ry=(cy-VB.y)/VB.h;VB.x=cx-rx*nw;VB.w=nw;VB.h=nw*mW.clientHeight/Math.max(1,mW.clientWidth);VB.y=cy-ry*VB.h;renderMap()};
 const toSvg=e=>{const r=mW.getBoundingClientRect();return [VB.x+(e.clientX-r.left)/r.width*VB.w,VB.y+(e.clientY-r.top)/r.height*VB.h]};
-mW.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=toSvg(e);zoomTo(e.deltaY>0?1.18:1/1.18,x,y)},{passive:false});
+mW.addEventListener('wheel',e=>{e.preventDefault();if(m3On())return;const[x,y]=toSvg(e);zoomTo(e.deltaY>0?1.18:1/1.18,x,y)},{passive:false});
 let drag=null,moved=0;
-mW.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,vx:VB.x,vy:VB.y};moved=0});
-mW.addEventListener('pointermove',e=>{const tip=$('#mtip');if(drag){const r=mW.getBoundingClientRect(),dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));if(moved>4){VB.x=drag.vx-dx/r.width*VB.w;VB.y=drag.vy-dy/r.height*VB.h;fitVB();tip.hidden=true}return}
+mW.addEventListener('pointerdown',e=>{if(m3On()||e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,vx:VB.x,vy:VB.y};moved=0});
+mW.addEventListener('pointermove',e=>{if(m3On())return;const tip=$('#mtip');if(drag){const r=mW.getBoundingClientRect(),dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));if(moved>4){VB.x=drag.vx-dx/r.width*VB.w;VB.y=drag.vy-dy/r.height*VB.h;fitVB();tip.hidden=true}return}
  const t=e.target.closest('[data-b],[data-s]');if(!t||e.target.closest('button')){tip.hidden=true;return}const r=mW.getBoundingClientRect();
  let txt;if(t.dataset.s!==undefined){const s=cur('safeplaces')[+t.dataset.s];txt=`${s.n} · ${s.t}`}else{const b=BR.find(x=>x.c==t.dataset.b);txt=`${b.n} · ${volCounts()[b.n]||0} volunteers`}
  tip.textContent=txt;tip.hidden=false;tip.style.left=Math.min(e.clientX-r.left+14,r.width-220)+'px';tip.style.top=(e.clientY-r.top+14)+'px'});
 addEventListener('pointerup',e=>{const was=drag;drag=null;if(!was||moved>4||!mW.contains(e.target))return;const t=e.target.closest('[data-b],[data-s]');if(!t){mSel=null;renderMap();return}t.dataset.s!==undefined?selS(+t.dataset.s):selB(t.dataset.b)});
 mW.addEventListener('pointerleave',()=>$('#mtip').hidden=true);
-$('#mzIn').onclick=()=>zoomTo(1/1.4);$('#mzOut').onclick=()=>zoomTo(1.4);$('#mzHome').onclick=()=>{VB={...HOME};mSel=null;renderMap()};
+$('#mzIn').onclick=()=>m3On()?m3Zoom(1):zoomTo(1/1.4);$('#mzOut').onclick=()=>m3On()?m3Zoom(-1):zoomTo(1.4);$('#mzHome').onclick=()=>{VB={...HOME};mSel=null;m3Stop();renderMap();if(m3On())m3Home()};
+$('#mz3d').onclick=()=>{if(M3.state==='failed'){toast('3D is not available on this device or browser, so the flat map is shown');return}M3.want=!M3.want;try{localStorage.setItem('bh-map',M3.want?'3d':'2d')}catch{}if(!M3.want){m3Stop();M3.spin=false}$('#mtip').hidden=true;renderMap();mInfo();m3Loop()};
+$('#mzTour').onclick=()=>m3Tour();$('#mzSpin').onclick=()=>{M3.spin=!M3.spin;if(M3.spin)m3Stop();m3Mode()};
+$('#mMetric').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;M3.metric=b.dataset.m;renderMap();};
 $('#mlayers').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.l)mLay[b.dataset.l]=!mLay[b.dataset.l];if(b.dataset.t){mHidden.has(b.dataset.t)?mHidden.delete(b.dataset.t):mHidden.add(b.dataset.t)}renderMap()};
 $('#mList').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const g=BR.find(x=>x.c==b.dataset.b);VB.w=Math.min(VB.w,520);VB.x=g.cx-VB.w/2;VB.h=VB.w*mW.clientHeight/Math.max(1,mW.clientWidth);VB.y=g.cy-VB.h/2;selB(g.c)};
 new ResizeObserver(()=>renderMap()).observe(mW);
+/* ---------- 3D community map: CesiumJS (globe, extruded barangays, pins) + Three.js (animated volunteer beacons) ---------- */
+const CES_URL='https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/',THREE_URL='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const gLon=x=>123.165+x/2200*0.22,gLat=y=>13.68-y/850*0.085;
+let BRLL=null;const brll=()=>BRLL||(BRLL=BR.map(b=>{const ll=b.p.trim().split(/\s+/).map(q=>q.split(',').map(Number)).map(([x,y])=>[gLon(x),gLat(y)]);const f=ll[0],l=ll[ll.length-1];if(ll.length>3&&f[0]===l[0]&&f[1]===l[1])ll.pop();return {...b,ll,lon:gLon(b.cx),lat:gLat(b.cy)}}));
+function m3On(){return M3.want&&M3.state==='ready'}
+function m3GL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch{return false}}
+const loadJS=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=ok;s.onerror=()=>no(new Error('Could not load '+src));document.head.append(s)});
+const CC={};const cc=s=>CC[s]||(CC[s]=Cesium.Color.fromCssColorString(s));
+function m3Tick(){if(M3.state==='idle'&&M3.want&&mW.clientWidth){if(m3GL())m3Init();else M3.state='failed'}if(M3.state==='ready'){m3Sync();m3Loop()}m3Mode()}
+async function m3Init(){M3.state='loading';m3Mode();
+ try{window.CESIUM_BASE_URL=CES_URL;if(!document.querySelector('link[data-cesium]')){const l=document.createElement('link');l.rel='stylesheet';l.href=CES_URL+'Widgets/widgets.css';l.dataset.cesium=1;document.head.append(l)}
+  const [ce,th]=await Promise.allSettled([window.Cesium?Promise.resolve():loadJS(CES_URL+'Cesium.js'),import(THREE_URL)]);
+  if(ce.status!=='fulfilled'||!window.Cesium)throw ce.reason||new Error('Cesium missing');
+  M3.T=th.status==='fulfilled'?th.value:null;$('#m3d').hidden=false;m3Build();M3.state='ready'}
+ catch(x){console.warn('3D map unavailable',x);M3.state='failed';try{M3.v?.destroy()}catch{}M3.v=null;$('#m3d').innerHTML='';if(M3.want)toast('The 3D map could not load here, so the flat map is shown')}
+ renderMap()}
+function m3Build(){const C=Cesium,host=$('#m3d');host.innerHTML='';
+ const v=M3.v=new C.Viewer(host,{baseLayer:new C.ImageryLayer(new C.UrlTemplateImageryProvider({url:'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',subdomains:['a','b','c','d'],maximumLevel:19,credit:'© OpenStreetMap contributors © CARTO'})),
+  baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,animation:false,timeline:false,fullscreenButton:false,infoBox:false,selectionIndicator:false,shadows:false});
+ const s=v.scene;s.globe.baseColor=cc('#EEF0F4');s.skyBox.show=false;s.sun.show=false;s.moon.show=false;s.fog.enabled=false;s.globe.showGroundAtmosphere=false;s.backgroundColor=cc('#DCE6F7');
+ const sc=s.screenSpaceCameraController;sc.minimumZoomDistance=350;sc.maximumZoomDistance=90000;
+ s.canvas.setAttribute('aria-label','3D map of Naga City. Use the list beside the map to pick a barangay.');
+ const L=brll(),all=C.BoundingSphere.fromPoints(C.Cartesian3.fromDegreesArray(L.flatMap(b=>b.ll.flat())));M3.home=all;M3.ctr=C.Ellipsoid.WGS84.scaleToGeodeticSurface(all.center,new C.Cartesian3());
+ L.forEach(b=>{const pilot=PILOT.includes(b.n);
+  v.entities.add({id:'b'+b.c,name:b.n,position:C.Cartesian3.fromDegrees(b.lon,b.lat,60),
+   polygon:{hierarchy:new C.PolygonHierarchy(C.Cartesian3.fromDegreesArray(b.ll.flat())),height:0,extrudedHeight:25,
+    material:new C.ColorMaterialProperty(new C.CallbackProperty(()=>m3Col(b),false)),outline:true,outlineColor:new C.CallbackProperty(()=>m3Out(b),false)},
+   polyline:pilot?{positions:C.Cartesian3.fromDegreesArrayHeights([...b.ll,b.ll[0]].flatMap(([x,y])=>[x,y,31])),width:4,material:new C.PolylineDashMaterialProperty({color:cc('#2BB39A'),dashLength:18})}:undefined,
+   label:{text:b.n,font:'700 13px Poppins, sans-serif',fillColor:cc('#1A2140'),outlineColor:C.Color.WHITE,outlineWidth:4,style:C.LabelStyle.FILL_AND_OUTLINE,verticalOrigin:C.VerticalOrigin.BOTTOM,pixelOffset:new C.Cartesian2(0,-4),
+    disableDepthTestDistance:Number.POSITIVE_INFINITY,scaleByDistance:new C.NearFarScalar(2500,1.05,40000,.7),distanceDisplayCondition:new C.DistanceDisplayCondition(0,9000)}})});
+ const ds=M3.ds=new C.CustomDataSource('safe');v.dataSources.add(ds);const cl=ds.clustering;cl.enabled=true;cl.pixelRange=24;cl.minimumClusterSize=3;
+ cl.clusterEvent.addEventListener((ids,c)=>{c.label.show=false;c.billboard.show=true;c.billboard.id=c.label.id;c.billboard.image=m3ClusterImg(ids.length);c.billboard.verticalOrigin=C.VerticalOrigin.CENTER;c.billboard.scale=.6;c.billboard.disableDepthTestDistance=Number.POSITIVE_INFINITY});
+ const H=new C.ScreenSpaceEventHandler(s.canvas),pid=p=>{const id=p&&p.id;return Array.isArray(id)?id:id&&id.id?String(id.id):''};
+ H.setInputAction(e=>{const id=pid(s.pick(e.position));if(Array.isArray(id)){v.flyTo(id,{duration:1.2,offset:new C.HeadingPitchRange(v.camera.heading,C.Math.toRadians(-55),0)});return}
+  if(id[0]==='s')selS(+id.slice(1));else if(id[0]==='b')selB(+id.slice(1));else if(mSel){mSel=null;renderMap()}},C.ScreenSpaceEventType.LEFT_CLICK);
+ H.setInputAction(e=>{const pos=C.Cartesian2.clone(e.endPosition);if(M3.mvq)return;M3.mvq=1;requestAnimationFrame(()=>{M3.mvq=0;if(!M3.v)return;m3Hover(pid(s.pick(pos)),pos)})},C.ScreenSpaceEventType.MOUSE_MOVE);
+ const stop=()=>{m3Stop();if(M3.spin){M3.spin=false;m3Mode()}};H.setInputAction(stop,C.ScreenSpaceEventType.LEFT_DOWN);H.setInputAction(stop,C.ScreenSpaceEventType.WHEEL);H.setInputAction(stop,C.ScreenSpaceEventType.PINCH_START);
+ s.preRender.addEventListener(()=>{if(M3.spin&&!reduce){const sel=mSel&&mSel[0]==='b'&&brll().find(x=>'b'+x.c===mSel);const tgt=sel?C.Cartesian3.fromDegrees(sel.lon,sel.lat,0):M3.ctr;v.camera.rotate(C.Cartesian3.normalize(tgt,new C.Cartesian3()),-.0018)}});
+ if(M3.T)try{m3Three()}catch(x){console.warn('Three.js layer off',x);M3.T=null}
+ m3Home(0)}
+function m3Home(d=1.6){const C=Cesium;M3.v.camera.flyToBoundingSphere(M3.home,{duration:d,offset:new C.HeadingPitchRange(C.Math.toRadians(-10),C.Math.toRadians(-46),M3.home.radius*2)})}
+function m3Zoom(dir){const c=M3.v.camera,h=c.positionCartographic.height;dir>0?c.zoomIn(h*.4):c.zoomOut(h*.6)}
+function m3FlyB(b){const C=Cesium,sph=C.BoundingSphere.fromPoints(C.Cartesian3.fromDegreesArray(b.ll.flat()));sph.radius=Math.max(sph.radius,650);M3.v.camera.flyToBoundingSphere(sph,{duration:1.5,offset:new C.HeadingPitchRange(M3.v.camera.heading,C.Math.toRadians(-40),sph.radius*3.4+(M3.h[b.n]||0)*1.2)})}
+function m3FlyS(s){const C=Cesium,la=parseFloat(s.lat),lo=parseFloat(s.lng);if(!isFinite(la)||!isFinite(lo))return;M3.v.camera.flyToBoundingSphere(new C.BoundingSphere(C.Cartesian3.fromDegrees(lo,la,30),150),{duration:1.4,offset:new C.HeadingPitchRange(M3.v.camera.heading,C.Math.toRadians(-48),2300)})}
+function m3Col(b){const C=Cesium,k='b'+b.c,t=M3.t[b.n]||0,on=mLay.vol&&t>0;let c=on?C.Color.lerp(cc('#E6EBFA'),cc(M_META[M3.metric][1]),.25+.75*t,new C.Color()):C.Color.WHITE.clone();
+ if(mSel===k)c=C.Color.lerp(c,cc('#1A2140'),.3,c);else if(M3.hover===k)c=C.Color.lerp(c,cc('#7C6CE6'),.35,c);c.alpha=on?(mSel===k?.95:.8):(M3.hover===k||mSel===k?.6:.34);return c}
+function m3Out(b){const k='b'+b.c;if(mSel===k)return cc('#1A2140');if(PILOT.includes(b.n)&&mLay.pilot)return cc('#2BB39A');return mLay.bnd?cc('#3C4682').withAlpha(.55):Cesium.Color.TRANSPARENT}
+function m3Hover(id,pos){const tip=$('#mtip'),cv=M3.v.scene.canvas,V=volCounts();let txt='';
+ if(Array.isArray(id))txt=`${id.length} safe spaces here · click to zoom in`;
+ else if(id[0]==='s'){const sp=cur('safeplaces')[+id.slice(1)];if(sp)txt=`${sp.n} · ${sp.t}`}
+ else if(id[0]==='b'){const b=BR.find(x=>'b'+x.c===id);if(b){const n=V[b.n]||0;txt=`${b.n} · ${n} volunteer${n===1?'':'s'} · ${b.pop.toLocaleString('en-US')} residents`}}
+ M3.hover=id[0]==='b'?id:null;cv.style.cursor=txt?'pointer':'';if(!txt){tip.hidden=true;return}
+ tip.textContent=txt;tip.hidden=false;tip.style.left=Math.min(pos.x+14,mW.clientWidth-230)+'px';tip.style.top=Math.min(pos.y+14,mW.clientHeight-40)+'px'}
+function m3Sync(){const C=Cesium,v=M3.v,L=brll(),V=volCounts(),vals=L.map(b=>mVal(b,V)),mx=Math.max(1e-9,...vals);
+ L.forEach((b,i)=>{const t=vals[i]/mx;M3.t[b.n]=t;const e=v.entities.getById('b'+b.c);if(!e)return;const h=mLay.vol&&vals[i]>0?60+t*2400:25;
+  if(M3.h[b.n]!==h){M3.h[b.n]=h;e.polygon.extrudedHeight=h;e.position=C.Cartesian3.fromDegrees(b.lon,b.lat,h+30);if(e.polyline)e.polyline.positions=C.Cartesian3.fromDegreesArrayHeights([...b.ll,b.ll[0]].flatMap(([x,y])=>[x,y,h+6]))}
+  if(e.polyline)e.polyline.show=mLay.pilot;
+  const lt=vals[i]>0||M3.metric==='pop'?`${b.n}\n${mFmt(vals[i])} ${M_META[M3.metric][3]}`:b.n;if(e._lt!==lt){e._lt=lt;e.label.text=lt}
+  const far=mSel==='b'+b.c||PILOT.includes(b.n)||(M3.metric==='vol'&&vals[i]>0)?60000:9000;if(e._far!==far){e._far=far;e.label.distanceDisplayCondition=new C.DistanceDisplayCondition(0,far)}});
+ m3Pins();M3.ds.show=mLay.safe;M3.ds.entities.values.forEach(e=>{const sc=e.id===mSel?.82:.6;if(e._sc!==sc){e._sc=sc;e.billboard.scale=sc}});
+ const sig=JSON.stringify([V,mLay.vol,M3.h]);if(M3.three&&sig!==M3.bsig){M3.bsig=sig;m3Beacons()}}
+const PINI={},CLI={};
+function m3PinImg(t){if(PINI[t])return PINI[t];const T=MT[t]||MT['Community safe spot'],c=document.createElement('canvas');c.width=88;c.height=116;const x=c.getContext('2d');
+ x.shadowColor='rgba(26,33,64,.35)';x.shadowBlur=8;x.shadowOffsetY=3;x.beginPath();x.moveTo(44,110);x.bezierCurveTo(34,90,8,72,8,46);x.arc(44,46,36,Math.PI,0);x.bezierCurveTo(80,72,54,90,44,110);x.closePath();x.fillStyle=T[0];x.fill();
+ x.shadowColor='transparent';x.beginPath();x.arc(44,46,26,0,Math.PI*2);x.fillStyle='#fff';x.fill();x.fillStyle=T[0];x.font='800 30px Poppins, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(T[1],44,48);return PINI[t]=c.toDataURL()}
+function m3ClusterImg(n){if(CLI[n])return CLI[n];const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.beginPath();x.arc(48,48,44,0,Math.PI*2);x.fillStyle='rgba(224,85,111,.25)';x.fill();x.beginPath();x.arc(48,48,32,0,Math.PI*2);x.fillStyle='#E0556F';x.fill();x.lineWidth=5;x.strokeStyle='#fff';x.stroke();
+ x.fillStyle='#fff';x.font='800 30px Poppins, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),48,50);return CLI[n]=c.toDataURL()}
+function m3Pins(){const SP=cur('safeplaces'),sig=JSON.stringify([SP,[...mHidden]]);if(sig===M3.pinSig)return;M3.pinSig=sig;const C=Cesium,E=M3.ds.entities;E.suspendEvents();E.removeAll();
+ SP.forEach((s,i)=>{const la=parseFloat(s.lat),lo=parseFloat(s.lng);if(!isFinite(la)||!isFinite(lo)||mHidden.has(s.t))return;
+  E.add({id:'s'+i,name:s.n,position:C.Cartesian3.fromDegrees(lo,la,30),billboard:{image:m3PinImg(s.t),verticalOrigin:C.VerticalOrigin.BOTTOM,scale:.6,scaleByDistance:new C.NearFarScalar(1500,1.15,40000,.6),disableDepthTestDistance:Number.POSITIVE_INFINITY}})});
+ E.resumeEvents()}
+function m3Tour(){if(M3.tour){m3Stop();return}const V=volCounts();let L=brll().filter(b=>V[b.n]).sort((a,b)=>(PILOT.includes(b.n)-PILOT.includes(a.n))||(V[b.n]-V[a.n]));if(!L.length)L=brll().filter(b=>PILOT.includes(b.n));
+ let i=0;const step=()=>selB(L[i++%L.length].c);M3.spin=false;step();M3.tour=setInterval(step,5500);m3Mode()}
+function m3Stop(){if(M3.tour){clearInterval(M3.tour);M3.tour=null;m3Mode()}}
+function m3Loop(){if(M3.v)M3.v.useDefaultRenderLoop=m3On()&&mW.clientWidth>0&&!document.hidden}
+function m3Mode(){const on=m3On(),fail=M3.state==='failed';mW.classList.toggle('is3d',on);$('#m3d').hidden=!on;$('#mLoad').hidden=!(M3.want&&M3.state==='loading');
+ const b=$('#mz3d');b.textContent=on||(M3.want&&M3.state==='loading')?'2D':'3D';b.title=fail?'3D is not available on this device':on?'Show the flat map':'Show the 3D map';b.setAttribute('aria-label',b.title);b.classList.toggle('dim',fail);
+ $('#mzTour').hidden=$('#mzSpin').hidden=!on;$('#mzTour').classList.toggle('on',!!M3.tour);$('#mzTour').textContent=M3.tour?'❚❚':'▶';$('#mzTour').setAttribute('aria-label',M3.tour?'Stop the tour':'Start a guided tour');$('#mzSpin').classList.toggle('on',M3.spin)}
+/* Three.js layer: shares Cesium's camera, works in a local east-north-up frame (metres) so the GPU never sees huge Earth coordinates */
+function m3Three(){const T=M3.T,C=Cesium,v=M3.v,cv=document.createElement('canvas');cv.className='m3three';v.container.append(cv);
+ const R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setClearColor(0x000000,0);
+ const cam=new T.PerspectiveCamera(45,1,5,5e5);cam.matrixAutoUpdate=false;cam.matrixWorldAutoUpdate=false;
+ const enu=C.Transforms.eastNorthUpToFixedFrame(M3.ctr),S=new T.Scene(),grp=new T.Group();S.add(grp);
+ const g=document.createElement('canvas');g.width=g.height=128;const x=g.getContext('2d'),rg=x.createRadialGradient(64,64,0,64,64,64);rg.addColorStop(0,'rgba(255,255,255,1)');rg.addColorStop(.25,'rgba(255,255,255,.55)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(0,0,128,128);
+ const glow=new T.CanvasTexture(g);glow.colorSpace=T.SRGBColorSpace;
+ M3.three={T,R,S,cam,enu,inv:C.Matrix4.inverseTransformation(enu,new C.Matrix4()),grp,glow,tmp:new C.Matrix4(),t0:performance.now()};
+ v.scene.postRender.addEventListener(()=>{if(m3On())try{m3Frame()}catch(e){console.warn(e)}})}
+function m3Label(T,n,pilot){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.beginPath();x.arc(64,64,52,0,Math.PI*2);x.fillStyle='#1A2140';x.fill();x.lineWidth=8;x.strokeStyle=pilot?'#2BB39A':'#7C9BFF';x.stroke();
+ x.fillStyle='#fff';x.font=`800 ${n>99?40:52}px Poppins, sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),64,68);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t}
+function m3Beacons(){const th=M3.three,T=th.T,C=Cesium,G=th.grp;
+ while(G.children.length){const o=G.children.pop();o.traverse(n=>{n.geometry?.dispose();if(n.material){if(n.material.map&&n.material.map!==th.glow)n.material.map.dispose();n.material.dispose()}})}
+ if(!mLay.vol)return;const V=volCounts(),mx=Math.max(1,...Object.values(V)),now=performance.now();
+ brll().forEach((b,ix)=>{const n=V[b.n]||0;if(!n)return;const pilot=PILOT.includes(b.n),col=new T.Color(pilot?'#2BB39A':'#6F8DFF'),p=C.Matrix4.multiplyByPoint(th.inv,C.Cartesian3.fromDegrees(b.lon,b.lat,0),new C.Cartesian3());
+  const top=M3.h[b.n]||0,H=top+450+n/mx*1300,o=new T.Group();o.position.set(p.x,p.y,p.z);
+  const bg=new T.CylinderGeometry(26,70,1,32,1,true);bg.rotateX(Math.PI/2);bg.translate(0,0,.5);
+  const beam=new T.Mesh(bg,new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{c:{value:col},t:{value:0}},
+   vertexShader:'varying float vz;void main(){vz=position.z;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+   fragmentShader:'uniform vec3 c;uniform float t;varying float vz;void main(){float a=(1.0-vz)*0.6*(0.75+0.25*sin(t*3.0-vz*14.0));gl_FragColor=vec4(c,a);\n#include <colorspace_fragment>\n}'}));
+  beam.position.z=top;beam.frustumCulled=false;
+  const ring=new T.Mesh(new T.RingGeometry(.86,1,64),new T.MeshBasicMaterial({color:col,transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}));ring.position.z=top+8;ring.frustumCulled=false;
+  const orb=new T.Mesh(new T.SphereGeometry(48,24,16),new T.MeshBasicMaterial({color:col.clone().lerp(new T.Color('#ffffff'),.55)}));
+  const gl=new T.Sprite(new T.SpriteMaterial({map:th.glow,color:col,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
+  const lab=new T.Sprite(new T.SpriteMaterial({map:m3Label(T,n,pilot),transparent:true,depthTest:false,depthWrite:false}));lab.renderOrder=10;
+  const N=16,pa=new Float32Array(N*3),seed=[];for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,r=Math.random()*45;pa[i*3]=Math.cos(a)*r;pa[i*3+1]=Math.sin(a)*r;seed.push(Math.random())}
+  const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pa,3));const pts=new T.Points(pg,new T.PointsMaterial({map:th.glow,color:col,size:70,sizeAttenuation:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));pts.frustumCulled=false;
+  o.add(beam,ring,orb,gl,lab,pts);o.userData={b:b.c,top,H,beam,ring,orb,gl,lab,pts,seed,ph:ix*.37,born:now+ix*90};G.add(o)})}
+function m3Frame(){const th=M3.three,v=M3.v,C=Cesium,w=v.canvas.clientWidth,h=v.canvas.clientHeight;if(!w||!h)return;
+ if(th.w!==w||th.h!==h){th.R.setSize(w,h,false);th.w=w;th.h=h}
+ const cam=th.cam;cam.fov=C.Math.toDegrees(v.camera.frustum.fovy);cam.aspect=w/h;cam.updateProjectionMatrix();
+ C.Matrix4.multiply(v.camera.viewMatrix,th.enu,th.tmp);cam.matrixWorldInverse.fromArray(C.Matrix4.toArray(th.tmp));cam.matrixWorld.copy(cam.matrixWorldInverse).invert();cam.matrix.copy(cam.matrixWorld);
+ const now=performance.now(),t=reduce?0:(now-th.t0)/1000;
+ th.grp.children.forEach(o=>{const u=o.userData,e=reduce?1:Math.min(1,Math.max(0,(now-u.born)/1400)),ez=1-Math.pow(1-e,3),k=mSel==='b'+u.b?1.4:M3.hover==='b'+u.b?1.18:1,len=Math.max(1,(u.H-u.top)*ez),zt=u.top+len;
+  u.beam.scale.set(k,k,len);u.beam.material.uniforms.t.value=t;
+  u.orb.position.z=zt+(reduce?0:Math.sin(t*2+u.ph)*35);u.orb.scale.setScalar(k);u.gl.position.z=u.orb.position.z;u.gl.scale.setScalar(480*k*(1+.12*Math.sin(t*3+u.ph)));
+  u.lab.position.z=u.orb.position.z+300*k;u.lab.scale.setScalar(330*k);u.lab.material.opacity=ez;
+  const r=reduce?.4:(t*.5+u.ph)%1;u.ring.scale.setScalar((160+r*1000)*k);u.ring.material.opacity=(1-r)*.75*ez;
+  const a=u.pts.geometry.attributes.position;for(let i=0;i<u.seed.length;i++)a.array[i*3+2]=u.top+((u.seed[i]+t*.14*(1+(i%3)*.35))%1)*len;a.needsUpdate=true});
+ th.R.render(th.S,cam)}
+addEventListener('hashchange',()=>setTimeout(()=>{m3Loop();if(!mW.clientWidth)m3Stop()},80));document.addEventListener('visibilitychange',m3Loop);
 
 /* ---------- testimonials: share, review, publish ---------- */
 let myStory=null,myPub=null,STORIES=[],PUBALL=[],story={photo:'',video:''},storyEdit=false;
@@ -2316,7 +2460,7 @@ $('#appList').addEventListener('click',async e=>{const row=e.target.closest('.ap
   catch{toast('Could not update. Try again.');b.disabled=false}return}
  if(e.target.closest('[data-savenote]')){try{await db.doc('adminnotes/'+id).set({text:row.querySelector('[data-note]').value.slice(0,800),at:new Date().toISOString()});toast('Note saved')}catch{toast('Could not save the note')}}});
 $('#appCopy').onclick=async()=>{const rows=APPS.filter(a=>appStatus(a)==='approved');const t=['Name\tNickname\tAge\tBarangay\tMobile\tGuardian\tEmergency\tAvailable\tInterests',...rows.map(a=>[a.first+' '+a.last,a.nick,a.age,a.brgy,a.mobile,a.guardian?a.guardian.name+' '+a.guardian.mobile:'',(a.emergency?.name||'')+' '+(a.emergency?.mobile||''),(a.days||[]).join(', '),(a.interests||[]).join(', ')].map(x=>String(x??'').replace(/\s+/g,' ')).join('\t'))].join('\n');try{await navigator.clipboard.writeText(t);toast(`Copied ${rows.length} confirmed volunteer${rows.length===1?'':'s'}`)}catch{toast('Copy was blocked here')}};
-function renderWall(list){APRL=list;$('#wallSample').hidden=!list.some(x=>x.sample&&x.wall);renderMap();const w=list.filter(x=>x.status==='approved'&&x.wall);$('#wallGrid').innerHTML=w.length?w.map((x,i)=>`<div class="wv reveal in">${avatar(x.wall.nick,x.wall.photo,i)}<b>${esc(x.wall.nick)}</b><span>${esc(x.wall.brgy)}</span></div>`).join(''):`<div class="card" style="grid-column:1/-1"><h3>Be one of the first</h3><p class="mut" style="margin:6px 0 14px">Confirmed volunteers who opt in will appear here.</p><a class="btn mint" href="#register">Register now</a></div>`}
+let WALLRAW=[];function renderWall(list){WALLRAW=list||[];list=admin?WALLRAW:WALLRAW.filter(x=>!x.sample);APRL=list;$('#wallSample').hidden=!(admin&&list.some(x=>x.sample&&x.wall));renderMap();const w=list.filter(x=>x.status==='approved'&&x.wall);$('#wallGrid').innerHTML=w.length?w.map((x,i)=>`<div class="wv reveal in">${avatar(x.wall.nick,x.wall.photo,i)}<b>${esc(x.wall.nick)}</b><span>${esc(x.wall.brgy)}</span></div>`).join(''):`<div class="card" style="grid-column:1/-1"><h3>Be one of the first</h3><p class="mut" style="margin:6px 0 14px">Confirmed volunteers who opt in will appear here.</p><a class="btn mint" href="#register">Register now</a></div>`}
 renderWall([]);
 
 
@@ -2488,6 +2632,7 @@ document.addEventListener('pause',e=>{if(admSoon.wait&&e.target.closest&&e.targe
 document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(!j)return;setTimeout(()=>document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:'smooth',block:'start'}),350)});
 const sbc=async()=>(await window.claude.sb()).sb;
 const appsIn=()=>APPS.filter(a=>admSample||!a.sample);
+const usersIn=()=>admSample?USERS.concat(APPS.filter(a=>a.sample).map(a=>({id:'sample-'+a.id,full_name:`${a.first||''} ${a.last||''}`.trim(),email:'Sample account · cannot sign in',created_at:a.submittedAt,last_sign_in_at:null,application:appStatus(a),barangay:a.brgy,role:'member',status:'active',sample:true}))):USERS;
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const dShort=s=>{const d=new Date(s);return isNaN(d)?'–':d.toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'})};
 const countBy=(L,f)=>{const m={};L.forEach(x=>{const v=f(x);(Array.isArray(v)?v:[v]).forEach(k=>{if(k===undefined||k===null||k==='')k='Not given';m[k]=(m[k]||0)+1})});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
@@ -2509,7 +2654,7 @@ function renderAdmin(tab){
  overview:()=>{const girls=A.filter(a=>a.gender==='Female').length,lib=conf.filter(a=>a.brgy==='Liboton').length,pen=conf.filter(a=>a.brgy==='Peñafrancia').length;
   const now=new Date(),wk=[...Array(8)].map((_,i)=>{const s=new Date(now);s.setHours(0,0,0,0);s.setDate(s.getDate()-s.getDay()-7*(7-i));const e=new Date(s);e.setDate(e.getDate()+7);return {s,n:A.filter(a=>{const d=new Date(a.submittedAt);return d>=s&&d<e}).length}}),wm=Math.max(1,...wk.map(w=>w.n));
   return head('Overview','Accounts, volunteers and what needs your attention today.')+`<div class="kpis">
-  <div class="kpi"><b>${USERS.length}</b><span>accounts</span><small>${USERS.filter(u=>u.role==='admin').length} admin${USERS.filter(u=>u.role==='admin').length===1?'':'s'}</small></div>
+  <div class="kpi"><b>${usersIn().length}</b><span>accounts</span><small>${USERS.filter(u=>u.role==='admin').length} admin${USERS.filter(u=>u.role==='admin').length===1?'':'s'}</small></div>
   <div class="kpi"><b>${A.length}</b><span>volunteer applications</span><small class="${pend.length?'warn':''}">${pend.length} waiting for review</small></div>
   <div class="kpi"><b>${conf.length}</b><span>confirmed volunteers</span><small class="${conf.length>=4?'':'warn'}">target 4 to 6</small></div>
   <div class="kpi"><b>${pct(girls,A.length)}%</b><span>girls or young women</span><small class="${pct(girls,A.length)>=50?'':'warn'}">target at least 50%</small></div>
@@ -2521,9 +2666,9 @@ function renderAdmin(tab){
    <a href="#admin-posts" class="${flagsOpen?'hot':''}">Reported comments<b>${flagsOpen}</b></a>
    <a href="#admin-users">Suspended accounts<b>${USERS.filter(u=>u.status==='suspended').length}</b></a></div></div></div>
   <div class="apanel"><h3>Newest accounts</h3>${usersErr?`<p class="note err">${esc(usersErr)}</p>`:''}<div class="scroll"><table class="atable"><thead><tr><th>Name</th><th>Joined</th><th>Application</th><th>Role</th></tr></thead><tbody>${USERS.slice(0,6).map(u=>`<tr><td class="nm"><b>${esc(u.full_name||'(no name)')}</b><span>${esc(u.email)}</span></td><td>${esc(dShort(u.created_at))}</td><td>${appPill(u.application)}</td><td>${u.role==='admin'?'<span class="pill">Admin</span>':'<span class="pill gr">Member</span>'}</td></tr>`).join('')||'<tr><td colspan="4" class="mut">No accounts yet.</td></tr>'}</tbody></table></div></div>`},
- users:()=>{const q=admQ.toLowerCase(),L0=USERS.filter(u=>(admRole==='all'||(admRole==='suspended'?u.status==='suspended':u.role===admRole))&&`${u.full_name} ${u.email} ${u.barangay}`.toLowerCase().includes(q)),PU=paged('users',L0,15),L=PU.items;
-  return head('Users','Everyone with an account. Change roles, suspend or restore access.')+`${usersErr?`<p class="note err" style="margin-bottom:12px">${esc(usersErr)}</p>`:''}<div class="apanel" data-pgtop="users"><div class="afilters"><input id="admQ" placeholder="Search name, email or barangay" value="${esc(admQ)}" aria-label="Search users"><select id="admRole" aria-label="Filter">${[['all','All accounts'],['admin','Admins'],['member','Members'],['suspended','Suspended']].map(([k,l])=>`<option value="${k}" ${admRole===k?'selected':''}>${l}</option>`).join('')}</select><span class="mut" style="font-size:14px">${L0.length} of ${USERS.length}</span></div>
-  <div class="scroll"><table class="atable"><thead><tr><th>Name and email</th><th>Joined</th><th>Last sign-in</th><th>Application</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>${L.map(u=>`<tr data-u="${esc(u.id)}"><td class="nm">${renamingId===u.id?`<div style="display:flex;gap:6px"><input id="admNm" value="${esc(u.full_name)}" maxlength="60" style="min-width:140px;padding:7px 10px"><button class="btn sm" data-ua="savename">Save</button></div>`:`<b>${esc(u.full_name||'(no name)')}</b>`}<span>${esc(u.email)}${u.id===uid?' · you':''}</span></td><td>${esc(dShort(u.created_at))}</td><td>${u.last_sign_in_at?esc(dShort(u.last_sign_in_at)):'Never'}</td><td>${appPill(u.application)}${u.barangay?`<br><span class="mut" style="font-size:12.5px">${esc(u.barangay)}</span>`:''}</td><td><select data-ua="role" ${u.id===uid?'disabled':''} aria-label="Role"><option value="member" ${u.role==='member'?'selected':''}>Member</option><option value="admin" ${u.role==='admin'?'selected':''}>Admin</option></select></td><td>${u.status==='suspended'?'<span class="pill no">Suspended</span>':'<span class="pill ok">Active</span>'}</td><td class="r"><div class="acts2"><button class="btn sm soft" data-ua="rename">Rename</button>${u.id===uid?'':u.status==='suspended'?'<button class="btn sm mint" data-ua="restore">Restore</button>':'<button class="btn sm warn" data-ua="suspend">Suspend</button>'}</div></td></tr>`).join('')||'<tr><td colspan="7" class="mut">No matching accounts.</td></tr>'}</tbody></table></div>${PU.bar}
+ users:()=>{const q=admQ.toLowerCase(),UA=usersIn(),L0=UA.filter(u=>(admRole==='all'||(admRole==='suspended'?u.status==='suspended':u.role===admRole))&&`${u.full_name} ${u.email} ${u.barangay}`.toLowerCase().includes(q)),PU=paged('users',L0,15),L=PU.items;
+  return head('Users','Everyone with an account. Change roles, suspend or restore access.')+`${usersErr?`<p class="note err" style="margin-bottom:12px">${esc(usersErr)}</p>`:''}<div class="apanel" data-pgtop="users"><div class="afilters"><input id="admQ" placeholder="Search name, email or barangay" value="${esc(admQ)}" aria-label="Search users"><select id="admRole" aria-label="Filter">${[['all','All accounts'],['admin','Admins'],['member','Members'],['suspended','Suspended']].map(([k,l])=>`<option value="${k}" ${admRole===k?'selected':''}>${l}</option>`).join('')}</select><span class="mut" style="font-size:14px">${L0.length} of ${UA.length}</span></div>
+  <div class="scroll"><table class="atable"><thead><tr><th>Name and email</th><th>Joined</th><th>Last sign-in</th><th>Application</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>${L.map(u=>u.sample?`<tr><td class="nm"><b>${esc(u.full_name)}</b> <span class="chip v">Sample</span><span>${esc(u.email)}</span></td><td>${esc(dShort(u.created_at))}</td><td>Never</td><td>${appPill(u.application)}${u.barangay?`<br><span class="mut" style="font-size:12.5px">${esc(u.barangay)}</span>`:''}</td><td><span class="pill gr">Member</span></td><td><span class="pill ok">Active</span></td><td></td></tr>`:`<tr data-u="${esc(u.id)}"><td class="nm">${renamingId===u.id?`<div style="display:flex;gap:6px"><input id="admNm" value="${esc(u.full_name)}" maxlength="60" style="min-width:140px;padding:7px 10px"><button class="btn sm" data-ua="savename">Save</button></div>`:`<b>${esc(u.full_name||'(no name)')}</b>`}<span>${esc(u.email)}${u.id===uid?' · you':''}</span></td><td>${esc(dShort(u.created_at))}</td><td>${u.last_sign_in_at?esc(dShort(u.last_sign_in_at)):'Never'}</td><td>${appPill(u.application)}${u.barangay?`<br><span class="mut" style="font-size:12.5px">${esc(u.barangay)}</span>`:''}</td><td><select data-ua="role" ${u.id===uid?'disabled':''} aria-label="Role"><option value="member" ${u.role==='member'?'selected':''}>Member</option><option value="admin" ${u.role==='admin'?'selected':''}>Admin</option></select></td><td>${u.status==='suspended'?'<span class="pill no">Suspended</span>':'<span class="pill ok">Active</span>'}</td><td class="r"><div class="acts2"><button class="btn sm soft" data-ua="rename">Rename</button>${u.id===uid?'':u.status==='suspended'?'<button class="btn sm mint" data-ua="restore">Restore</button>':'<button class="btn sm warn" data-ua="suspend">Suspend</button>'}</div></td></tr>`).join('')||'<tr><td colspan="7" class="mut">No matching accounts.</td></tr>'}</tbody></table></div>${PU.bar}
   <p class="mut" style="font-size:13px;margin-top:12px">Suspended accounts can still sign in and read the site, but they cannot register, comment, upload or share stories. To delete an account permanently, open Supabase → Authentication → Users.</p></div>`},
  volunteers:()=>head('Volunteers','Review, confirm or decline applications, add notes and copy the confirmed list.')+'<div id="admVolHost"></div>',
  reports:()=>{const g=A.filter(a=>a.gender==='Female').length,osy=A.filter(a=>a.stat==='Out-of-school youth').length,pw=A.filter(a=>String(a.access||'').trim()).length,lib=conf.filter(a=>a.brgy==='Liboton').length,pen=conf.filter(a=>a.brgy==='Peñafrancia').length;
