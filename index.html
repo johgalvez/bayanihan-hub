@@ -896,6 +896,106 @@ html.reel-lock,html.reel-lock body{overflow:hidden!important}
  #shTxt{min-height:130px}.shgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.shbtn.fb{grid-column:1/-1}}
 .tsh{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line,#E4E8F5);background:#fff;font:600 13px Inter;color:#1877F2;cursor:pointer}.tsh:hover{background:#EEF4FF}
 .rxrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}.rxrow .rx{margin:0}
+/* ---- testimonials carousel ---- */
+.testiwrap{position:relative}
+.tchead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.tccount{font-size:14px;color:var(--mut)}.tccount b{color:var(--ink)}
+.tcview{position:relative}
+.tctrack{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;padding:8px 4px 26px;margin:-8px -4px 0;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.tctrack::-webkit-scrollbar{display:none}.tctrack.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.tctrack>*{scroll-snap-align:start}
+@media (max-width:980px){.tctrack{grid-auto-columns:calc((100% - 20px)/2)}}
+@media (max-width:640px){.tctrack{grid-auto-columns:84%;gap:14px}}
+.tc{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.tc .tcbody{display:flex;flex-direction:column;gap:12px;padding:20px 22px 16px;flex:1;min-width:0}
+.tc.noq .tcbody{padding-top:18px}
+.tc .tthumb{border-radius:0;margin:0;aspect-ratio:16/11;max-height:none}
+.tc .tphoto{aspect-ratio:16/11;overflow:hidden;background:var(--ice)}.tc .tphoto img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;transition:transform .5s}.tc:hover .tphoto img{transform:scale(1.04)}
+.tbadge{position:absolute;left:12px;top:12px;z-index:1;background:rgba(255,255,255,.92);color:#1B2340;font:700 12px Inter;padding:5px 10px;border-radius:99px}
+.tqpanel{position:relative;aspect-ratio:16/11;padding:74px 24px 24px;display:flex;flex-direction:column;justify-content:center;gap:10px;color:#fff;overflow:hidden}
+.tqpanel.tq0{background:linear-gradient(140deg,#3F5BD8,#6C4FD8)}.tqpanel.tq1{background:linear-gradient(140deg,#0E9479,#2FBF9A)}.tqpanel.tq2{background:linear-gradient(140deg,#E2553C,#F2994F)}.tqpanel.tq3{background:linear-gradient(140deg,#14306F,#3E5BD6)}
+.tqpanel::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.1);right:-70px;bottom:-90px}
+.tqm{position:absolute;left:18px;top:4px;font:800 96px/.8 Poppins;opacity:.24;height:60px;overflow:hidden}
+.tqpanel q{position:relative;z-index:1;color:#fff!important;-webkit-text-fill-color:#fff;background:none!important;font:700 17px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+.tqpanel q.qmid{font:700 20px/1.4 Poppins}.tqpanel q.qbig{font:800 30px/1.2 Poppins;letter-spacing:-.4px}
+.tqpanel q.clamp{-webkit-line-clamp:7}.tqpanel .tmore{position:relative;z-index:1;color:#fff;text-decoration:underline;margin-top:0}
+.tc.noq .tqpanel{aspect-ratio:auto;flex:1 1 auto;min-height:260px}
+.tc.noq .tcbody{flex:none}
+.tqpanel q{margin:0!important;display:block}
+.tqpanel q.clamp{display:-webkit-box}
+.tqpanel q.clamp.open{display:block}
+.tc q{font:600 16.5px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.tc q.qmid{font-size:19px;line-height:1.45}
+.tc q.qbig{font:800 26px/1.25 Poppins;letter-spacing:-.3px;background:linear-gradient(120deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tc q.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.tc q.clamp.open{display:block;-webkit-line-clamp:unset}
+.tmore{align-self:flex-start;background:none;border:0;color:var(--blue);font:700 13px Inter;cursor:pointer;padding:0;margin-top:-6px}
+.tc .by{margin-top:auto;padding-top:6px}.tc .by p{font-size:13px;line-height:1.35}
+.tc .rxrow{margin-top:0;padding-top:12px;border-top:1px solid var(--line)}
+.tc .rxb{height:32px;padding:0 10px}.tc .tsh{height:32px}
+.tc .tdel{margin-top:-4px}
+.tcta{text-align:center;justify-content:center;border:2px dashed #C9D2F2!important;background:linear-gradient(160deg,#F3F6FF,#EEF9F5)!important}
+.tcta .tcbody{align-items:center;justify-content:center;gap:10px}.tcta .ctai{font-size:40px}.tcta .ctat{font:800 22px Poppins;color:var(--ink)}.tcta p{font-size:14px;color:var(--mut);max-width:260px}
+.tcempty{max-width:420px}
+.tcbtn{position:absolute;top:calc(50% - 36px);z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;box-shadow:0 10px 24px rgba(30,40,100,.16);display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:transform .15s,opacity .2s}
+.tcbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.tcbtn:hover{transform:scale(1.07)}.tcbtn:disabled{opacity:0;pointer-events:none}.tcbtn.prev{left:-22px}.tcbtn.next{right:-22px}
+.tcar.nonav .tcbtn,.tcar.nonav .tcdots{display:none}
+@media (max-width:640px){.tcbtn{display:none}}
+.tcdots{display:flex;justify-content:center;gap:8px;margin-top:2px}
+.tcdots button{width:9px;height:9px;border-radius:99px;border:0;background:#C9D0EA;cursor:pointer;padding:0;transition:width .25s,background .25s}
+.tcdots button.on{width:28px;background:var(--blue)}
+
+/* ---- public volunteer count ---- */
+.vsk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.vsk .k{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px;box-shadow:0 14px 34px rgba(30,40,100,.07);position:relative;overflow:hidden}
+.vsk .k::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--kc,#EEF1FF);opacity:.8}
+.vsk .k b{position:relative;z-index:1;display:block;font:800 46px/1 Poppins;color:var(--kt,var(--blue));letter-spacing:-1px}
+.vsk .k span{position:relative;z-index:1;display:block;font:700 15px Inter;color:var(--ink);margin-top:10px}.vsk .k small{position:relative;z-index:1;display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.vsk .k.c1{--kt:#3F5BD8;--kc:#EEF1FF}.vsk .k.c2{--kt:#0E9479;--kc:#E2F7F0}.vsk .k.c3{--kt:#D9532F;--kc:#FFEDE5}.vsk .k.c4{--kt:#6C4FD8;--kc:#F1ECFF}
+.vsrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;margin-top:16px}
+.vsp{background:linear-gradient(150deg,#14306F,#3E5BD6);color:#fff;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.vsp h3{color:#fff;font-size:19px}.vsp p{opacity:.85;font-size:14px}
+.vspb{display:flex;flex-direction:column;gap:6px}.vspb div{display:flex;justify-content:space-between;font:700 15px Inter}.vspb div span{opacity:.85;font-weight:600}
+.vspb i{display:block;height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}.vspb i u{display:block;height:100%;border-radius:99px;background:#7FF0CF;text-decoration:none;transition:width .8s}
+.vsl{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.vsl h3{font-size:19px;margin-bottom:4px}.vsl .mut{font-size:13px;margin-bottom:12px}
+.vsb{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:12px;align-items:center;padding:7px 0}
+.vsb .n{font:600 14px Inter;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vsb .n em{font-style:normal;font-size:11px;font-weight:700;color:#0E9479;background:#E2F7F0;padding:2px 7px;border-radius:99px;margin-left:6px}
+.vsb i{display:block;height:14px;border-radius:99px;background:#EEF1FA;overflow:hidden;position:relative}
+.vsb i u{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#C7D0F6;text-decoration:none}.vsb i s{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--blue)}
+.vsb .v{font:700 14px Inter;text-align:right;color:var(--ink)}.vsb .v small{font-weight:600;color:var(--mut)}
+.vsleg{display:flex;gap:14px;font-size:12.5px;color:var(--mut);margin-top:10px;flex-wrap:wrap}.vsleg span{display:flex;align-items:center;gap:6px}.vsleg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.vsmore{background:none;border:0;color:var(--blue);font:700 13px Inter;cursor:pointer;padding:8px 0 0}
+.vsfoot{font-size:12.5px;color:var(--mut);margin-top:12px}
+@media (max-width:900px){.vsk{grid-template-columns:repeat(2,minmax(0,1fr))}.vsrow{grid-template-columns:1fr}}
+@media (max-width:420px){.vsk .k b{font-size:38px}.vsb{grid-template-columns:100px minmax(0,1fr) 62px}}
+
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.pinfo{font-size:13px;color:var(--mut)}.pbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pager button{min-width:38px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font:700 13px Inter;color:var(--ink);cursor:pointer}
+.pager button:hover:not(:disabled){background:var(--ice)}.pager button.on{background:var(--blue);border-color:var(--blue);color:#fff}.pager button:disabled{opacity:.4;cursor:default}
+.pdots{padding:0 4px;color:var(--mut)}
+
+/* ---- home news: featured post left, two stacked on the right ---- */
+.hnews{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-auto-rows:auto;gap:18px}
+.hnews[data-n="1"]{grid-template-columns:minmax(0,1fr)}
+.hn{display:flex;flex-direction:column;overflow:hidden}
+.hn .hnimg{position:relative;overflow:hidden;background:var(--ice);flex:none}
+.hn .hnimg img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s}
+.hn:hover .hnimg img{transform:scale(1.03)}
+.hn.top{grid-column:1;grid-row:span 2}
+.hnews[data-n="1"] .hn.top,.hnews[data-n="2"] .hn.top{grid-row:auto}
+.hn.top .hnimg{aspect-ratio:16/9}
+.hn.top .bd{padding:22px 24px}
+.hn.top h3{font-size:24px;line-height:1.25}
+.hn:not(.top){flex-direction:row;min-height:0}
+.hn:not(.top) .hnimg{width:40%;max-width:220px;align-self:stretch}
+.hn:not(.top) .hnimg img{position:absolute;inset:0}
+.hn:not(.top) .bd{padding:16px 18px;min-width:0}
+.hn:not(.top) h3{font-size:17px;line-height:1.3}
+.hn:not(.top) p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+.hnews[data-n="2"] .hn:not(.top){flex-direction:column}.hnews[data-n="2"] .hn:not(.top) .hnimg{width:100%;max-width:none;aspect-ratio:16/9}.hnews[data-n="2"] .hn:not(.top) .hnimg img{position:static}
+@media (max-width:820px){.hnews,.hnews[data-n]{grid-template-columns:minmax(0,1fr)}.hn.top{grid-row:auto}.hn:not(.top) .hnimg{width:34%}}
 </style>
 </head>
 <body>
@@ -946,6 +1046,12 @@ html.reel-lock,html.reel-lock body{overflow:hidden!important}
   <div class="tiles" id="tiles"></div>
  </div>
 </section>
+<section class="band" id="homecount" data-t="Volunteer count">
+ <div class="wrap">
+  <div class="head"><div><p class="kick">Live volunteer count</p><h2>BayaniHan, by the numbers</h2><p class="lead">Everyone who has signed up to volunteer, updated as new people join. Counts only, no names.</p></div><a class="btn sm mint" href="#register">🙋 Join them</a></div>
+  <div id="volStats"><div class="card"><p class="mut">Loading the volunteer count…</p></div></div>
+ </div>
+</section>
 <section class="band" id="homenews" data-t="Latest news">
  <div class="wrap">
   <div class="head"><div><p class="kick">Latest news</p><h2>What’s happening at BayaniHan</h2><p class="lead">Announcements from the team. Pinned news stays on top.</p></div><a class="btn sm soft" href="#announcements">All news and comments →</a></div>
@@ -954,8 +1060,8 @@ html.reel-lock,html.reel-lock body{overflow:hidden!important}
 </section>
 <section class="band" id="hometesti" data-t="Testimonials">
  <div class="wrap">
-  <div class="head"><div><p class="kick">In their own words</p><h2>Voices from our community</h2><p class="lead">Stories, photos and short videos from volunteers, residents and partners, published after an admin review.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm soft" href="#testimonials">See all</a><a class="btn sm mint" href="#share">📷 Share your story</a></div></div>
-  <div class="testis" id="homeTesti"></div>
+  <div class="head"><div><p class="kick">In their own words</p><h2>Voices from our community</h2><p class="lead">Stories, photos and short videos from volunteers, residents and partners.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm soft" href="#testimonials">See all</a><a class="btn sm mint" href="#share">📷 Share your story</a></div></div>
+  <div class="testiwrap" id="homeTesti"></div>
  </div>
 </section>
 <section class="band navy" id="homemission" data-t="Our mission">
@@ -1063,7 +1169,7 @@ html.reel-lock,html.reel-lock body{overflow:hidden!important}
 <section class="band" id="testimonials" data-t="Testimonials">
  <div class="wrap">
   <div class="head"><div><p class="kick" data-e="ts.k">Testimonials</p><h2 data-e="ts.h">In their own words</h2><p class="lead" data-e="ts.p">What volunteers, residents, officials and mentors say about BayaniHan, in writing or on video.</p></div><button class="btn sm amber ledit" data-list="testimonials">Edit testimonials</button></div>
-  <div class="testis" id="L-testimonials"></div>
+  <div class="testiwrap" id="L-testimonials"></div>
  </div>
 </section>
 <section class="band" id="share" data-t="Share your story">
@@ -1494,13 +1600,12 @@ const avatar=(name,photo,i)=>{const p=safeUrl(photo);return `<div class="av" sty
 const ICONS=['<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>','<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>','<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>','<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>','<circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/>'];
 const ico=(c,i)=>`<div class="ico ${CCLS[c]||'c-blue'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${ICONS[i%ICONS.length]}</svg></div>`;
 const peso=n=>'₱'+(Number(String(n).replace(/[^\d.]/g,''))||0).toLocaleString('en-US');
-const testiCard=(t,i,src)=>{const v=safeUrl(t.video),x=safeUrl(t.ext),ph=safeUrl(t.photo),k=tKey(t,src);return `<div class="card glow testi tilt" data-tk="${esc(k)}"><span class="mark">“</span>${v?`<button type="button" class="tthumb" data-reel="${esc(k)}" aria-label="Play the video from ${esc(t.name)}"><video src="${esc(v)}#t=0.6" muted playsinline preload="metadata"${ph?` poster="${esc(ph)}"`:''} tabindex="-1"></video><span class="tplay" aria-hidden="true">▶</span><span class="tlen" data-tlen></span></button>`:''}<q>${esc(t.quote)}</q>${!v&&x?`<button class="btn sm soft play" data-testi="${src}:${i}">▶ Open video</button>`:''}<div class="by">${avatar(t.name,t.photo,i)}<div><b>${esc(t.name)}</b><p class="mut" style="font-size:14px">${esc(t.role)}</p></div></div><div class="rxrow">${rxBar(k)}<button type="button" class="tsh" data-share="reel|${esc(k)}" aria-label="Share this story">↗ Share</button></div>${admin&&src==='P'&&t.id?`<button type="button" class="tdel" data-tdel="${esc(t.id)}">Delete this testimonial</button>`:''}</div>`};
-function renderHomeTesti(){const el=$('#homeTesti');if(!el)return;const L=[...PUB.map((t,i)=>[t,'P',i]),...cur('testimonials').map((t,i)=>[t,'L',i])].slice(0,3);
- el.innerHTML=L.length?L.map(([t,s,i])=>testiCard(t,i,s)).join('')+(L.length<3?`<a class="card testi ph" href="#share"><span class="mark">“</span><q>Your story could be here. Take a photo or record a short video right from your phone.</q><div class="by"><div class="av ghost">+</div><div><b>Share your story</b><p class="mut" style="font-size:14px">Reviewed by an admin before it appears</p></div></div></a>`:''):`<a class="card testi ph" href="#share" style="grid-column:1/-1"><span class="mark">“</span><q>Be the first to share what BayaniHan means to you. Take a photo or record a short video right from your phone.</q><div class="by"><div class="av ghost">+</div><div><b>Share your story</b><p class="mut" style="font-size:14px">Reviewed by an admin before it appears</p></div></div></a>`;bindFx();paintReacts(el);reelDeepLink()}
+
+
 function renderHomeNews(){const el=$('#homeNews');if(!el)return;
  if(!db){el.innerHTML='<div class="card"><p class="mut">News will appear here once the site is connected.</p></div>';return}
  const C=allComments(),L=[...ANN].sort((a,b)=>(!!b.pinned-!!a.pinned)||String(b.at).localeCompare(String(a.at))).slice(0,3);
- el.innerHTML=L.length?L.map((a,i)=>{const n=C.filter(c=>c.ann===a.id&&!c.removed).length,img=safeUrl(a.img),body=String(a.body||'');return `<a class="hn ${i===0?'top':''}" href="#announcements" data-goann="${esc(a.id)}">${img?`<img src="${esc(img)}" alt="">`:''}<div class="bd"><span>${a.pinned?'<span class="chip a">📌 Pinned</span> ':''}<span style="font-size:13px;opacity:.8">${esc(fmtDate(a.at))}</span></span><h3>${esc(a.title)}</h3><p>${esc(body.slice(0,i===0?260:140))}${body.length>(i===0?260:140)?'…':''}</p><div class="hnft"><span>${n} comment${n===1?'':'s'}</span><b>Read and comment →</b></div></div></a>`}).join(''):'<div class="card" style="grid-column:1/-1;text-align:center;padding:30px"><h3>No announcements yet</h3><p class="mut" style="margin-top:6px">Team news, orientations and field days will appear here.</p></div>'}
+ el.dataset.n=L.length;el.innerHTML=L.length?L.map((a,i)=>{const n=C.filter(c=>c.ann===a.id&&!c.removed).length,img=safeUrl(a.img),body=String(a.body||'');return `<a class="hn ${i===0?'top':''}" href="#announcements" data-goann="${esc(a.id)}">${img?`<div class="hnimg"><img src="${esc(img)}" alt="" loading="lazy"></div>`:''}<div class="bd"><span>${a.pinned?'<span class="chip a">📌 Pinned</span> ':''}<span style="font-size:13px;opacity:.8">${esc(fmtDate(a.at))}</span></span><h3>${esc(a.title)}</h3><p>${esc(body.slice(0,i===0?260:140))}${body.length>(i===0?260:140)?'…':''}</p><div class="hnft"><span>${n} comment${n===1?'':'s'}</span><b>Read and comment →</b></div></div></a>`}).join(''):'<div class="card" style="grid-column:1/-1;text-align:center;padding:30px"><h3>No announcements yet</h3><p class="mut" style="margin-top:6px">Team news, orientations and field days will appear here.</p></div>'}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-goann]');if(!a)return;const id=a.dataset.goann;setTimeout(()=>{const t=document.querySelector(`[data-ann="${CSS.escape(id)}"]`);if(t){t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});t.style.outline='3px solid var(--blue)';setTimeout(()=>t.style.outline='',2200)}},350)});
 const R={
  stats:L=>L.map(s=>`<div class="stat"><b data-count>${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join(''),
@@ -1522,11 +1627,9 @@ const R={
  channels:L=>{const c=L.map((x,i)=>`<span class="chip ${['','m','a','v','c'][i%5]}">${esc(x.t)}</span>`).join('');return c+c},
  duties:L=>L.map(x=>`<li>${esc(x.t)}</li>`).join(''),
  rules:L=>L.map(x=>`<li>${esc(x.t)}</li>`).join(''),
- testimonials:L0=>{const L=[...L0,...PUB];const card=testiCard;
-  const html=L0.map((t,i)=>card(t,i,'L')).join('')+PUB.map((t,i)=>card(t,i,'P')).join('');
-  const ph=Math.max(0,3-L.length);return html+Array.from({length:ph},(_,i)=>`<a class="card testi ph" href="#share"><span class="mark">“</span><q>${['Your story could be here.','How has BayaniHan helped your barangay?','Volunteered with us? Tell others why.'][i%3]}</q><div class="by"><div class="av ghost">+</div><div><b>Share your story</b><p class="mut" style="font-size:14px">Reviewed by an admin before it appears</p></div></div></a>`).join('')}
+ testimonials:L0=>carouselHTML(testiItems(),'In their own words')
 };
-function renderList(k){if(k==='testimonials')renderHomeTesti();if(k==='carousel')return renderCarousel();if(k==='roles')return renderRole();if(k==='videos')return renderVideos();if(k==='budget')return renderBudget();if(k==='safeplaces')return renderMap();if(k==='deck')return renderDeck();const el=$('#L-'+k);if(el&&R[k]){el.innerHTML=R[k](cur(k));if(k==='stats')countUp();watchReveal();bindFx();if(k==='testimonials')paintReacts(el)}}
+function renderList(k){if(k==='testimonials')renderHomeTesti();if(k==='carousel')return renderCarousel();if(k==='roles')return renderRole();if(k==='videos')return renderVideos();if(k==='budget')return renderBudget();if(k==='safeplaces')return renderMap();if(k==='deck')return renderDeck();const el=$('#L-'+k);if(el&&R[k]){el.innerHTML=R[k](cur(k));if(k==='stats')countUp();watchReveal();bindFx();if(k==='testimonials'){setupCar(el);paintReacts(el)}}}
 const renderBudget=()=>{const L=cur('budget'),amt=L.map(b=>Number(String(b.amount).replace(/[^\d.]/g,''))||0),tot=amt.reduce((a,b)=>a+b,0)||1;
  $('#bStack').innerHTML=L.map((b,i)=>`<i style="width:${amt[i]/tot*100}%;background:${CMAP[b.c]||'var(--blue)'}"></i>`).join('');
  $('#bLegend').innerHTML=L.map((b,i)=>`<span><i style="background:${CMAP[b.c]||'var(--blue)'}"></i>${Math.round(amt[i]/tot*1000)/10}%</span>`).join('');
@@ -1721,14 +1824,14 @@ let myStory=null,myPub=null,STORIES=[],PUBALL=[],story={photo:'',video:''},story
 const pubStatus=()=>myPub?.status==='published'?'published':myPub?.status==='declined'&&String(myPub.at)>=String(myStory?.at)?'declined':'pending';
 function renderStory(){const c=$('#storyCard');if(!c)return;
  if(!db||!uid){c.innerHTML=`<h3>Share your story</h3><p class="mut" style="margin-top:8px">Sign in to share your story.</p><p style="margin-top:12px"><button class="btn sm" data-signin>Sign in</button></p>`;return}
- if(myStory&&!storyEdit){const st=pubStatus();c.innerHTML=`<p class="mut" style="font-size:14px">Your story</p><q style="display:block;font-size:17px;margin:8px 0 12px">${esc(myStory.quote)}</q><span class="sbadge s-${st==='published'?'approved':st==='declined'?'declined':'pending'}">${{published:'Published',pending:'Waiting for review',declined:'Not published'}[st]}</span><p class="mut" style="font-size:13px;margin-top:10px">Editing sends it back for review.</p><button class="btn sm soft" id="stEdit" style="margin-top:12px">Edit my story</button>`;$('#stEdit').onclick=()=>{storyEdit=true;renderStory()};return}
+ if(myStory&&!storyEdit){const st=pubStatus();c.innerHTML=`<p class="mut" style="font-size:14px">Your story</p><q style="display:block;font-size:17px;margin:8px 0 12px">${esc(myStory.quote)}</q><span class="sbadge s-${st==='published'?'approved':st==='declined'?'declined':'pending'}">${{published:'Published',pending:AUTOPUB?'Publishing…':'Waiting for review',declined:'Not published'}[st]}</span><p class="mut" style="font-size:13px;margin-top:10px">${st==='declined'?'An admin took this story down. Contact the team if you have questions.':AUTOPUB?'Your edits appear right away.':'Editing sends it back for review.'}</p><button class="btn sm soft" id="stEdit" style="margin-top:12px">Edit my story</button>`;$('#stEdit').onclick=()=>{storyEdit=true;renderStory()};return}
  const s={...(myStory||{}),...(stDraft||{})};story.photo=story.photo||s.photo||'';story.video=story.video||s.video||'';
  c.innerHTML=`<h3 style="margin-bottom:14px">Your testimonial</h3><form id="stForm" novalidate>
  <div class="grid g2" style="gap:12px"><div class="f"><label class="req" for="stName">Name to show</label><input id="stName" maxlength="60" value="${esc(s.name||'')}"></div><div class="f"><label class="req" for="stRole">Who you are</label><input id="stRole" maxlength="80" placeholder="Volunteer, Liboton" value="${esc(s.role||'')}"></div></div>
  <div class="f"><label class="req" for="stQuote">Your story (up to 400 characters)</label><textarea id="stQuote" maxlength="400">${esc(s.quote||'')}</textarea></div>
  <div class="pp" style="margin-bottom:12px"><div class="ppimg" id="stPh" style="width:72px;height:72px;border-radius:20px">${safeUrl(story.photo)?`<img src="${esc(story.photo)}" alt="">`:'Photo'}</div><div class="mediabtns"><button type="button" class="btn sm mint" id="stCamP">📷 ${story.photo?'Retake photo':'Take a photo'}</button><button type="button" class="btn sm soft" id="stPhoto">🖼️ Upload photo</button><button type="button" class="btn sm mint" id="stCamV">🎥 ${story.video?'Record again':'Record video'}</button><button type="button" class="btn sm soft" id="stVideo">⬆️ Upload video</button></div></div>
  ${safeUrl(story.video)?`<div style="margin:-4px 0 12px"><video src="${esc(story.video)}" controls playsinline style="width:100%;max-height:380px;border-radius:14px;background:#000"></video><button type="button" class="btn sm ghost" id="stNoVid" style="margin-top:6px;color:var(--coral)">Remove video</button></div>`:''}
- <p class="mut" style="font-size:13px;margin:-4px 0 12px">Take a photo or record a 5 to 30 second video with your camera, or upload one. Uploaded videos larger than 360p are converted on your device first.</p><div class="f"><label for="stExt">Or a video link (optional, https://)</label><input id="stExt" maxlength="300" value="${esc(s.ext||'')}"></div>
+ <p class="mut" style="font-size:13px;margin:-4px 0 12px"><b style="color:var(--ink)">A photo or a video is required.</b> Take a photo or record a 5 to 30 second video with your camera, or upload one. Uploaded videos larger than 360p are converted on your device first.</p><div class="f"><label for="stExt">Extra video link (optional, https://)</label><input id="stExt" maxlength="300" value="${esc(s.ext||'')}"></div>
  <label class="check"><input type="checkbox" id="stOk" ${s.quote?'checked':''}><span class="req">BayaniHan may publish my name, story, photo and video on this site. If I am under 18, my parent or guardian agrees.</span></label>
  <p class="note err" id="stMsg" style="display:none" role="alert"></p>
  <div style="display:flex;gap:10px;margin-top:10px">${storyEdit?'<button type="button" class="btn ghost" id="stCancel">Cancel</button>':''}<span style="flex:1"></span><button class="btn mint" id="stSend">Send for review</button></div></form>`;
@@ -1742,9 +1845,10 @@ function renderStory(){const c=$('#storyCard');if(!c)return;
  $('#stCancel')&&($('#stCancel').onclick=()=>{storyEdit=false;renderStory()});
  $('#stForm').onsubmit=async e=>{e.preventDefault();const d=collectStory();
   if(!d.name||!d.role||!d.quote)return smsg('Please fill in your name, who you are and your story.');
+  if(!safeUrl(story.photo)&&!safeUrl(story.video))return smsg('Please take or upload a photo or a video. Stories without a photo or video are not accepted.');
   if(d.ext&&!/^https:\/\//.test(d.ext))return smsg('The video link must start with https://');
   if(!$('#stOk').checked)return smsg('Please tick the consent box.');
-  $('#stSend').disabled=true;try{await db.doc('stories/'+uid).set({...d,photo:story.photo,video:story.video,at:new Date().toISOString()});storyEdit=false;stDraft=null;toast('Thank you! An admin will review your story.')}catch{smsg('Could not send. Please sign in again and retry.');$('#stSend').disabled=false}}}
+  $('#stSend').disabled=true;try{await db.doc('stories/'+uid).set({...d,photo:story.photo,video:story.video,at:new Date().toISOString()});storyEdit=false;stDraft=null;toast(AUTOPUB?'Thank you! Your story is now on the testimonials wall.':'Thank you! An admin will review your story.')}catch{smsg('Could not send. Please sign in again and retry.');$('#stSend').disabled=false}}}
 let stDraft=null;
 function collectStory(){stDraft={name:($('#stName')?.value||'').trim(),role:($('#stRole')?.value||'').trim(),quote:($('#stQuote')?.value||'').trim(),ext:($('#stExt')?.value||'').trim()};return stDraft}
 const smsg=(t,c='err')=>{const m=$('#stMsg');if(!m)return;m.textContent=t;m.className='note '+c;m.style.display=t?'block':'none'};
@@ -1763,6 +1867,81 @@ function renderStoryAdmin(){admSoon();const box=$('#storyAdmin');if(!box||!admin
  box.innerHTML=`<p class="kick" style="margin:0">Admins only</p><h3 style="margin-bottom:10px">Stories to review (${pend.length})</h3>`+(STORIES.length?STORIES.map(s=>storyReview(s)).join(''):'<p class="mut">No stories sent yet.</p>')}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-sa]');if(!b)return;const id=b.closest('[data-sid]').dataset.sid,s=STORIES.find(x=>x.id===id);if(!s)return;b.disabled=true;
  try{await db.doc('pubstories/'+id).set(b.dataset.sa==='published'?{status:'published',at:new Date().toISOString(),name:s.name,role:s.role,quote:s.quote,photo:safeUrl(s.photo),video:safeUrl(s.video),ext:safeUrl(s.ext)}:{status:'declined',at:new Date().toISOString()});toast(b.dataset.sa==='published'?'Story published':'Story hidden')}catch{toast('Could not update');b.disabled=false}});
+
+/* ---------- public volunteer count ---------- */
+let VS=null,vsAll=false,vsBusy=false;
+async function loadVolStats(){if(vsBusy)return;vsBusy=true;try{const c=await sbc();const r=await c.rpc('volunteer_stats');if(r.error)throw r.error;VS=r.data;renderVolStats()}catch(x){console.warn('volunteer_stats',x);if(!VS){const el=$('#volStats');if(el)el.innerHTML='<div class="card"><p class="mut">The volunteer count will appear once the site’s database is updated.</p></div>'}}vsBusy=false}
+function renderVolStats(){const el=$('#volStats');if(!el||!VS)return;const S=VS,B=Array.isArray(S.barangays)?S.barangays:[],f=n=>Number(n||0).toLocaleString('en-PH');
+ const pct=S.gendered?Math.round(S.women/S.gendered*100):null,PT=6;
+ const pil=PILOT.map(p=>B.find(x=>x.b===p)||{b:p,n:0,c:0}),pc=pil.reduce((a,x)=>a+x.c,0);
+ const max=Math.max(1,...B.map(x=>x.n)),list=[...B].sort((a,b)=>(PILOT.includes(b.b)-PILOT.includes(a.b))||b.n-a.n||a.b.localeCompare(b.b)),shown=vsAll?list:list.slice(0,8);
+ el.innerHTML=`<div class="vsk">
+  <div class="k c1"><b data-cnt="${S.registered}">${f(S.registered)}</b><span>Registered volunteers</span><small>Signed up on this site</small></div>
+  <div class="k c2"><b data-cnt="${S.confirmed}">${f(S.confirmed)}</b><span>Confirmed volunteers</span><small>${f(S.pending)} waiting for confirmation</small></div>
+  <div class="k c3"><b>${B.length}<small style="display:inline;font:700 20px Poppins;color:var(--mut);margin:0"> / 27</small></b><span>Barangays represented</span><small>Across Naga City</small></div>
+  <div class="k c4"><b>${pct===null?'—':pct+'%'}</b><span>Women and girls</span><small>${pct===null?'Shown once people share their gender':'Of those who shared their gender'}</small></div></div>
+ <div class="vsrow"><div class="vsp"><div><h3>Pilot barangays</h3><p>Our 6-month pilot starts in Liboton and Peñafrancia, with a target of ${PT} trained volunteers.</p></div>
+  ${pil.map(x=>`<div class="vspb"><div>${esc(x.b)}<span>${f(x.n)} registered · ${f(x.c)} confirmed</span></div><i><u style="width:${x.n?Math.min(100,x.c/x.n*100):0}%"></u></i></div>`).join('')}
+  <div class="vspb"><div>Pilot target<span>${f(pc)} of ${PT} confirmed${pc>=PT?' 🎉':''}</span></div><i><u style="width:${Math.min(100,pc/PT*100)}%"></u></i></div><p style="font-size:12.5px;margin-top:-6px">Bars for each barangay show how many registered volunteers are confirmed.</p><a class="btn sm" href="#register" style="margin-top:auto;align-self:flex-start;background:#fff;color:#14306F">Volunteer in Liboton or Peñafrancia</a></div>
+ <div class="vsl"><h3>Volunteers by barangay</h3><p class="mut">Where our volunteers come from. Pilot barangays are listed first.</p>
+  ${shown.length?shown.map(x=>`<div class="vsb"><span class="n" title="${esc(x.b)}">${esc(x.b)}${PILOT.includes(x.b)?'<em>Pilot</em>':''}</span><i><u style="width:${x.n/max*100}%"></u><s style="width:${x.c/max*100}%"></s></i><span class="v">${f(x.n)} <small>(${f(x.c)})</small></span></div>`).join(''):'<p class="mut">No volunteers yet. Be the first!</p>'}
+  ${list.length>8?`<button type="button" class="vsmore" id="vsMore">${vsAll?'Show fewer':'Show all '+list.length+' barangays'}</button>`:''}
+  <div class="vsleg"><span><i style="background:#C7D0F6"></i>Registered</span><span><i style="background:var(--blue)"></i>Confirmed (in brackets)</span></div></div></div>
+ <p class="vsfoot">Updated ${esc(new Date(S.at||Date.now()).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'}))}. Counts only. Names and contact details are never shown. Demo entries and declined applications are not counted.</p>`;
+ const m=$('#vsMore');if(m)m.onclick=()=>{vsAll=!vsAll;renderVolStats()}}
+setInterval(()=>{if(!document.hidden&&$('#volStats')&&$('#homecount')?.getBoundingClientRect().top<innerHeight*2)loadVolStats()},60000);
+/* ---------- testimonials carousel ---------- */
+let AUTOPUB=true;
+const isVolT=t=>String(t.id||'').startsWith('vol-');
+const testiCard=(t,i,src)=>{const v=safeUrl(t.video),x=safeUrl(t.ext),ph=safeUrl(t.photo),k=tKey(t,src),q=String(t.quote||''),len=q.length;
+ const media=v?`<button type="button" class="tthumb" data-reel="${esc(k)}" aria-label="Play the video from ${esc(t.name)}"><video src="${esc(v)}#t=0.6" muted playsinline preload="metadata"${ph?` poster="${esc(ph)}"`:''} tabindex="-1"></video><span class="tplay" aria-hidden="true">▶</span><span class="tlen" data-tlen></span><span class="tbadge">🎥 Video</span></button>`
+  :(ph&&!(src==='P'&&isVolT(t))&&src==='P')?`<div class="tphoto"><img src="${esc(ph)}" alt="Photo from ${esc(t.name)}" data-zoom loading="lazy"></div>`:'';
+ const lim=media?150:260,qcls=`${len<=48?'qbig':len<=120?'qmid':''}${len>lim?' clamp':''}`,more=len>lim?'<button type="button" class="tmore" data-more>Read more</button>':'';
+ const qhtml=media?`<q class="${qcls}">${esc(q)}</q>${more}`:'';
+ const panel=media?'':`<div class="tqpanel tq${i%4}"><span class="tqm" aria-hidden="true">“</span><q class="${qcls}">${esc(q)}</q>${more}</div>`;
+ return `<article class="card testi tc${media?' hasm':' noq'}" data-tk="${esc(k)}">${media||panel}<div class="tcbody">${qhtml}
+  ${!v&&x?`<button class="btn sm soft play" data-testi="${src}:${i}">▶ Open video</button>`:''}
+  <div class="by">${avatar(t.name,t.photo,i)}<div><b>${esc(t.name)}</b><p class="mut">${esc(t.role)}</p></div></div>
+  <div class="rxrow">${rxBar(k)}<button type="button" class="tsh" data-share="reel|${esc(k)}" aria-label="Share this story">↗ Share</button></div>
+  ${admin&&src==='P'&&t.id?`<button type="button" class="tdel" data-tdel="${esc(t.id)}">Delete this testimonial</button>`:''}</div></article>`};
+const ctaCard=()=>`<a class="card testi tc ph tcta" href="#share"><div class="tcbody"><span class="ctai">📷</span><b class="ctat">Your story could be here</b><p>Take a photo or record a 5 to 30 second video on your phone and tell us what BayaniHan means to you.</p><span class="btn sm mint">Share your story</span><p class="mut" style="font-size:12.5px;margin-top:6px">${AUTOPUB?'A photo or video is required. Your story appears right away.':'A photo or video is required. An admin reviews it before it appears.'}</p></div></a>`;
+function testiItems(max){const L=[...PUB.map((t,i)=>[t,'P',i]),...cur('testimonials').map((t,i)=>[t,'L',i])];return max?L.slice(0,max):L}
+function carouselHTML(items,label){const nv=items.filter(([t])=>safeUrl(t.video)).length;
+ return `<div class="tcar" data-car><div class="tchead"><p class="tccount"><b>${items.length}</b> ${items.length===1?'story':'stories'}${nv?` · <b>${nv}</b> ${nv===1?'video':'videos'}`:''}</p>${nv?`<button type="button" class="btn sm soft" data-reelall>▶ Watch the videos</button>`:''}</div>
+ <div class="tcview"><button type="button" class="tcbtn prev" data-cp aria-label="Previous stories"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+ <div class="tctrack" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${esc(label)}">${items.map(([t,s,i])=>testiCard(t,i,s)).join('')}${ctaCard()}</div>
+ <button type="button" class="tcbtn next" data-cn aria-label="Next stories"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+ <div class="tcdots" role="tablist" aria-label="Choose a page"></div></div>`}
+function setupCar(root){const car=root.querySelector('[data-car]');if(!car)return;const tr=car.querySelector('.tctrack'),dots=car.querySelector('.tcdots');
+ const per=()=>{const c=tr.firstElementChild;return c?Math.max(1,Math.round(tr.clientWidth/(c.getBoundingClientRect().width+20))):1};
+ const pages=()=>Math.max(1,Math.ceil(tr.children.length/per()));
+ const step=()=>{const c=tr.firstElementChild;return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(tr).columnGap||20):tr.clientWidth};
+ const page=()=>Math.round(tr.scrollLeft/(step()*per()));
+ const drawDots=()=>{const n=pages();dots.innerHTML=n>1?Array.from({length:n},(_,i)=>`<button type="button" role="tab" aria-label="Page ${i+1} of ${n}" data-pg="${i}"></button>`).join(''):'';mark()};
+ const mark=()=>{const p=page(),n=pages();dots.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===p);b.setAttribute('aria-selected',i===p)});
+  const end=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;car.querySelector('[data-cp]').disabled=tr.scrollLeft<4;car.querySelector('[data-cn]').disabled=end;car.classList.toggle('nonav',n<2)};
+ const go=p=>{const n=pages();p=(p+n)%n;tr.scrollTo({left:p*per()*step(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+ car.querySelector('[data-cp]').onclick=()=>{hold();go(page()-1)};car.querySelector('[data-cn]').onclick=()=>{hold();go(page()+1)};
+ dots.onclick=e=>{const b=e.target.closest('[data-pg]');if(b){hold();go(+b.dataset.pg)}};
+ let st=0;tr.addEventListener('scroll',()=>{cancelAnimationFrame(st);st=requestAnimationFrame(mark)},{passive:true});
+ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();hold();go(page()+1)}if(e.key==='ArrowLeft'){e.preventDefault();hold();go(page()-1)}});
+ // drag with the mouse on computers
+ let dx=null,sl=0,moved=false;tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('button,a,video,input,textarea'))return;dx=e.clientX;sl=tr.scrollLeft;moved=false;tr.classList.add('drag')});
+ addEventListener('pointermove',e=>{if(dx===null)return;const d=e.clientX-dx;if(Math.abs(d)>4)moved=true;tr.scrollLeft=sl-d});
+ addEventListener('pointerup',()=>{if(dx===null)return;dx=null;tr.classList.remove('drag');if(moved){hold();const p=Math.round(tr.scrollLeft/(step()*per()));go(p)}});
+ tr.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+ // slow auto-advance; stops while hovered, focused, off-screen, playing, or after the visitor uses it
+ let held=0,vis=false,hover=false;const hold=()=>{held=Date.now()};
+ car.addEventListener('mouseenter',()=>hover=true);car.addEventListener('mouseleave',()=>hover=false);
+ tr.addEventListener('touchstart',hold,{passive:true});car.addEventListener('focusin',hold);
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.4}).observe(car);
+ clearInterval(car._t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)car._t=setInterval(()=>{if(!car.isConnected)return clearInterval(car._t);
+  if(!vis||hover||Date.now()-held<12000||document.hidden||$('#reelM.open')||pages()<2)return;go(page()+1)},6000);
+ new ResizeObserver(()=>drawDots()).observe(tr);drawDots()}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){const q=m.previousElementSibling;const open=q.classList.toggle('open');m.textContent=open?'Show less':'Read more';return}
+ const r=e.target.closest('[data-reelall]');if(r){const l=reelList();if(l.length)reelOpen(l[0].k)}});
+function renderHomeTesti(){const el=$('#homeTesti');if(!el)return;const L=testiItems(12);
+ el.innerHTML=L.length?carouselHTML(L,'Voices from our community'):`<div class="tcempty">${ctaCard()}</div>`;setupCar(el);bindFx();paintReacts(el);reelDeepLink()}
 
 /* ---------- reactions (heart, like, fire) ---------- */
 const RX=[['heart','❤️','Heart'],['like','👍','Like'],['fire','🔥','Fire']];
@@ -1787,7 +1966,7 @@ function startReacts(){if(!db)return;db.collection('reacts').onSnapshot(q=>{cons
 const armed=b=>{if(b.dataset.arm==='1')return true;b.dataset.arm='1';const t=b.textContent;b.textContent='Tap again to delete';b.classList.add('armed');setTimeout(()=>{if(b.isConnected&&b.dataset.arm==='1'){b.dataset.arm='';b.textContent=t;b.classList.remove('armed')}},3500);return false};
 async function rmFiles(urls){if(!assets||!assets.remove)return;for(const u of new Set(urls.filter(x=>typeof x==='string'&&x)))try{await assets.remove(u)}catch(x){console.warn('File not removed',u,x)}}
 async function deleteStory(id){const s=STORIES.find(x=>x.id===id),p=PUBALL.find(x=>x.id===id);
- await db.doc('pubstories/'+id).delete();if(s)await db.doc('stories/'+id).delete();
+ if(String(id).startsWith('vol-'))await db.doc('pubstories/'+id).set({status:'declined',at:new Date().toISOString()});else await db.doc('pubstories/'+id).delete();if(s)await db.doc('stories/'+id).delete();
  if(!String(id).startsWith('vol-'))await rmFiles([s&&s.video,s&&s.photo,p&&p.video,p&&p.photo]);
  STORIES=STORIES.filter(x=>x.id!==id);PUBALL=PUBALL.filter(x=>x.id!==id);PUB=PUB.filter(x=>x.id!==id);renderList('testimonials');renderStoryAdmin()}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-sdel],[data-tdel]');if(!b||!admin)return;e.preventDefault();e.stopPropagation();if(!armed(b))return;
@@ -1965,7 +2144,9 @@ function renderAnn(){admSoon();renderHomeNews();const box=$('#annList');if(!box)
  if(!db){box.innerHTML='<div class="card"><h3>Announcements</h3><p class="mut" style="margin-top:8px">Announcements could not be loaded. Check your connection and refresh.</p></div>';return}
  const C=allComments(),me=uid;
  if(!ANN.length){box.innerHTML='<div class="card" style="text-align:center;padding:36px"><h3>No announcements yet</h3><p class="mut" style="margin-top:6px">The team will post updates on orientations, field days and results here.</p></div>';return}
- const list=[...ANN].sort((a,b)=>(!!b.pinned-!!a.pinned)||String(b.at).localeCompare(String(a.at)));
+ const list0=[...ANN].sort((a,b)=>(!!b.pinned-!!a.pinned)||String(b.at).localeCompare(String(a.at)));
+ const wantAnn=new URLSearchParams(location.search).get('ann');if(wantAnn&&!annAsked){const ix=list0.findIndex(a=>a.id===wantAnn);if(ix>=0)PG.news=Math.floor(ix/6)}
+ const PN=paged('news',list0,6),list=PN.items;box.dataset.pgtop='news';
  box.innerHTML=list.map(a=>{const cs=C.filter(c=>c.ann===a.id).sort((x,y)=>String(x.at).localeCompare(String(y.at)));const top=cs.filter(c=>!c.parent);
   const one=(c,reply)=>{const nm=c.owner===me?'You':NAMES[c.owner]||'Community member',flagged=FLAGS.some(f=>f.cid===c.id)&&!MOD.dismissed.includes(c.id);return `<div class="cmt ${reply?'rep':''}" data-cid="${esc(c.id)}" data-own="${esc(c.owner)}"><div class="av" style="width:36px;height:36px;border-radius:12px;font-size:13px;margin:0">${esc(initials(nm))}</div><div style="flex:1"><p style="font-size:14px"><b>${esc(nm)}</b> <span class="mut">· ${esc(ago(c.at))}</span>${admin&&flagged?' <span class="chip c">Flagged</span>':''}</p>${c.removed?`<p class="mut" style="font-style:italic;font-size:14px">Comment removed by an admin${c.reason?`: ${esc(c.reason)}`:''}.</p>`:`<p style="font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.text)}</p>`}<div class="cact">${!c.removed&&!reply&&canWrite!==false&&me?'<button data-ca="reply">Reply</button>':''}${!c.removed&&me&&c.owner!==me?'<button data-ca="flag">Report</button>':''}${c.owner===me&&!c.removed?'<button data-ca="del">Delete</button>':''}${admin&&!c.removed?'<button data-ca="remove" class="danger">Remove</button>':''}${admin&&c.removed?'<button data-ca="restore">Restore</button>':''}${admin?'<button data-ca="purge" class="danger">Delete</button>':''}</div>${replyTo===c.id?composer(a.id,c.id):''}</div></div>`};
   const im=safeUrl(a.img),nc=cs.filter(c=>!c.removed).length;
@@ -1974,7 +2155,7 @@ function renderAnn(){admSoon();renderHomeNews();const box=$('#annList');if(!box)
   <div class="annscroll"><h3 class="anntitle">${esc(a.title)}</h3><p class="annbody">${esc(a.body)}</p>
   <div class="rxrow annrx">${rxBar('ann:'+a.id)}<button type="button" class="tsh" data-share="ann|${esc(a.id)}">↗ Share</button></div>
   <div class="cmts"><p class="lbl anncount">💬 ${nc} comment${nc===1?'':'s'}</p>${top.length?top.map(c=>one(c,false)+cs.filter(r=>r.parent===c.id).map(r=>one(r,true)).join('')).join(''):'<p class="mut annempty">No comments yet. Be the first to share your thoughts.</p>'}</div></div>
-  <div class="anncompose">${me&&canWrite!==false?(replyTo?'':composer(a.id,null)):'<p class="mut" style="font-size:14px"><a href="#" data-signin>Sign in</a> to comment and reply.</p>'}</div></div></article>`}).join('');
+  <div class="anncompose">${me&&canWrite!==false?(replyTo?'':composer(a.id,null)):'<p class="mut" style="font-size:14px"><a href="#" data-signin>Sign in</a> to comment and reply.</p>'}</div></div></article>`}).join('')+PN.bar;
  resolveNames([...new Set(C.map(c=>c.owner))]);renderFlags();paintReacts(box);annDeepLink()}
 let annAsked=false;function annDeepLink(){if(annAsked)return;const id=new URLSearchParams(location.search).get('ann');if(!id||!ANN.some(a=>a.id===id))return;annAsked=true;history.replaceState(null,'',location.pathname+'#announcements');if(typeof go==='function')try{go('announcements')}catch{}setTimeout(()=>{const t=document.querySelector(`[data-ann="${CSS.escape(id)}"]`);if(t){t.scrollIntoView({block:'start'});t.style.outline='3px solid var(--blue)';setTimeout(()=>t.style.outline='',2500)}},500)}
 const composer=(ann,parent)=>`<form class="compose" data-cann="${esc(ann)}" data-cpar="${esc(parent||'')}"><textarea maxlength="600" placeholder="${parent?'Write a reply…':'Write a comment…'}" aria-label="${parent?'Reply':'Comment'}"></textarea><div style="display:flex;gap:8px;justify-content:flex-end">${parent?'<button type="button" class="btn sm ghost" data-ca="cancel">Cancel</button>':''}<button class="btn sm">${parent?'Reply':'Comment'}</button></div></form>`;
@@ -2007,6 +2188,8 @@ function openAnnForm(){const f=$('#annForm');const a=annEdit||{title:'',body:'',
 $('#annNew').onclick=()=>{annEdit=null;openAnnForm();$('#anT').focus()};
 function startSocial(){
  renderStory();renderAnn();if(!db)return;startReacts();
+ loadVolStats();try{db.collection('approvals').onSnapshot(()=>{clearTimeout(window.__vsT);window.__vsT=setTimeout(loadVolStats,800)},()=>{})}catch{}
+ db.doc('site/settings').onSnapshot(s=>{const v=!(s.exists&&s.data()&&s.data().autopublish===false);if(v!==AUTOPUB){AUTOPUB=v;renderStory();renderHomeTesti();renderList('testimonials');renderStoryAdmin();if(typeof admSoon==='function')admSoon()}},()=>{});
  if(uid){db.doc('stories/'+uid).onSnapshot(s=>{myStory=s.exists?s.data():null;renderStory()},()=>{});db.doc('pubstories/'+uid).onSnapshot(s=>{myPub=s.exists?s.data():null;renderStory()},()=>{})}
  db.collection('pubstories').onSnapshot(q=>{PUBALL=q.docs.map(d=>({id:d.id,...d.data()}));PUB=PUBALL.filter(p=>p.status==='published').sort((a,b)=>String(b.at).localeCompare(String(a.at)));renderList('testimonials');renderStoryAdmin()},()=>{});
  db.collection('announcements').onSnapshot(q=>{ANN=q.docs.map(d=>({id:d.id,...d.data()}));renderAnn()},()=>{$('#annList').innerHTML='<p class="mut">Announcements could not be loaded.</p>'});
@@ -2046,7 +2229,7 @@ const fieldHTML=[
  <label class="check"><input type="checkbox" id="cCode" ${d.cCode?'checked':''}><span class="req">I will follow the code of conduct and safety rules, including daytime, supervised field work only.</span></label>
  ${a!==null&&a<18?`<label class="check"><input type="checkbox" id="cGuard" ${d.cGuard?'checked':''}><span class="req">My parent or guardian knows I am applying. I will bring a consent form signed by my parent or guardian to every activity I join.</span></label>`:''}
  <label class="check"><input type="checkbox" id="cWall" ${d.cWall?'checked':''}><span>Once confirmed, show my nickname, barangay and photo on the volunteer wall (optional).</span></label>
- <label class="check"><input type="checkbox" id="cQuote" ${d.cQuote?'checked':''}><span>BayaniHan may share my “why I want to join” answer as a testimonial, with my nickname and barangay (optional).</span></label>
+ <label class="check"><input type="checkbox" id="cQuote" ${d.cQuote?'checked':''}><span>BayaniHan may share my “why I want to join” answer as a testimonial, with my nickname, barangay and profile picture. It appears on the site right away, and an admin can take it down (optional).</span></label>
  <div class="review card" style="margin-top:14px;box-shadow:none"><p class="lbl" style="margin-bottom:10px">Review</p><dl>
  <dt>Name</dt><dd>${esc(d.first)} ${esc(d.last)}${d.nick?` (${esc(d.nick)})`:''}</dd><dt>Age</dt><dd>${a??'–'}</dd><dt>Barangay</dt><dd>${esc(d.brgy)}</dd><dt>Status</dt><dd>${esc(d.stat)}${d.school?`, ${esc(d.school)}`:''}</dd><dt>Mobile</dt><dd>${esc(d.mobile)}</dd><dt>Emergency</dt><dd>${esc(d.ename)}, ${esc(d.emob)}</dd>${a!==null&&a<18?`<dt>Guardian</dt><dd>${esc(d.gname)} (${esc(d.grel)}), ${esc(d.gmob)}</dd>`:''}<dt>Available</dt><dd>${esc(d.days.join(', '))}</dd><dt>Interests</dt><dd>${esc(d.interests.join(', '))}</dd></dl></div>`}];
 const STEPN=['About you','School and contacts','Availability and interests','Terms and consent'];
@@ -2089,30 +2272,43 @@ async function next(){collect();if(!check())return;if(reg.step<3){reg.step++;try
  const d=reg.d,a=ageOf(d.birth);
  const doc={first:d.first,last:d.last,nick:d.nick,birth:d.birth,age:a,gender:d.gender,brgy:d.brgy,street:d.street,stat:d.stat,school:d.school,grade:d.grade,mobile:d.mobile,email:d.email,fb:d.fb,guardian:a<18?{name:d.gname,rel:d.grel,mobile:d.gmob}:null,emergency:{name:d.ename,mobile:d.emob},days:d.days,interests:d.interests,skills:d.skills,access:d.access,why:d.why,photo:reg.photoUrl,consent:{terms:true,privacy:true,code:true,guardian:a<18?!!d.cGuard:null,at:new Date().toISOString()},showOnWall:!!d.cWall,quoteOk:!!d.cQuote,submittedAt:new Date().toISOString()};
  $('#regNext').disabled=true;$('#regNext').textContent='Sending…';
- try{await db.doc('volunteers/'+uid).set(doc);reg.app=doc;reg.editMode=false;renderReg();toast('Application sent. An admin will review it.')}
+ try{await db.doc('volunteers/'+uid).set(doc);reg.app=doc;reg.editMode=false;renderReg();toast('Application sent. An admin will review it.');setTimeout(()=>{try{loadVolStats()}catch{}},600)}
  catch(err){$('#regNext').disabled=false;$('#regNext').textContent='Submit application';regMsg(err?.code==='invalid_argument'?'Could not send. Please sign in again and retry.':'Could not send. Please try again.')}}
 
+/* ---------- pagination for long lists ---------- */
+const PG={},PGR={};
+function paged(key,list,per){const n=Math.max(1,Math.ceil(list.length/per));const p=Math.min(Math.max(0,PG[key]||0),n-1);PG[key]=p;
+ return {items:list.slice(p*per,p*per+per),bar:list.length>per?pagerBar(key,p,n,list.length,per):''}}
+function pagerBar(key,p,n,total,per){const nums=[];for(let i=0;i<n;i++){if(i===0||i===n-1||Math.abs(i-p)<=1)nums.push(i);else if(nums[nums.length-1]!=='…')nums.push('…')}
+ const b=(to,label,dis,cur,aria)=>`<button type="button" data-pgk="${key}" data-pgto="${to}" ${dis?'disabled':''} ${cur?'aria-current="page" class="on"':''} aria-label="${aria||label}">${label}</button>`;
+ return `<nav class="pager" aria-label="Pages"><span class="pinfo">${(p*per+1).toLocaleString()}–${Math.min(total,(p+1)*per).toLocaleString()} of ${total.toLocaleString()}</span><div class="pbtns">${b(p-1,'‹ Prev',p===0,false,'Previous page')}${nums.map(i=>i==='…'?'<span class="pdots">…</span>':b(i,i+1,false,i===p,'Page '+(i+1))).join('')}${b(p+1,'Next ›',p===n-1,false,'Next page')}</div></nav>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pgk]');if(!b||b.disabled)return;e.preventDefault();const k=b.dataset.pgk;PG[k]=+b.dataset.pgto;
+ const nav=b.closest('.pager'),anchor=nav&&nav.parentElement;(PGR[k]||(()=>{}))();
+ requestAnimationFrame(()=>{const t=document.querySelector(`[data-pgtop="${k}"]`);if(t){const r=t.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)scrollTo({top:scrollY+r.top-90,behavior:'smooth'})}})});
+
+['users','stp','strv','ann','cmt'].forEach(k=>PGR[k]=()=>renderAdmin());PGR.apps=()=>renderApps();PGR.news=()=>renderAnn();
 /* ---------- admin: applications ---------- */
 let APPS=[],APR={},NOTES={},appFilter='pending';
 const appStatus=a=>{const ap=APR[a.id];if(!ap||!ap.decidedAt||String(ap.decidedAt)<String(a.submittedAt))return 'pending';return ap.status==='approved'?'approved':ap.status==='declined'?'declined':'pending'};
 function renderApps(){admSoon();$('#sampleDel').hidden=!APPS.some(a=>a.sample);
  const q=($('#appSearch').value||'').toLowerCase(),cnt={pending:0,approved:0,declined:0,all:APPS.length};APPS.forEach(a=>cnt[appStatus(a)]++);
  $('#appTabs').innerHTML=[['pending','Pending'],['approved','Confirmed'],['declined','Not confirmed'],['all','All']].map(([k,l])=>`<button class="${appFilter===k?'on':''}" data-f="${k}">${l} (${cnt[k]})</button>`).join('');
- const list=APPS.filter(a=>(appFilter==='all'||appStatus(a)===appFilter)&&(`${a.first} ${a.last} ${a.nick} ${a.brgy}`.toLowerCase().includes(q)));
- $('#appList').innerHTML=list.length?list.map((a,i)=>{const s=appStatus(a),g=a.guardian,e=a.emergency||{};return `<div class="app" data-id="${esc(a.id)}">${avatar(a.first+' '+a.last,a.photo,i)}<div><b>${esc(a.first)} ${esc(a.last)}</b>${a.nick?` <span class="mut">(${esc(a.nick)})</span>`:''}<p class="mut" style="font-size:14px">${esc(a.age)} yrs · ${esc(a.brgy)} · ${esc(a.stat)} · sent ${esc(String(a.submittedAt||'').slice(0,10))}</p>${a.sample?'<span class="chip v" style="margin-top:6px">Sample</span> ':''}<span class="sbadge s-${s}" style="display:inline-block;margin-top:6px;font-size:12px">${{pending:'Pending',approved:'Confirmed',declined:'Not confirmed'}[s]}</span>${a.age<18?` <span class="chip a" style="margin-top:6px">${a.age<15?'Under 15':'Minor'}: signed guardian consent at every activity</span>`:''}</div>
+ const list0=APPS.filter(a=>(appFilter==='all'||appStatus(a)===appFilter)&&(`${a.first} ${a.last} ${a.nick} ${a.brgy}`.toLowerCase().includes(q))),PA=paged('apps',list0,10),list=PA.items;
+ $('#appList').dataset.pgtop='apps';$('#appList').innerHTML=list.length?list.map((a,i)=>{const s=appStatus(a),g=a.guardian,e=a.emergency||{};return `<div class="app" data-id="${esc(a.id)}">${avatar(a.first+' '+a.last,a.photo,i)}<div><b>${esc(a.first)} ${esc(a.last)}</b>${a.nick?` <span class="mut">(${esc(a.nick)})</span>`:''}<p class="mut" style="font-size:14px">${esc(a.age)} yrs · ${esc(a.brgy)} · ${esc(a.stat)} · sent ${esc(String(a.submittedAt||'').slice(0,10))}</p>${a.sample?'<span class="chip v" style="margin-top:6px">Sample</span> ':''}<span class="sbadge s-${s}" style="display:inline-block;margin-top:6px;font-size:12px">${{pending:'Pending',approved:'Confirmed',declined:'Not confirmed'}[s]}</span>${a.age<18?` <span class="chip a" style="margin-top:6px">${a.age<15?'Under 15':'Minor'}: signed guardian consent at every activity</span>`:''}</div>
  <div class="acts">${s!=='approved'?'<button class="btn sm mint" data-act="approved">Confirm</button>':''}${s!=='declined'?'<button class="btn sm warn" data-act="declined">Decline</button>':''}${s!=='pending'?'<button class="btn sm soft" data-act="pending">Back to pending</button>':''}<button class="btn sm ghost" data-del="1" style="color:var(--coral)">Delete</button>${a.quoteOk&&a.why&&s==='approved'?`<button class="btn sm" data-pq="1">${PUBALL.some(p=>p.id==='vol-'+a.id&&p.status==='published')?'Testimonial published':'Publish “why” as testimonial'}</button>`:''}</div>
  <details><summary>Full details</summary><div class="review" style="margin-top:8px"><dl><dt>Birthday</dt><dd>${esc(a.birth)}</dd><dt>Gender</dt><dd>${esc(a.gender)}</dd><dt>Address</dt><dd>${esc(a.street)} ${esc(a.brgy)}</dd><dt>School / work</dt><dd>${esc(a.school)} ${esc(a.grade)}</dd><dt>Mobile</dt><dd>${esc(a.mobile)}</dd><dt>Email</dt><dd>${esc(a.email)}</dd><dt>Messenger</dt><dd>${esc(a.fb)}</dd>${g?`<dt>Guardian</dt><dd>${esc(g.name)} (${esc(g.rel)}), ${esc(g.mobile)}</dd>`:''}<dt>Emergency</dt><dd>${esc(e.name)}, ${esc(e.mobile)}</dd><dt>Available</dt><dd>${esc((a.days||[]).join(', '))}</dd><dt>Interests</dt><dd>${esc((a.interests||[]).join(', '))}</dd><dt>Skills</dt><dd>${esc(a.skills)}</dd><dt>Needs</dt><dd>${esc(a.access)}</dd><dt>Why</dt><dd>${esc(a.why)}</dd><dt>Volunteer wall</dt><dd>${a.showOnWall?'Yes, opted in':'No'}</dd><dt>Consent</dt><dd>Terms, privacy, code${a.consent?.guardian?', guardian':''} · ${esc(String(a.consent?.at||'').slice(0,10))}</dd></dl>
- <div class="f" style="margin-top:12px"><label>Admin note (admins only)</label><textarea data-note maxlength="800">${esc(NOTES[a.id]?.text||'')}</textarea></div><button class="btn sm soft" data-savenote>Save note</button></div></details></div>`}).join(''):`<p class="mut">No ${appFilter==='all'?'':({pending:'pending',approved:'confirmed',declined:'declined'}[appFilter])+' '}applications${q?' match your search':''}.</p>`;
+ <div class="f" style="margin-top:12px"><label>Admin note (admins only)</label><textarea data-note maxlength="800">${esc(NOTES[a.id]?.text||'')}</textarea></div><button class="btn sm soft" data-savenote>Save note</button></div></details></div>`}).join('')+PA.bar:`<p class="mut">No ${appFilter==='all'?'':({pending:'pending',approved:'confirmed',declined:'declined'}[appFilter])+' '}applications${q?' match your search':''}.</p>`;
 }
-$('#appTabs').onclick=e=>{const b=e.target.closest('button');if(b){appFilter=b.dataset.f;renderApps()}};
-$('#appSearch').oninput=renderApps;
+$('#appTabs').onclick=e=>{const b=e.target.closest('button');if(b){appFilter=b.dataset.f;PG.apps=0;renderApps()}};
+$('#appSearch').oninput=()=>{PG.apps=0;renderApps()};
 $('#appList').addEventListener('click',async e=>{const row=e.target.closest('.app');if(!row)return;const id=row.dataset.id,a=APPS.find(x=>x.id===id);
  const dl=e.target.closest('[data-del]');if(dl){if(dl.dataset.arm!=='1'){dl.dataset.arm='1';dl.textContent='Click again to delete permanently';setTimeout(()=>{if(dl.isConnected){dl.dataset.arm='';dl.textContent='Delete'}},5000);return}
   dl.disabled=true;try{await db.doc('approvals/'+id).delete();await db.doc('adminnotes/'+id).delete();await db.doc('pubstories/vol-'+id).delete();await db.doc('volunteers/'+id).delete();toast(`${a.first} ${a.last} was deleted`)}catch{toast('Could not delete. Try again.');dl.disabled=false}return}
- if(e.target.closest('[data-pq]')){try{await db.doc('pubstories/vol-'+id).set({status:'published',at:new Date().toISOString(),name:a.nick||a.first,role:'Volunteer, '+a.brgy,quote:a.why,photo:a.showOnWall?safeUrl(a.photo):'',video:'',ext:''});toast('Published as a testimonial')}catch{toast('Could not publish')}return}
+ if(e.target.closest('[data-pq]')){try{await db.doc('pubstories/vol-'+id).set({status:'published',at:new Date().toISOString(),name:a.nick||a.first,role:'Volunteer, '+a.brgy,quote:a.why,photo:safeUrl(a.photo),video:'',ext:''});toast('Published as a testimonial')}catch{toast('Could not publish')}return}
  const b=e.target.closest('[data-act]');
  if(b){const st=b.dataset.act;b.disabled=true;
-  try{if(st==='pending')await db.doc('approvals/'+id).delete();else await db.doc('approvals/'+id).set({status:st,decidedAt:new Date().toISOString(),brgy:a.brgy,sample:!!a.sample,wall:st==='approved'&&a.showOnWall?{nick:a.nick||a.first,brgy:a.brgy,photo:safeUrl(a.photo)}:null});toast(st==='approved'?`${a.first} is confirmed`:st==='declined'?`${a.first} was declined`:'Moved back to pending')}
+  try{if(st==='pending')await db.doc('approvals/'+id).delete();else await db.doc('approvals/'+id).set({status:st,decidedAt:new Date().toISOString(),brgy:a.brgy,sample:!!a.sample,wall:st==='approved'&&a.showOnWall?{nick:a.nick||a.first,brgy:a.brgy,photo:safeUrl(a.photo)}:null});if(st==='declined'&&PUBALL.some(p=>p.id==='vol-'+id&&p.status==='published'))await db.doc('pubstories/vol-'+id).set({status:'declined',at:new Date().toISOString()});
+   toast(st==='approved'?`${a.first} is confirmed`:st==='declined'?`${a.first} was declined${PUBALL.some(p=>p.id==='vol-'+id)?' and their testimonial was taken down':''}`:'Moved back to pending')}
   catch{toast('Could not update. Try again.');b.disabled=false}return}
  if(e.target.closest('[data-savenote]')){try{await db.doc('adminnotes/'+id).set({text:row.querySelector('[data-note]').value.slice(0,800),at:new Date().toISOString()});toast('Note saved')}catch{toast('Could not save the note')}}});
 $('#appCopy').onclick=async()=>{const rows=APPS.filter(a=>appStatus(a)==='approved');const t=['Name\tNickname\tAge\tBarangay\tMobile\tGuardian\tEmergency\tAvailable\tInterests',...rows.map(a=>[a.first+' '+a.last,a.nick,a.age,a.brgy,a.mobile,a.guardian?a.guardian.name+' '+a.guardian.mobile:'',(a.emergency?.name||'')+' '+(a.emergency?.mobile||''),(a.days||[]).join(', '),(a.interests||[]).join(', ')].map(x=>String(x??'').replace(/\s+/g,' ')).join('\t'))].join('\n');try{await navigator.clipboard.writeText(t);toast(`Copied ${rows.length} confirmed volunteer${rows.length===1?'':'s'}`)}catch{toast('Copy was blocked here')}};
@@ -2321,9 +2517,9 @@ function renderAdmin(tab){
    <a href="#admin-posts" class="${flagsOpen?'hot':''}">Reported comments<b>${flagsOpen}</b></a>
    <a href="#admin-users">Suspended accounts<b>${USERS.filter(u=>u.status==='suspended').length}</b></a></div></div></div>
   <div class="apanel"><h3>Newest accounts</h3>${usersErr?`<p class="note err">${esc(usersErr)}</p>`:''}<div class="scroll"><table class="atable"><thead><tr><th>Name</th><th>Joined</th><th>Application</th><th>Role</th></tr></thead><tbody>${USERS.slice(0,6).map(u=>`<tr><td class="nm"><b>${esc(u.full_name||'(no name)')}</b><span>${esc(u.email)}</span></td><td>${esc(dShort(u.created_at))}</td><td>${appPill(u.application)}</td><td>${u.role==='admin'?'<span class="pill">Admin</span>':'<span class="pill gr">Member</span>'}</td></tr>`).join('')||'<tr><td colspan="4" class="mut">No accounts yet.</td></tr>'}</tbody></table></div></div>`},
- users:()=>{const q=admQ.toLowerCase(),L=USERS.filter(u=>(admRole==='all'||(admRole==='suspended'?u.status==='suspended':u.role===admRole))&&`${u.full_name} ${u.email} ${u.barangay}`.toLowerCase().includes(q));
-  return head('Users','Everyone with an account. Change roles, suspend or restore access.')+`${usersErr?`<p class="note err" style="margin-bottom:12px">${esc(usersErr)}</p>`:''}<div class="apanel"><div class="afilters"><input id="admQ" placeholder="Search name, email or barangay" value="${esc(admQ)}" aria-label="Search users"><select id="admRole" aria-label="Filter">${[['all','All accounts'],['admin','Admins'],['member','Members'],['suspended','Suspended']].map(([k,l])=>`<option value="${k}" ${admRole===k?'selected':''}>${l}</option>`).join('')}</select><span class="mut" style="font-size:14px">${L.length} of ${USERS.length}</span></div>
-  <div class="scroll"><table class="atable"><thead><tr><th>Name and email</th><th>Joined</th><th>Last sign-in</th><th>Application</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>${L.map(u=>`<tr data-u="${esc(u.id)}"><td class="nm">${renamingId===u.id?`<div style="display:flex;gap:6px"><input id="admNm" value="${esc(u.full_name)}" maxlength="60" style="min-width:140px;padding:7px 10px"><button class="btn sm" data-ua="savename">Save</button></div>`:`<b>${esc(u.full_name||'(no name)')}</b>`}<span>${esc(u.email)}${u.id===uid?' · you':''}</span></td><td>${esc(dShort(u.created_at))}</td><td>${u.last_sign_in_at?esc(dShort(u.last_sign_in_at)):'Never'}</td><td>${appPill(u.application)}${u.barangay?`<br><span class="mut" style="font-size:12.5px">${esc(u.barangay)}</span>`:''}</td><td><select data-ua="role" ${u.id===uid?'disabled':''} aria-label="Role"><option value="member" ${u.role==='member'?'selected':''}>Member</option><option value="admin" ${u.role==='admin'?'selected':''}>Admin</option></select></td><td>${u.status==='suspended'?'<span class="pill no">Suspended</span>':'<span class="pill ok">Active</span>'}</td><td class="r"><div class="acts2"><button class="btn sm soft" data-ua="rename">Rename</button>${u.id===uid?'':u.status==='suspended'?'<button class="btn sm mint" data-ua="restore">Restore</button>':'<button class="btn sm warn" data-ua="suspend">Suspend</button>'}</div></td></tr>`).join('')||'<tr><td colspan="7" class="mut">No matching accounts.</td></tr>'}</tbody></table></div>
+ users:()=>{const q=admQ.toLowerCase(),L0=USERS.filter(u=>(admRole==='all'||(admRole==='suspended'?u.status==='suspended':u.role===admRole))&&`${u.full_name} ${u.email} ${u.barangay}`.toLowerCase().includes(q)),PU=paged('users',L0,15),L=PU.items;
+  return head('Users','Everyone with an account. Change roles, suspend or restore access.')+`${usersErr?`<p class="note err" style="margin-bottom:12px">${esc(usersErr)}</p>`:''}<div class="apanel" data-pgtop="users"><div class="afilters"><input id="admQ" placeholder="Search name, email or barangay" value="${esc(admQ)}" aria-label="Search users"><select id="admRole" aria-label="Filter">${[['all','All accounts'],['admin','Admins'],['member','Members'],['suspended','Suspended']].map(([k,l])=>`<option value="${k}" ${admRole===k?'selected':''}>${l}</option>`).join('')}</select><span class="mut" style="font-size:14px">${L0.length} of ${USERS.length}</span></div>
+  <div class="scroll"><table class="atable"><thead><tr><th>Name and email</th><th>Joined</th><th>Last sign-in</th><th>Application</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>${L.map(u=>`<tr data-u="${esc(u.id)}"><td class="nm">${renamingId===u.id?`<div style="display:flex;gap:6px"><input id="admNm" value="${esc(u.full_name)}" maxlength="60" style="min-width:140px;padding:7px 10px"><button class="btn sm" data-ua="savename">Save</button></div>`:`<b>${esc(u.full_name||'(no name)')}</b>`}<span>${esc(u.email)}${u.id===uid?' · you':''}</span></td><td>${esc(dShort(u.created_at))}</td><td>${u.last_sign_in_at?esc(dShort(u.last_sign_in_at)):'Never'}</td><td>${appPill(u.application)}${u.barangay?`<br><span class="mut" style="font-size:12.5px">${esc(u.barangay)}</span>`:''}</td><td><select data-ua="role" ${u.id===uid?'disabled':''} aria-label="Role"><option value="member" ${u.role==='member'?'selected':''}>Member</option><option value="admin" ${u.role==='admin'?'selected':''}>Admin</option></select></td><td>${u.status==='suspended'?'<span class="pill no">Suspended</span>':'<span class="pill ok">Active</span>'}</td><td class="r"><div class="acts2"><button class="btn sm soft" data-ua="rename">Rename</button>${u.id===uid?'':u.status==='suspended'?'<button class="btn sm mint" data-ua="restore">Restore</button>':'<button class="btn sm warn" data-ua="suspend">Suspend</button>'}</div></td></tr>`).join('')||'<tr><td colspan="7" class="mut">No matching accounts.</td></tr>'}</tbody></table></div>${PU.bar}
   <p class="mut" style="font-size:13px;margin-top:12px">Suspended accounts can still sign in and read the site, but they cannot register, comment, upload or share stories. To delete an account permanently, open Supabase → Authentication → Users.</p></div>`},
  volunteers:()=>head('Volunteers','Review, confirm or decline applications, add notes and copy the confirmed list.')+'<div id="admVolHost"></div>',
  reports:()=>{const g=A.filter(a=>a.gender==='Female').length,osy=A.filter(a=>a.stat==='Out-of-school youth').length,pw=A.filter(a=>String(a.access||'').trim()).length,lib=conf.filter(a=>a.brgy==='Liboton').length,pen=conf.filter(a=>a.brgy==='Peñafrancia').length;
@@ -2336,10 +2532,11 @@ function renderAdmin(tab){
   return head('Mapping','Where applicants and confirmed volunteers come from. Counted by barangay, never by address.','<a class="btn sm" href="#citymap">Open full community map</a>')+`<div class="acols"><div class="apanel"><h3>Applicants by barangay</h3><p class="sub">Darker means more applicants; dashed green outline marks the pilot barangays.</p><div class="amap"><svg viewBox="90 50 1330 740" role="img" aria-label="Map of applicants per barangay">${BR.map(b=>{const n=C[b.n]||0,pl=PILOT.includes(b.n);return `<polygon points="${b.p}" fill="${n?`rgba(91,123,234,${(.15+.7*n/mx).toFixed(2)})`:'#F7F8FC'}" ${pl?'stroke="#2BB39A" stroke-width="4" stroke-dasharray="10 6"':''}><title>${esc(b.n)}: ${n} applicant${n===1?'':'s'}, ${Cc[b.n]||0} confirmed</title></polygon>`}).join('')}${BR.filter(b=>C[b.n]).map(b=>`<text x="${b.cx}" y="${b.cy+5}" text-anchor="middle" font-size="16" font-weight="800" fill="#1A2140" font-family="Poppins,sans-serif">${C[b.n]}</text>`).join('')}</svg></div></div>
   <div class="apanel"><h3>Barangays</h3><div class="scroll" style="max-height:460px;overflow-y:auto"><table class="atable"><thead><tr><th>Barangay</th><th class="r">Applicants</th><th class="r">Confirmed</th></tr></thead><tbody>${BR.map(b=>({n:b.n,a:C[b.n]||0,c:Cc[b.n]||0})).sort((x,y)=>y.a-x.a||x.n.localeCompare(y.n)).map(r=>`<tr><td>${esc(r.n)}${PILOT.includes(r.n)?' <span class="pill ok">pilot</span>':''}</td><td class="r">${r.a}</td><td class="r">${r.c}</td></tr>`).join('')}</tbody></table></div></div></div>`},
  posts:()=>{const L=[...ANN].sort((a,b)=>(!!b.pinned-!!a.pinned)||String(b.at).localeCompare(String(a.at))),C=allComments();
-  const SP=STORIES.filter(s=>storyStatus(s)==='pending'),SD=STORIES.filter(s=>storyStatus(s)!=='pending'),PO=PUBALL.filter(p=>p.status==='published'&&!STORIES.some(s=>s.id===p.id));
-  return head('Posts','Announcements, stories waiting for review and reported comments.','<button class="btn sm mint" id="admNewPost">New announcement</button>')+`<div class="apanel" id="admStories" style="margin-bottom:18px"><h3>Stories to review (${SP.length})</h3><p class="mut" style="font-size:13px;margin:-4px 0 12px">Play each video and read the quote. Publishing puts it on the Home page and the Media page right away.</p>${SP.map(storyReview).join('')||'<p class="mut">Nothing waiting. New stories and videos will show up here.</p>'}${SD.length+PO.length?`<details class="srvdone"${SP.length?'':' open'}><summary>Already reviewed (${SD.length+PO.length})</summary>${SD.map(s=>storyReview(s)).join('')}${PO.map(p=>storyReview(p,true)).join('')}</details>`:''}</div><div class="acols"><div class="apanel posts"><h3>Announcements (${L.length})</h3>${L.map(a=>{const n=C.filter(c=>c.ann===a.id&&!c.removed).length;return `<div class="pr" data-an="${esc(a.id)}"><div><b>${a.pinned?'📌 ':''}${esc(a.title)}</b><span>${esc(dShort(a.at))} · ${n} comment${n===1?'':'s'}</span></div><div class="acts2"><button class="btn sm soft" data-pa="pin">${a.pinned?'Unpin':'Pin'}</button><button class="btn sm soft" data-pa="edit">Edit</button><button class="btn sm ghost" data-pa="del" style="color:var(--coral)">Delete</button></div></div>`}).join('')||'<p class="mut">No announcements yet. Post your first one.</p>'}</div>
+  const SP0=STORIES.filter(s=>storyStatus(s)==='pending'),SD=STORIES.filter(s=>storyStatus(s)!=='pending'),PO=PUBALL.filter(p=>p.status==='published'&&!STORIES.some(s=>s.id===p.id));
+  const PSP=paged('stp',SP0,6),SP=PSP.items,RV=[...SD.map(s=>[s,false]),...PO.map(p=>[p,true])],PRV=paged('strv',RV,6),PL=paged('ann',L,8),CS=[...C].sort((x,y)=>String(y.at).localeCompare(String(x.at))),PC=paged('cmt',CS,10);
+  return head('Posts','Announcements, stories waiting for review and reported comments.','<button class="btn sm mint" id="admNewPost">New announcement</button>')+`<div class="apanel" id="admStories" style="margin-bottom:18px"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap"><h3>${AUTOPUB?'Stories and testimonials':'Stories to review ('+SP0.length+')'}</h3><label class="check" style="margin:0;align-items:center"><input type="checkbox" id="admAutoPub" ${AUTOPUB?'checked':''}><span><b>Publish automatically</b></span></label></div><p class="mut" style="font-size:13px;margin:-4px 0 12px">${AUTOPUB?'New stories, and volunteers’ “why I joined” answers they agreed to share, go on the Home and Media pages straight away. Each must have a photo or video. Watch them here and unpublish or delete anything that shouldn’t be public.':'Play each video and read the quote. Publishing puts it on the Home page and the Media page right away.'}</p>${SP.map(s=>storyReview(s)).join('')||(AUTOPUB?'':'<p class="mut">Nothing waiting. New stories and videos will show up here.</p>')}${PSP.bar}${RV.length?`<details class="srvdone" data-pgtop="strv"${SP0.length&&!PG.strvOpen?'':' open'} ontoggle="PG.strvOpen=this.open"><summary>${AUTOPUB?'Published and taken down':'Already reviewed'} (${RV.length})</summary>${PRV.items.map(([s,po])=>storyReview(s,po)).join('')}${PRV.bar}</details>`:''}</div><div class="acols"><div class="apanel posts" data-pgtop="ann"><h3>Announcements (${L.length})</h3>${PL.items.map(a=>{const n=C.filter(c=>c.ann===a.id&&!c.removed).length;return `<div class="pr" data-an="${esc(a.id)}"><div><b>${a.pinned?'📌 ':''}${esc(a.title)}</b><span>${esc(dShort(a.at))} · ${n} comment${n===1?'':'s'}</span></div><div class="acts2"><button class="btn sm soft" data-pa="pin">${a.pinned?'Unpin':'Pin'}</button><button class="btn sm soft" data-pa="edit">Edit</button><button class="btn sm ghost" data-pa="del" style="color:var(--coral)">Delete</button></div></div>`}).join('')||'<p class="mut">No announcements yet. Post your first one.</p>'}${PL.bar}</div>
   <div><div class="apanel"><h3>Waiting for you</h3><div class="todo"><a href="#admin-posts" data-jump="admStories" class="${storiesPend?'hot':''}">Stories to review<b>${storiesPend}</b></a><a href="#announcements" class="${flagsOpen?'hot':''}">Reported comments<b>${flagsOpen}</b></a></div><p class="mut" style="font-size:13px;margin-top:10px">Stories are reviewed in the panel above. Reported comments are handled on the News page.</p></div>
-  <div class="apanel"><h3>Comments (${C.filter(c=>!c.removed).length})</h3><p class="mut" style="font-size:13px;margin:-4px 0 6px">Newest first. Remove hides a comment and leaves a note; Delete erases it.</p>${[...C].sort((x,y)=>String(y.at).localeCompare(String(x.at))).slice(0,40).map(c=>{const an=ANN.find(x=>x.id===c.ann);return `<div class="cmt acmt" data-cid="${esc(c.id)}" data-own="${esc(c.owner)}"><div style="flex:1;min-width:0"><p class="mut" style="font-size:12px">${esc(NAMES[c.owner]||'Community member')} · ${esc(ago(c.at))}${an?` · on “${esc(an.title)}”`:''}${c.removed?' · <b>Removed</b>':''}</p><p style="white-space:pre-wrap;overflow-wrap:anywhere${c.removed?';opacity:.55':''}">${esc(c.text)}</p><div class="cact">${c.removed?'<button data-ca="restore">Restore</button>':'<button data-ca="remove">Remove</button>'}<button data-ca="purge" class="danger">Delete</button></div></div></div>`}).join('')||'<p class="mut">No comments yet.</p>'}</div></div></div>`},
+  <div class="apanel" data-pgtop="cmt"><h3>Comments (${C.filter(c=>!c.removed).length})</h3><p class="mut" style="font-size:13px;margin:-4px 0 6px">Newest first. Remove hides a comment and leaves a note; Delete erases it.</p>${PC.items.map(c=>{const an=ANN.find(x=>x.id===c.ann);return `<div class="cmt acmt" data-cid="${esc(c.id)}" data-own="${esc(c.owner)}"><div style="flex:1;min-width:0"><p class="mut" style="font-size:12px">${esc(NAMES[c.owner]||'Community member')} · ${esc(ago(c.at))}${an?` · on “${esc(an.title)}”`:''}${c.removed?' · <b>Removed</b>':''}</p><p style="white-space:pre-wrap;overflow-wrap:anywhere${c.removed?';opacity:.55':''}">${esc(c.text)}</p><div class="cact">${c.removed?'<button data-ca="restore">Restore</button>':'<button data-ca="remove">Remove</button>'}<button data-ca="purge" class="danger">Delete</button></div></div></div>`}).join('')||'<p class="mut">No comments yet.</p>'}${PC.bar}</div></div></div>`},
  promote:()=>{const link=location.origin+location.pathname+'#register',pitch=($('[data-e="pi.p"]')?.textContent||'').trim();
   const posts=[['Facebook post (English)',`Volunteers wanted! 🙌\n\nProject BayaniHan, a youth-led safety project from Camarines Sur National High School, is looking for volunteers of all ages in Naga City, from students to adults, starting in Liboton and Peñafrancia.\n\nLearn safety mapping, survey research and data privacy in supervised daytime teams, and help write the safety action plan for your barangay. No experience needed. Anyone under 18 brings a consent form signed by a parent or guardian to every activity.\n\nRegister here: ${link}`],['Facebook post (Filipino)',`Kailangan namin ng mga volunteer! 🙌\n\nAng Project BayaniHan, isang youth-led na proyekto ng Camarines Sur National High School, ay naghahanap ng mga volunteer sa lahat ng edad sa Naga City, mula estudyante hanggang adult, simula sa Liboton at Peñafrancia.\n\nMatuto ng safety mapping, survey at data privacy kasama ang mga adult guide, tuwing araw lamang, at tumulong sa paggawa ng safety action plan ng inyong barangay. Hindi kailangan ng karanasan. Ang mga wala pang 18 ay magdadala ng consent form na pirmado ng magulang o guardian sa bawat aktibidad.\n\nMag-register dito: ${link}`],['SMS or group chat',`BayaniHan needs volunteers of all ages in Liboton and Penafrancia. Daytime, supervised field work. Under 18: bring a signed parent consent form to every activity. Register: ${link}`],['Recruitment pitch',pitch]];
   return head('Promotion','Share the registration link, a QR code for posters, ready-made posts and event announcements.')+`<div class="acols"><div class="apanel"><h3>Registration link</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px"><input id="admLink" value="${esc(link)}" readonly style="flex:1;min-width:220px"><button class="btn sm" data-copy="#admLink">Copy</button></div>
@@ -2369,6 +2566,7 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('#admCsv')){const csv=csvRows().map(r=>r.map(x=>{const s=String(x??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(',')).join('\n');dlFile(`bayanihan-volunteers-${new Date().toISOString().slice(0,10)}.csv`,'﻿'+csv,'text/csv');return}
  if(e.target.closest('#admCopy')){const t=csvRows().map(r=>r.map(x=>String(x??'').replace(/\s+/g,' ')).join('\t')).join('\n');try{await navigator.clipboard.writeText(t);toast('Copied. Paste into Excel or Google Sheets.')}catch{toast('Copy was blocked here')}return}
  if(e.target.closest('#admQrDl')){const c=$('#admQr canvas'),im=$('#admQr img');const u=c?c.toDataURL('image/png'):im?.src;if(!u)return toast('QR code not ready yet');const a=document.createElement('a');a.href=u;a.download='bayanihan-register-qr.png';document.body.append(a);a.click();a.remove();return}
+ if(e.target.closest('#admAutoPub')){const c=e.target.closest('#admAutoPub');const on=c.checked;try{await db.doc('site/settings').set({autopublish:on,at:new Date().toISOString()});toast(on?'New stories will be published automatically':'New stories will wait for your review')}catch{c.checked=!on;toast('Could not save. Run the latest Supabase setup and try again.')}return}
  if(e.target.closest('#admNewPost')){location.hash='announcements';setTimeout(()=>{annEdit=null;openAnnForm();$('#anT')?.focus()},300);return}
  const ev=e.target.closest('#evPost,#evCopy');if(ev){const t=$('#evT').value.trim(),d=$('#evD').value.trim(),vn=$('#evV').value.trim(),x=$('#evX').value.trim();if(!t||!d)return toast('Add the event name and the date');
   const body=`When: ${d}${vn?`\nWhere: ${vn}`:''}${x?`\n\n${x}`:''}\n\nNot yet registered? Sign up at ${location.origin+location.pathname}#register`;
@@ -2390,7 +2588,7 @@ document.addEventListener('change',async e=>{
  if(e.target.id==='admSample'){admSample=e.target.checked;renderAdmin();return}
  if(e.target.id==='admRole'){admRole=e.target.value;renderAdmin();return}
  const s=e.target.closest('#admMain select[data-ua="role"]');if(s){const id=s.closest('[data-u]').dataset.u;s.disabled=true;try{const c=await sbc();const r=await c.rpc('admin_set_role',{target:id,new_role:s.value});if(r.error)throw r.error;toast(s.value==='admin'?'Now an admin. They see the dashboard after signing in again.':'Admin role removed');await loadUsers()}catch(x){toast('Could not change the role: '+(x.message||''));await loadUsers()}}});
-document.addEventListener('input',e=>{if(e.target.id==='admQ'){admQ=e.target.value;const pos=e.target.selectionStart;clearTimeout(admTimer);admTimer=setTimeout(()=>{renderAdmin();const q=$('#admQ');if(q){q.focus();q.setSelectionRange(pos,pos)}},200)}});
+document.addEventListener('input',e=>{if(e.target.id==='admQ'){admQ=e.target.value;PG.users=0;const pos=e.target.selectionStart;clearTimeout(admTimer);admTimer=setTimeout(()=>{renderAdmin();const q=$('#admQ');if(q){q.focus();q.setSelectionRange(pos,pos)}},200)}});
 
 /* ---------- boot ---------- */
 $$('.page').forEach(pg=>applyText(pg));applyText();
